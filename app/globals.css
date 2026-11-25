@@ -1,18 +1,89 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
-@theme {
-  --color-paper: #ffffff;
-  --color-tile: #f5f5f7;
-  --color-ink: #1d1d1f;
-  --color-muted: #6b6b72;
-  --color-line: #e2e2e7;
-  --color-brand: #0b6b53;
-  --color-brand-dark: #084f3d;
-  --color-brand-soft: #e6f3ee;
+/* ========== Jetons de la charte « Dark Canvas » (clair si le téléphone est en mode clair) ========== */
+:root {
+  color-scheme: dark;
+  --bd-bg: #0a0a0a;
+  --bd-surface: #141414;
+  --bd-elevated: #1c1c1c;
+  --bd-border: rgba(255, 255, 255, 0.08);
+  --bd-text: #fafafa;
+  --bd-muted: #a1a1aa;
+  --bd-accent: #6ee7b7;
+  --bd-accent-hover: #34d399;
+  --bd-on-accent: #0a0a0a;
+  --bd-accent-soft: rgba(110, 231, 183, 0.14);
+  --bd-glass: rgba(255, 255, 255, 0.06);
+  --bd-glass-border: rgba(255, 255, 255, 0.12);
+  --bd-nav: rgba(10, 10, 10, 0.8);
+  --bd-warn-soft: rgba(251, 191, 36, 0.14);
+  --bd-warn-ink: #fcd34d;
+  --bd-info-soft: rgba(56, 189, 248, 0.14);
+  --bd-info-ink: #7dd3fc;
+  --bd-danger-soft: rgba(248, 113, 113, 0.12);
+  --bd-danger-ink: #fca5a5;
+  --bd-danger-line: rgba(248, 113, 113, 0.35);
+  --bd-neutral-soft: rgba(255, 255, 255, 0.08);
+  --bd-neutral-ink: #d4d4d8;
+  --bd-glow: rgba(110, 231, 183, 0.08);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bd-bg: #f8fafc;
+    --bd-surface: #ffffff;
+    --bd-elevated: #f1f5f9;
+    --bd-border: rgba(0, 0, 0, 0.08);
+    --bd-text: #0f172a;
+    --bd-muted: #64748b;
+    /* vert un ton plus soutenu que #059669 pour garder un contraste lisible sur fond clair */
+    --bd-accent: #047857;
+    --bd-accent-hover: #065f46;
+    --bd-on-accent: #ffffff;
+    --bd-accent-soft: #d1fae5;
+    --bd-glass: rgba(255, 255, 255, 0.7);
+    --bd-glass-border: rgba(0, 0, 0, 0.08);
+    --bd-nav: rgba(248, 250, 252, 0.8);
+    --bd-warn-soft: #fef3c7;
+    --bd-warn-ink: #92400e;
+    --bd-info-soft: #e0f2fe;
+    --bd-info-ink: #075985;
+    --bd-danger-soft: #fef2f2;
+    --bd-danger-ink: #991b1b;
+    --bd-danger-line: #fecaca;
+    --bd-neutral-soft: #f1f5f9;
+    --bd-neutral-ink: #475569;
+    --bd-glow: rgba(4, 120, 87, 0.07);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--bd-bg);
+  --color-surface: var(--bd-surface);
+  --color-tile: var(--bd-elevated);
+  --color-ink: var(--bd-text);
+  --color-muted: var(--bd-muted);
+  --color-line: var(--bd-border);
+  --color-brand: var(--bd-accent);
+  --color-brand-dark: var(--bd-accent-hover);
+  --color-brand-soft: var(--bd-accent-soft);
+  --color-on-brand: var(--bd-on-accent);
+  --color-glass: var(--bd-glass);
+  --color-glass-line: var(--bd-glass-border);
   --color-sun: #f0a31a;
-  --color-sun-soft: #fdf3dc;
-  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-sun-soft: var(--bd-warn-soft);
+  --color-warn-ink: var(--bd-warn-ink);
+  --color-info-soft: var(--bd-info-soft);
+  --color-info-ink: var(--bd-info-ink);
+  --color-danger-soft: var(--bd-danger-soft);
+  --color-danger-ink: var(--bd-danger-ink);
+  --color-danger-line: var(--bd-danger-line);
+  --color-neutral-soft: var(--bd-neutral-soft);
+  --color-neutral-ink: var(--bd-neutral-ink);
+  --font-display: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -23,108 +94,211 @@ html {
 }
 body {
   font-family: var(--font-sans);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 h1,
 h2,
 h3,
 .display {
   font-family: var(--font-display);
-  letter-spacing: -0.028em;
-  line-height: 1.08;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   text-wrap: balance;
 }
 :focus-visible {
   outline: 3px solid var(--color-brand);
   outline-offset: 2px;
 }
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  * {
-    transition: none !important;
-  }
-}
 
 @layer components {
   .wrap {
-    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-6;
   }
   .btn,
   .btn-primary,
+  .btn-secondary,
   .btn-sun,
   .btn-ghost,
   .btn-danger {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-7 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-brand text-white hover:bg-brand-dark;
+    @apply bg-brand text-on-brand hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_8px_24px_rgba(110,231,183,0.25)];
+  }
+  .btn-secondary,
+  .btn-ghost {
+    @apply border border-line bg-transparent text-ink hover:border-muted hover:bg-glass;
   }
   .btn-sun {
-    @apply bg-sun text-ink hover:brightness-95;
-  }
-  .btn-ghost {
-    @apply bg-tile text-ink hover:bg-line;
+    @apply bg-sun text-[#0a0a0a] hover:brightness-95;
   }
   .btn-danger {
-    @apply border border-red-200 bg-white text-red-700 hover:bg-red-50;
+    @apply border border-danger-line bg-transparent text-danger-ink hover:bg-danger-soft;
   }
   .card {
-    @apply rounded-3xl border border-line bg-white p-5 sm:p-7;
+    @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
+  }
+  .tile {
+    @apply rounded-3xl border border-line bg-surface p-6 sm:p-8;
+  }
+  .glass {
+    @apply rounded-2xl border border-glass-line bg-glass backdrop-blur-md;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink;
   }
   .input {
-    @apply block min-h-11 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+    @apply block min-h-11 w-full rounded-lg border border-line bg-surface px-3.5 py-2.5 text-base text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
   }
   .badge,
   .badge-green,
   .badge-amber,
   .badge-blue,
-  .badge-gray {
-    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  .badge-gray,
+  .badge-red {
+    @apply inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold;
   }
   .badge-green {
     @apply bg-brand-soft text-brand-dark;
   }
   .badge-amber {
-    @apply bg-sun-soft text-amber-800;
+    @apply bg-sun-soft text-warn-ink;
   }
   .badge-blue {
-    @apply bg-sky-100 text-sky-800;
+    @apply bg-info-soft text-info-ink;
   }
   .badge-gray {
-    @apply bg-stone-100 text-stone-600;
+    @apply bg-neutral-soft text-neutral-ink;
   }
-  .tile {
-    @apply rounded-[2rem] bg-tile p-7 sm:p-10;
+  .badge-red {
+    @apply bg-danger-soft text-danger-ink;
   }
   .section {
-    @apply py-16 sm:py-24;
+    @apply py-16;
+  }
+  .section-head {
+    @apply mx-auto mb-10 max-w-2xl text-center;
+  }
+  .section-head h2 {
+    @apply mb-4 text-[clamp(2rem,4vw,3rem)] font-extrabold;
+  }
+  .section-head p {
+    @apply text-lg text-muted;
   }
   .lead {
-    @apply text-lg text-muted sm:text-xl;
+    @apply text-lg text-muted;
   }
   .eyebrow {
     @apply text-sm font-semibold text-brand;
+  }
+  .price-tag {
+    @apply text-2xl font-extrabold text-brand;
+  }
+  .price-tag small {
+    @apply text-sm font-normal text-muted;
   }
   .alert,
   .alert-error,
   .alert-info,
   .alert-ok {
-    @apply rounded-xl border px-4 py-3 text-sm;
+    @apply rounded-lg border px-4 py-3 text-sm;
   }
   .alert-error {
-    @apply border-red-200 bg-red-50 text-red-800;
+    @apply border-danger-line bg-danger-soft text-danger-ink;
   }
   .alert-info {
-    @apply border-sun/40 bg-sun-soft text-amber-900;
+    @apply border-sun/40 bg-sun-soft text-warn-ink;
   }
   .alert-ok {
     @apply border-brand/30 bg-brand-soft text-brand-dark;
+  }
+}
+
+/* ========== Barre de navigation en verre ========== */
+.navbar {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+.navbar.scrolled,
+.navbar.open {
+  background: var(--bd-nav);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom-color: var(--color-line);
+}
+
+/* ========== Halo de l'ouverture ========== */
+.hero-glow::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--bd-glow) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ========== Grille de services : lueur qui suit le pointeur ========== */
+.bento-item {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s;
+}
+.bento-item:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--color-brand) 35%, transparent);
+}
+.bento-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--bd-glow), transparent 60%);
+  pointer-events: none;
+}
+.bento-item:hover::after {
+  opacity: 1;
+}
+.lift {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s;
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+/* ========== Apparition au défilement (seulement si le script tourne) ========== */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+html.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .bento-item:hover,
+  .lift:hover {
+    transform: none;
   }
 }
 

@@ -105,7 +105,7 @@ export default function MesCv() {
           <legend className="text-lg font-bold">1. Choisissez un modèle</legend>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             {MODELES.map((m) => (
-              <label key={m.code} className={`cursor-pointer rounded-2xl border-2 p-4 ${modele === m.code ? "border-ink bg-tile" : "border-line bg-white"}`}>
+              <label key={m.code} className={`cursor-pointer rounded-2xl border-2 p-4 ${modele === m.code ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
                 <input type="radio" name="modele" value={m.code} checked={modele === m.code} onChange={() => setModele(m.code)} className="sr-only" />
                 <span className="block font-bold">{m.label}</span>
                 <span className="mt-0.5 block text-sm text-muted">{m.detail}</span>

@@ -51,7 +51,7 @@ export default function Relecture() {
             <h2 className="text-lg font-bold">2. Votre délai</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {ORDRE_URGENCES.filter((u) => settings.urgences[u]).map((u) => (
-                <label key={u} className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border-2 p-4 ${urgence === u ? "border-brand bg-brand-soft" : "border-line bg-white"}`}>
+                <label key={u} className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border-2 p-4 ${urgence === u ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
                   <span>
                     <input type="radio" name="urgence" value={u} checked={urgence === u} onChange={() => setUrgence(u)} className="sr-only" />
                     <span className="block font-semibold">{settings.urgences[u].label}</span>

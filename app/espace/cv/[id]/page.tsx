@@ -81,7 +81,7 @@ export default function EditeurCv({ params }: { params: Promise<{ id: string }> 
       <div className="mt-4 flex gap-1 rounded-full bg-tile p-1 lg:hidden print:hidden" role="tablist">
         {(["edition", "apercu"] as const).map((o) => (
           <button key={o} role="tab" aria-selected={onglet === o} onClick={() => setOnglet(o)}
-            className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold ${onglet === o ? "bg-white text-ink shadow-sm" : "text-muted"}`}>
+            className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold ${onglet === o ? "bg-surface text-ink shadow-sm" : "text-muted"}`}>
             {o === "edition" ? "Modifier" : "Aperçu"}
           </button>
         ))}

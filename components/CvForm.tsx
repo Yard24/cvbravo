@@ -30,7 +30,7 @@ export function ChoixModele({ value, onChange }: { value: Cv["template"]; onChan
       <div className="flex flex-wrap gap-2">
         {MODELES.map((m) => (
           <button key={m.code} type="button" onClick={() => onChange(m.code)} aria-pressed={value === m.code}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold ${value === m.code ? "border-ink bg-ink text-white" : "border-line bg-white"}`}>
+            className={`rounded-full border px-4 py-2 text-sm font-semibold ${value === m.code ? "border-brand bg-brand text-on-brand" : "border-line bg-surface"}`}>
             {m.label}
           </button>
         ))}
@@ -75,7 +75,7 @@ export default function CvForm({ data, onChange }: { data: CvData; onChange: (d:
               <Champ label="Fin" value={e.fin} onChange={(v) => majListe("experiences", i, { fin: v })} />
             </div>
             <Champ label="Missions et résultats" area value={e.description} onChange={(v) => majListe("experiences", i, { description: v })} />
-            <button type="button" onClick={() => retirer("experiences", i)} className="text-sm font-semibold text-red-700">Retirer cette expérience</button>
+            <button type="button" onClick={() => retirer("experiences", i)} className="text-sm font-semibold text-danger-ink">Retirer cette expérience</button>
           </div>
         ))}
         <button type="button" onClick={() => maj({ experiences: [...(d.experiences ?? []), {}] })} className="btn-ghost">+ Ajouter une expérience</button>
@@ -90,7 +90,7 @@ export default function CvForm({ data, onChange }: { data: CvData; onChange: (d:
               <Champ label="Établissement" value={f.etablissement} onChange={(v) => majListe("formations", i, { etablissement: v })} />
               <Champ label="Année" value={f.annee} onChange={(v) => majListe("formations", i, { annee: v })} />
             </div>
-            <button type="button" onClick={() => retirer("formations", i)} className="text-sm font-semibold text-red-700">Retirer cette formation</button>
+            <button type="button" onClick={() => retirer("formations", i)} className="text-sm font-semibold text-danger-ink">Retirer cette formation</button>
           </div>
         ))}
         <button type="button" onClick={() => maj({ formations: [...(d.formations ?? []), {}] })} className="btn-ghost">+ Ajouter une formation</button>

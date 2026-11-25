@@ -62,7 +62,7 @@ export default function BpComposer({ onChange, pied }: { onChange?: (codes: stri
       </div>
       <div className="mt-3 grid gap-2.5 md:grid-cols-2">
         {elements.map((e) => (
-          <label key={e.code} className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition ${choix.has(e.code) ? "border-ink bg-tile" : "border-line bg-white"}`}>
+          <label key={e.code} className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition ${choix.has(e.code) ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
             <input type="checkbox" checked={choix.has(e.code)} onChange={() => basculer(e.code)} className="mt-1 h-5 w-5 accent-[var(--color-brand)]" />
             <span className="flex-1">
               <span className="block font-semibold">{e.label}</span>

@@ -95,16 +95,16 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
 
   return (
     <EspaceContext.Provider value={{ ...ctx, rafraichirNotifs }}>
-      <header className="sticky top-0 z-30 border-b border-line/70 bg-white/85 backdrop-blur-xl print:hidden">
+      <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-xl print:hidden">
         <div className="wrap flex h-14 items-center justify-between gap-3">
           <Logo href="/espace" />
           <div className="flex items-center gap-2 text-sm">
             {equipe && (
-              <Link href={zone === "admin" ? "/espace" : "/admin"} className="btn-ghost !min-h-9 !px-3 !py-1.5">
+              <Link href={zone === "admin" ? "/espace" : "/admin"} className="btn-ghost !min-h-9 !px-3 !py-1.5 !text-sm">
                 {zone === "admin" ? "Espace client" : ctx.profil.is_admin ? "Administration" : "Commandes à traiter"}
               </Link>
             )}
-            <button onClick={deconnexion} className="btn-ghost !min-h-9 !px-3 !py-1.5">Déconnexion</button>
+            <button onClick={deconnexion} className="btn-ghost !min-h-9 !px-3 !py-1.5 !text-sm">Déconnexion</button>
           </div>
         </div>
         <nav aria-label={zone === "admin" ? "Administration" : "Mon espace"} className="wrap flex gap-1 overflow-x-auto pb-2">
@@ -114,12 +114,12 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
               href={l.href}
               aria-current={actif(l.href) ? "page" : undefined}
               className={`shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold ${
-                actif(l.href) ? "bg-ink text-white" : "text-muted hover:bg-tile hover:text-ink"
+                actif(l.href) ? "bg-brand text-on-brand" : "text-muted hover:bg-tile hover:text-ink"
               }`}
             >
               {l.label}
               {l.href === "/espace/notifications" && nonLues > 0 && (
-                <span className="ml-1.5 rounded-full bg-sun px-1.5 py-0.5 text-xs text-ink">{nonLues}</span>
+                <span className="ml-1.5 rounded-full bg-sun px-1.5 py-0.5 text-xs text-[#0a0a0a]">{nonLues}</span>
               )}
             </Link>
           ))}

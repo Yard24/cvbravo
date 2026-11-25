@@ -10,7 +10,7 @@ export default function RelectureCalculator({ settings = RELECTURE_DEFAUT }: { s
   const propre = Math.max(0, Math.min(500000, Math.floor(mots || 0)));
 
   return (
-    <div className="rounded-[2rem] border border-line bg-white p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.25)] sm:p-8">
+    <div className="rounded-[2rem] border border-line bg-surface p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.25)] sm:p-8">
       <label htmlFor="calc-mots" className="label">Nombre de mots de votre document</label>
       <input
         id="calc-mots"

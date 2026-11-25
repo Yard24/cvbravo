@@ -92,7 +92,7 @@ export default function AdminCommande({ params }: { params: Promise<{ id: string
           <p className="mt-2">{client?.full_name || "Nom non renseigné"}</p>
           <p className="text-sm text-muted">{client?.phone || "Téléphone non renseigné"}</p>
           <h2 className="mt-5 text-lg font-bold">Demande</h2>
-          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-stone-50 p-3 text-xs">{JSON.stringify(order.details, null, 2)}</pre>
+          <pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-tile p-3 text-xs">{JSON.stringify(order.details, null, 2)}</pre>
           {docPath && <button onClick={() => ouvrir(docPath.storage_path)} className="btn-ghost mt-3">Télécharger le document du client ({docPath.file_name})</button>}
         </section>
 

@@ -36,7 +36,7 @@ export default function AdminCommandes() {
       <div className="mt-5 flex flex-wrap gap-2">
         {FILTRES.map((f) => (
           <button key={f.code} onClick={() => setFiltre(f.code)} aria-pressed={filtre === f.code}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold ${filtre === f.code ? "border-brand bg-brand text-white" : "border-line bg-white"}`}>
+            className={`rounded-full border px-4 py-2 text-sm font-semibold ${filtre === f.code ? "border-brand bg-brand text-on-brand" : "border-line bg-surface"}`}>
             {f.label}
           </button>
         ))}

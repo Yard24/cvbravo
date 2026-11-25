@@ -40,7 +40,7 @@ function Formulaire() {
         <h2 className="text-lg font-bold">1. Votre niveau</h2>
         <div className="mt-3 grid gap-3 md:grid-cols-3">
           {NIVEAUX_REDACTION.map((n) => (
-            <label key={n.code} className={`cursor-pointer rounded-xl border-2 p-4 ${niveau === n.code ? "border-brand bg-brand-soft" : "border-line bg-white"}`}>
+            <label key={n.code} className={`cursor-pointer rounded-xl border-2 p-4 ${niveau === n.code ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
               <input type="radio" name="niveau" value={n.code} checked={niveau === n.code} onChange={() => setNiveau(n.code)} className="sr-only" />
               <span className="block font-bold">{n.label}</span>
               <span className="block text-sm text-muted">{n.detail}</span>

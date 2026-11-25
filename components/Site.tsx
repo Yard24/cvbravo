@@ -1,77 +1,92 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="display flex items-center gap-2 text-lg font-bold text-ink">
-      <span aria-hidden className="grid h-7 w-7 place-items-center rounded-[9px] bg-ink text-xs text-white">B</span>
-      Bravodocs
+    <Link href={href} className="display text-2xl font-extrabold tracking-[-0.03em] text-ink" aria-label="CV Bravo, accueil">
+      CV<span className="text-brand">Bravo</span>.
     </Link>
   );
 }
 
-const SERVICES = [
-  { href: "/cv", label: "CV et emploi" },
-  { href: "/memoires", label: "Mémoires" },
-  { href: "/business-plan", label: "Business plan" },
+const LIENS = [
+  { href: "/#services", label: "Services" },
+  { href: "/#process", label: "Comment ça marche" },
+  { href: "/#tarifs", label: "Tarifs" },
 ];
 
 export function SiteHeader() {
+  const [defile, setDefile] = useState(false);
+  const [ouvert, setOuvert] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const surDefilement = () => setDefile(window.scrollY > 50);
+    surDefilement();
+    window.addEventListener("scroll", surDefilement, { passive: true });
+    return () => window.removeEventListener("scroll", surDefilement);
+  }, []);
+  useEffect(() => setOuvert(false), [pathname]);
+
   return (
-    <header className="sticky top-0 z-30 border-b border-line/70 bg-white/85 backdrop-blur-xl">
-      <div className="wrap flex h-14 items-center justify-between gap-3">
+    <header className={`navbar fixed inset-x-0 top-0 z-50 py-4 ${defile ? "scrolled" : ""} ${ouvert ? "open" : ""}`}>
+      <div className="wrap flex items-center justify-between gap-4">
         <Logo />
-        <nav aria-label="Services" className="hidden items-center gap-8 text-sm text-ink/80 md:flex">
-          {SERVICES.map((s) => <Link key={s.href} href={s.href} className="hover:text-ink">{s.label}</Link>)}
-          <Link href="/#tarifs" className="hover:text-ink">Tarifs</Link>
+        <nav aria-label="Navigation principale" className="hidden md:block">
+          <ul className="flex gap-6">
+            {LIENS.map((l) => (
+              <li key={l.href}><Link href={l.href} className="text-[0.9375rem] font-medium text-muted transition-colors hover:text-ink">{l.label}</Link></li>
+            ))}
+          </ul>
         </nav>
-        <div className="flex items-center gap-4 text-sm">
-          <Link href="/connexion" className="hidden text-ink/80 hover:text-ink sm:block">Se connecter</Link>
-          <Link href="/espace" className="btn-primary !min-h-9 !px-4 !py-1.5">Mon espace</Link>
+        <div className="hidden gap-4 md:flex">
+          <Link href="/connexion" className="btn-secondary">Se connecter</Link>
+          <Link href="/cv/creer" className="btn-primary">Commencer</Link>
         </div>
+        <button
+          type="button"
+          onClick={() => setOuvert(!ouvert)}
+          aria-expanded={ouvert}
+          aria-controls="menu-mobile"
+          aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
+          className="-mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
+        >
+          <span className={`block h-0.5 w-6 bg-ink transition ${ouvert ? "translate-y-[7px] rotate-45" : ""}`}></span>
+          <span className={`block h-0.5 w-6 bg-ink transition ${ouvert ? "opacity-0" : ""}`}></span>
+          <span className={`block h-0.5 w-6 bg-ink transition ${ouvert ? "-translate-y-[7px] -rotate-45" : ""}`}></span>
+        </button>
       </div>
-      <nav aria-label="Services (mobile)" className="wrap flex gap-6 overflow-x-auto pb-2.5 text-sm text-ink/80 md:hidden">
-        {SERVICES.map((s) => <Link key={s.href} href={s.href} className="shrink-0">{s.label}</Link>)}
-        <Link href="/#tarifs" className="shrink-0">Tarifs</Link>
-      </nav>
+      {ouvert && (
+        <div id="menu-mobile" className="wrap pb-4 pt-3 md:hidden">
+          <ul className="flex flex-col border-t border-line pt-2">
+            {LIENS.map((l) => (
+              <li key={l.href}><Link href={l.href} onClick={() => setOuvert(false)} className="block py-3 text-base font-medium text-muted hover:text-ink">{l.label}</Link></li>
+            ))}
+          </ul>
+          <div className="mt-3 flex flex-col gap-3">
+            <Link href="/connexion" className="btn-secondary w-full">Se connecter</Link>
+            <Link href="/cv/creer" className="btn-primary w-full">Commencer</Link>
+          </div>
+        </div>
+      )}
     </header>
   );
 }
 
 export function SiteFooter() {
   return (
-    <footer className="bg-tile text-sm">
-      <div className="wrap grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Logo />
-          <p className="mt-3 max-w-xs text-muted">CV, mémoires et business plans, faits avec soin et livrés à l&apos;heure.</p>
-        </div>
-        <div>
-          <p className="font-semibold">CV et emploi</p>
-          <ul className="mt-3 space-y-2 text-muted">
-            <li><Link href="/cv/creer" className="hover:text-ink">Créer un CV sans compte</Link></li>
-            <li><Link href="/espace/cv" className="hover:text-ink">Déposer mon CV</Link></li>
-            <li><Link href="/espace/offres" className="hover:text-ink">Offres pour mon profil</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="font-semibold">Documents</p>
-          <ul className="mt-3 space-y-2 text-muted">
-            <li><Link href="/memoires" className="hover:text-ink">Relecture et correction</Link></li>
-            <li><Link href="/memoires#assistance" className="hover:text-ink">Assistance à la rédaction</Link></li>
-            <li><Link href="/business-plan" className="hover:text-ink">Business plan à la carte</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="font-semibold">Compte</p>
-          <ul className="mt-3 space-y-2 text-muted">
-            <li><Link href="/inscription" className="hover:text-ink">Créer un compte</Link></li>
-            <li><Link href="/connexion" className="hover:text-ink">Se connecter</Link></li>
-            <li><Link href="/espace/commandes" className="hover:text-ink">Suivre mes commandes</Link></li>
-          </ul>
-        </div>
-      </div>
-      <div className="wrap border-t border-line py-5 text-xs text-muted">
-        © {new Date().getFullYear()} Bravodocs. Prix affichés en francs CFA.
+    <footer className="mt-16 border-t border-line pb-6 pt-16">
+      <div className="wrap flex flex-wrap items-center justify-between gap-4 max-sm:flex-col max-sm:text-center">
+        <p className="text-sm text-muted">© {new Date().getFullYear()} CV Bravo. Prix affichés en francs CFA.</p>
+        <ul className="flex flex-wrap justify-center gap-6">
+          <li><Link href="/cv" className="text-sm text-muted transition-colors hover:text-ink">CV et emploi</Link></li>
+          <li><Link href="/memoires" className="text-sm text-muted transition-colors hover:text-ink">Mémoires</Link></li>
+          <li><Link href="/business-plan" className="text-sm text-muted transition-colors hover:text-ink">Business plan</Link></li>
+          <li><Link href="/espace/commandes" className="text-sm text-muted transition-colors hover:text-ink">Mes commandes</Link></li>
+        </ul>
       </div>
     </footer>
   );
@@ -81,7 +96,7 @@ export function PublicPage({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SiteHeader />
-      <main>{children}</main>
+      <main className="pt-20">{children}</main>
       <SiteFooter />
     </>
   );

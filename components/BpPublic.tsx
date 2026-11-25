@@ -8,7 +8,7 @@ export default function BpPublic() {
   return (
     <BpComposer
       pied={(codes, total) => (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white/90 backdrop-blur-xl">
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-paper/90 backdrop-blur-xl">
           <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3">
             <div aria-live="polite">
               <p className="text-sm text-muted">{codes.length} élément(s) coché(s)</p>

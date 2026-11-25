@@ -45,9 +45,9 @@ export default function AdminJournal() {
             </thead>
             <tbody className="divide-y divide-line">
               {lignes.map((l) => (
-                <tr key={l.id} className={l.level === "erreur" ? "bg-red-50" : ""}>
+                <tr key={l.id} className={l.level === "erreur" ? "bg-danger-soft" : ""}>
                   <td className="whitespace-nowrap px-4 py-2.5 text-muted">{dateFr(l.created_at, true)}</td>
-                  <td className="px-4 py-2.5"><span className={l.level === "erreur" ? "badge bg-red-100 text-red-800" : "badge-gray"}>{l.source}</span></td>
+                  <td className="px-4 py-2.5"><span className={l.level === "erreur" ? "badge-red" : "badge-gray"}>{l.source}</span></td>
                   <td className="px-4 py-2.5 font-medium">{l.action}</td>
                   <td className="px-4 py-2.5 text-xs text-muted">{JSON.stringify(l.details)}</td>
                 </tr>
