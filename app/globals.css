@@ -16,7 +16,7 @@
   --bd-accent-soft: rgba(110, 231, 183, 0.14);
   --bd-glass: rgba(255, 255, 255, 0.06);
   --bd-glass-border: rgba(255, 255, 255, 0.12);
-  --bd-nav: rgba(10, 10, 10, 0.8);
+  --bd-nav: rgba(10, 10, 10, 0.92);
   --bd-warn-soft: rgba(251, 191, 36, 0.14);
   --bd-warn-ink: #fcd34d;
   --bd-info-soft: rgba(56, 189, 248, 0.14);
@@ -45,7 +45,7 @@
     --bd-accent-soft: #d1fae5;
     --bd-glass: rgba(255, 255, 255, 0.7);
     --bd-glass-border: rgba(0, 0, 0, 0.08);
-    --bd-nav: rgba(248, 250, 252, 0.8);
+    --bd-nav: rgba(248, 250, 252, 0.94);
     --bd-warn-soft: #fef3c7;
     --bd-warn-ink: #92400e;
     --bd-info-soft: #e0f2fe;

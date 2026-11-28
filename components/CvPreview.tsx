@@ -76,11 +76,11 @@ const a = (items?: unknown[]) => (items ?? []).some((x) => (typeof x === "string
 export default function CvPreview({ data, template }: { data: CvData; template: Cv["template"] }) {
   const d = data ?? {};
   const vide = !d.nom && !d.titre && !a(d.experiences) && !a(d.formations);
-  const base = "cv-sheet mx-auto w-full max-w-[210mm] overflow-hidden rounded-lg border border-line bg-white text-[13px] leading-snug text-neutral-900 shadow-sm";
+  const base = "cv-sheet mx-auto aspect-[210/297] min-h-min w-full max-w-[210mm] overflow-hidden rounded-lg border border-line bg-white text-[13px] leading-snug text-neutral-900 shadow-sm";
 
   if (vide) {
     return (
-      <div className={`${base} grid min-h-64 place-items-center p-8 text-center text-muted`}>
+      <div className={`${base} grid place-items-center p-8 text-center text-neutral-500`}>
         Votre CV apparaîtra ici au fur et à mesure que vous remplissez les rubriques.
       </div>
     );

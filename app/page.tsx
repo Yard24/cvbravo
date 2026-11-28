@@ -3,6 +3,8 @@ import { PublicPage } from "@/components/Site";
 import Effets from "@/components/Effets";
 import { lireReglages } from "@/lib/settings";
 import { NIVEAUX_REDACTION, fcfa } from "@/lib/pricing";
+import CvPreview from "@/components/CvPreview";
+import { CV_EXEMPLE } from "@/lib/exemple";
 
 export const revalidate = 300;
 
@@ -92,6 +94,11 @@ export default async function Accueil() {
                 <span className="badge-green mb-4">Sans inscription</span>
                 <h3 className="mb-2 text-xl font-bold leading-snug">CV repris automatiquement</h3>
                 <p className="mb-4 text-[0.9375rem] text-muted">Déposez votre CV (Word, PDF ou photo). Il est refait sur un modèle soigné, puis comparé chaque jour aux offres d&apos;emploi.</p>
+              </div>
+              <div aria-hidden="true" className="relative mb-5 h-[230px] overflow-hidden rounded-2xl bg-tile [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+                <div className="pointer-events-none absolute left-1/2 top-5 w-[794px] origin-top -translate-x-1/2 scale-[0.4] select-none">
+                  <CvPreview template="moderne" data={CV_EXEMPLE} />
+                </div>
               </div>
               <p className="price-tag">Gratuit <small>/ création et PDF</small></p>
             </Link>
@@ -196,11 +203,11 @@ export default async function Accueil() {
               <h3 className="text-lg font-bold">Assistance à la rédaction de mémoire</h3>
               <p className="mt-1 text-[0.9375rem] text-muted">Un accompagnement du sujet à la soutenance. Vous restez l&apos;auteur de votre mémoire.</p>
             </div>
-            <dl className="flex flex-wrap gap-x-8 gap-y-3">
+            <dl className="grid grid-cols-3 gap-x-6 gap-y-3 max-sm:grid-cols-1">
               {NIVEAUX_REDACTION.map((n) => (
                 <div key={n.code}>
                   <dt className="text-sm text-muted">{n.label}</dt>
-                  <dd className="text-xl font-extrabold tabular-nums">{fcfa(reglages.redaction[n.code])}</dd>
+                  <dd className="whitespace-nowrap text-xl font-extrabold tabular-nums">{fcfa(reglages.redaction[n.code])}</dd>
                 </div>
               ))}
             </dl>
