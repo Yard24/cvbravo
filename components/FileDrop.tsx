@@ -86,7 +86,7 @@ export default function FileDrop({
   }
 
   const occupe = etat !== "repos";
-  const aide = accepteImages ? "Word, PDF ou photo du CV — 20 Mo max. Touchez pour choisir un fichier." : "Word (.docx), PDF ou texte — 20 Mo max. Touchez pour choisir un fichier.";
+  const aide = accepteImages ? "Word, PDF ou photo du CV, 20 Mo au maximum. Touchez pour choisir un fichier." : "Word (.docx), PDF ou texte, 20 Mo au maximum. Touchez pour choisir un fichier.";
   return (
     <div>
       <label
@@ -120,7 +120,7 @@ export default function FileDrop({
         {erreur && <p role="alert" className="alert-error">{erreur}</p>}
         {fait && (
           <p className="alert-ok">
-            <strong>{fait.nom}</strong> reçu — {new Intl.NumberFormat("fr-FR").format(fait.mots)} mots lus.
+            <strong>{fait.nom}</strong> reçu : {new Intl.NumberFormat("fr-FR").format(fait.mots)} mots lus.
           </p>
         )}
       </div>

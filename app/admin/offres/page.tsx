@@ -73,7 +73,7 @@ export default function AdminOffres() {
               <p className="font-bold">{s.name} {!s.active && <span className="badge-gray ml-1">En pause</span>}</p>
               <p className="truncate text-sm text-muted">{s.url}</p>
               <p className="text-xs text-muted">
-                {s.last_fetched_at ? `Dernière lecture : ${dateFr(s.last_fetched_at, true)} — ${s.last_status}` : "Jamais lue"}
+                {s.last_fetched_at ? `Dernière lecture : ${dateFr(s.last_fetched_at, true)}, ${s.last_status}` : "Jamais lue"}
               </p>
             </div>
             <div className="flex gap-2">

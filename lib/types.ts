@@ -10,6 +10,8 @@ export type CvData = {
   competences?: string[];
   langues?: string[];
   centres?: string[];
+  /** Photo réduite, encodée en data URL (environ 40 Ko). */
+  photo?: string;
 };
 
 export type Cv = {
@@ -55,7 +57,7 @@ export type Offer = {
 
 export const STATUTS_COMMANDE: Record<Order["status"], { label: string; ton: string }> = {
   en_attente_paiement: { label: "En attente de paiement", ton: "badge-amber" },
-  payee: { label: "Payée — à traiter", ton: "badge-green" },
+  payee: { label: "Payée, à traiter", ton: "badge-green" },
   en_cours: { label: "En cours", ton: "badge-blue" },
   livree: { label: "Livrée", ton: "badge-green" },
   annulee: { label: "Annulée", ton: "badge-gray" },
@@ -70,7 +72,7 @@ export const SERVICES: Record<Order["service"], string> = {
 };
 
 export function dateFr(d: string | null | undefined, avecHeure = false): string {
-  if (!d) return "—";
+  if (!d) return "Non renseigné";
   return new Intl.DateTimeFormat("fr-FR", {
     day: "2-digit",
     month: "short",

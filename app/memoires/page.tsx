@@ -18,18 +18,23 @@ export default async function PageMemoires() {
   const PRIX = reglages.redaction;
   return (
     <PublicPage>
-      <section className="wrap pb-6 pt-16 text-center sm:pt-24">
+      <section className="hero-glow relative overflow-hidden"><div className="wrap pb-6 pt-10 text-center sm:pt-16">
         <p className="eyebrow">Mémoires</p>
-        <h1 className="mx-auto mt-4 max-w-4xl text-5xl font-bold sm:text-6xl">Un mémoire sans fautes, rendu à temps.</h1>
+        <h1 className="mx-auto mt-4 max-w-4xl text-[clamp(2.5rem,5vw,4rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">Un mémoire sans fautes, rendu à temps.</h1>
         <p className="lead mx-auto mt-6 max-w-2xl">
           La relecture-correction d&apos;un mémoire déjà écrit, ou un accompagnement à la rédaction si vous êtes encore en
           chemin.
         </p>
-      </section>
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted justify-center">
+              <li className="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="text-brand"><path d="M20 6 9 17l-5-5" /></svg>Prix affiché avant de commander</li>
+              <li className="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="text-brand"><path d="M20 6 9 17l-5-5" /></svg>Délai au choix, jusqu&apos;à moins de 12 h</li>
+              <li className="flex items-center gap-2"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="text-brand"><path d="M20 6 9 17l-5-5" /></svg>Vous restez l&apos;auteur</li>
+            </ul>
+      </div></section>
 
       <section className="wrap section grid items-start gap-10 lg:grid-cols-2">
         <div>
-          <h2 className="text-4xl font-bold">Relecture et correction</h2>
+          <h2 className="text-4xl font-extrabold">Relecture et correction</h2>
           <p className="lead mt-4">
             Le prix dépend du nombre de mots, avec un tarif dégressif : 200 F CFA au minimum, 10 000 F CFA pour 20 000
             mots en délai standard.
@@ -50,7 +55,7 @@ export default async function PageMemoires() {
       </section>
 
       <section id="assistance" className="wrap scroll-mt-24 pb-24">
-        <h2 className="text-4xl font-bold">Assistance à la rédaction</h2>
+        <h2 className="text-4xl font-extrabold">Assistance à la rédaction</h2>
         <p className="lead mt-4 max-w-3xl">
           Un accompagnement du choix du sujet à la soutenance : problématique, plan, méthodologie, recherche documentaire,
           relecture de chaque chapitre. Vous restez l&apos;auteur de votre travail.

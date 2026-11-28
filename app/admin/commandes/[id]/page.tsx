@@ -63,7 +63,7 @@ export default function AdminCommande({ params }: { params: Promise<{ id: string
     await supabase.from("bd_orders").update({ status: "livree", deliverable_path: path, delivered_at: new Date().toISOString(), admin_note: note || null }).eq("id", id);
     await supabase.from("bd_notifications").insert({
       user_id: order.user_id, type: "commande", title: "Votre document est prêt",
-      body: `${order.title} — téléchargez-le depuis votre commande.`, link: `/espace/commandes/${order.id}`,
+      body: `${order.title}. Téléchargez-le depuis votre commande.`, link: `/espace/commandes/${order.id}`,
     });
     setOccupe(false);
     setMessage("Commande livrée, client notifié.");
@@ -80,7 +80,7 @@ export default function AdminCommande({ params }: { params: Promise<{ id: string
         <div>
           <p className="eyebrow">{SERVICES[order.service]}</p>
           <h1 className="mt-1 text-2xl font-bold">{order.title}</h1>
-          <p className="mt-1 text-sm text-muted">{dateFr(order.created_at, true)} · {fcfa(order.amount)}</p>
+          <p className="mt-1 text-sm text-muted">{dateFr(order.created_at, true)}, {fcfa(order.amount)}</p>
         </div>
         <span className={STATUTS_COMMANDE[order.status].ton}>{STATUTS_COMMANDE[order.status].label}</span>
       </div>

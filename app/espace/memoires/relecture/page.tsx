@@ -69,7 +69,7 @@ export default function Relecture() {
 
           <section className="card mt-5 flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-sm text-muted">{new Intl.NumberFormat("fr-FR").format(doc.mots)} mots · {settings.urgences[urgence]?.label}</p>
+              <p className="text-sm text-muted">{new Intl.NumberFormat("fr-FR").format(doc.mots)} mots, {settings.urgences[urgence]?.label}</p>
               <p className="display text-3xl font-bold tabular-nums">{fcfa(prixRelecture(doc.mots, urgence, settings))}</p>
             </div>
             <button onClick={valider} disabled={envoi} className="btn-primary">{envoi ? "Création…" : "Valider et passer au paiement"}</button>

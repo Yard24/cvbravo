@@ -1,5 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/sora";
 
 /* ========== Jetons de la charte « Dark Canvas » (clair si le téléphone est en mode clair) ========== */
 :root {
@@ -216,17 +219,17 @@ h3,
   }
 }
 
-/* ========== Barre de navigation en verre ========== */
+/* ========== Barre de navigation flottante, en verre ========== */
 .navbar {
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--bd-surface) 72%, transparent);
+  border-color: var(--bd-glass-border);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
-.navbar.scrolled,
-.navbar.open {
+.navbar.scrolled {
   background: var(--bd-nav);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: var(--color-line);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.25);
 }
 
 /* ========== Halo de l'ouverture ========== */
@@ -315,7 +318,12 @@ html.js .reveal.visible {
   .cv-sheet * {
     visibility: visible;
   }
+  .cv-cadre {
+    height: auto !important;
+    visibility: visible !important;
+  }
   .cv-sheet {
+    transform: none !important;
     position: absolute;
     inset: 0 auto auto 0;
     width: 210mm;

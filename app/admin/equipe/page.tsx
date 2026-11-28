@@ -103,7 +103,7 @@ export default function AdminEquipe() {
               <li key={m.email} className="card flex flex-wrap items-center justify-between gap-3 !p-4">
                 <p className="truncate text-sm">{m.email}</p>
                 <div className="flex items-center gap-2">
-                  <span className="badge-amber">{ROLES[m.role]} — compte pas encore créé</span>
+                  <span className="badge-amber">{ROLES[m.role]}, compte pas encore créé</span>
                   <button disabled={occupe} onClick={() => definir(m.email, "client")} className="btn-danger">Annuler</button>
                 </div>
               </li>

@@ -107,7 +107,7 @@ export default function AdminTarifs() {
       </section>
 
       <section className="card mt-5">
-        <h2 className="text-lg font-bold">Business plan — prix par élément</h2>
+        <h2 className="text-lg font-bold">Business plan : prix par élément</h2>
         <ul className="mt-3 divide-y divide-line">
           {elements.map((e, i) => (
             <li key={e.code} className="flex flex-wrap items-center justify-between gap-3 py-2.5">

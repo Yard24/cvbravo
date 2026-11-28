@@ -120,7 +120,7 @@ export default function Offres() {
                   </div>
                 </div>
                 <p className="mt-0.5 text-sm text-muted">
-                  {[m.offer.company, m.offer.location, m.offer.published_at ? `publiée le ${dateFr(m.offer.published_at)}` : null].filter(Boolean).join(" · ")}
+                  {[m.offer.company, m.offer.location, m.offer.published_at ? `publiée le ${dateFr(m.offer.published_at)}` : null].filter(Boolean).join(", ")}
                 </p>
                 {m.offer.description && <p className="mt-2 line-clamp-3 text-sm">{m.offer.description}</p>}
                 {m.matched_keywords?.length > 0 && (

@@ -31,7 +31,7 @@ export default function AdminCommandes() {
     <>
       <h1 className="text-3xl font-bold">Commandes</h1>
       <p className="mt-1 text-muted">
-        {orders ? `${orders.length} commande(s) · ${fcfa(encaisse)} encaissés (paiements de test compris)` : "Chargement…"}
+        {orders ? `${orders.length} commande(s), ${fcfa(encaisse)} encaissés (paiements de test compris)` : "Chargement…"}
       </p>
       <div className="mt-5 flex flex-wrap gap-2">
         {FILTRES.map((f) => (
@@ -50,7 +50,7 @@ export default function AdminCommandes() {
               <Link href={`/admin/commandes/${o.id}`} className="card flex flex-wrap items-center justify-between gap-3 !p-4 hover:border-brand">
                 <span className="min-w-0">
                   <span className="block truncate font-bold">{o.title}</span>
-                  <span className="text-sm text-muted">{SERVICES[o.service]} · {dateFr(o.created_at, true)}</span>
+                  <span className="text-sm text-muted">{SERVICES[o.service]}, {dateFr(o.created_at, true)}</span>
                 </span>
                 <span className="flex items-center gap-3">
                   <span className={STATUTS_COMMANDE[o.status].ton}>{STATUTS_COMMANDE[o.status].label}</span>

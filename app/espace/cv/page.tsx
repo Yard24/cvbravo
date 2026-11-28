@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useEspace } from "@/components/EspaceShell";
 import FileDrop, { type DocumentAnalyse } from "@/components/FileDrop";
-import { MODELES } from "@/components/CvPreview";
+import { MODELES } from "@/lib/modeles";
+import { ChoixModele } from "@/components/CvForm";
 import { CLE_BROUILLON } from "@/components/CvAtelier";
 import { cvPropre } from "@/components/CvForm";
 import { cvExploitable } from "@/lib/cvparse";
@@ -19,7 +20,7 @@ export default function MesCv() {
   const router = useRouter();
   const { userId, profil, email } = useEspace();
   const [cvs, setCvs] = useState<CvLigne[] | null>(null);
-  const [modele, setModele] = useState<Cv["template"]>("classique");
+  const [modele, setModele] = useState<Cv["template"]>("moderne");
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
 
@@ -42,7 +43,7 @@ export default function MesCv() {
         const data = cvPropre(b.data ?? {});
         if (!cvExploitable(data)) return;
         const { data: cree } = await supabase.from("bd_cvs")
-          .insert({ user_id: userId, title: data.titre ? `CV — ${data.titre}` : "Mon CV", template: b.template ?? "classique", data, status: "pret" })
+          .insert({ user_id: userId, title: data.titre ? `CV ${data.titre}` : "Mon CV", template: b.template ?? "moderne", data, status: "pret" })
           .select("id").single();
         if (cree) {
           window.localStorage.removeItem(CLE_BROUILLON);
@@ -101,18 +102,7 @@ export default function MesCv() {
       <p className="mt-1 text-muted">Déposez votre CV : ses informations sont reprises automatiquement sur le modèle choisi. Vous n&apos;avez plus qu&apos;à relire.</p>
 
       <section className="card mt-6">
-        <fieldset>
-          <legend className="text-lg font-bold">1. Choisissez un modèle</legend>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            {MODELES.map((m) => (
-              <label key={m.code} className={`cursor-pointer rounded-2xl border-2 p-4 ${modele === m.code ? "border-brand bg-brand-soft" : "border-line bg-surface"}`}>
-                <input type="radio" name="modele" value={m.code} checked={modele === m.code} onChange={() => setModele(m.code)} className="sr-only" />
-                <span className="block font-bold">{m.label}</span>
-                <span className="mt-0.5 block text-sm text-muted">{m.detail}</span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
+        <ChoixModele value={modele} onChange={setModele} titre="1. Choisissez un modèle" nu />
 
         <h2 className="mt-6 text-lg font-bold">2. Déposez votre CV</h2>
         <div className="mt-3">
@@ -135,7 +125,7 @@ export default function MesCv() {
                 <div className="min-w-0">
                   <Link href={`/espace/cv/${cv.id}`} className="block truncate font-bold hover:text-brand">{cv.title}</Link>
                   <p className="text-sm text-muted">
-                    Modèle {cv.template} · modifié le {dateFr(cv.updated_at)}{" "}
+                    Modèle {MODELES.find((m) => m.code === cv.template)?.label ?? cv.template}, modifié le {dateFr(cv.updated_at)}{" "}
                     {cv.parent_cv_id && <span className="badge-blue ml-1">Adapté à une offre</span>}
                   </p>
                 </div>

@@ -11,7 +11,7 @@ export const CLE_BROUILLON = "bd_cv_brouillon";
 /** Atelier CV sans compte : le brouillon reste dans le navigateur de la personne. */
 export default function CvAtelier() {
   const [data, setData] = useState<CvData>({});
-  const [template, setTemplate] = useState<Cv["template"]>("classique");
+  const [template, setTemplate] = useState<Cv["template"]>("moderne");
   const [onglet, setOnglet] = useState<"edition" | "apercu">("edition");
   const [pret, setPret] = useState(false);
 
@@ -23,6 +23,8 @@ export default function CvAtelier() {
         setData(b.data ?? {});
         if (["classique", "moderne", "compact"].includes(b.template)) setTemplate(b.template);
       }
+      const demande = new URLSearchParams(window.location.search).get("modele");
+      if (demande && ["classique", "moderne", "compact"].includes(demande)) setTemplate(demande as Cv["template"]);
     } catch {
       /* stockage indisponible : on repart d'un CV vide */
     }

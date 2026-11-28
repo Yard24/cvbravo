@@ -1,6 +1,9 @@
 "use client";
 
-import { MODELES } from "@/components/CvPreview";
+import { useState } from "react";
+import CvPreview from "@/components/CvPreview";
+import { MODELES } from "@/lib/modeles";
+import { CV_EXEMPLE } from "@/lib/exemple";
 import type { Cv, CvData } from "@/lib/types";
 
 function Champ({ label, value, onChange, type = "text", area = false }: { label: string; value?: string; onChange: (v: string) => void; type?: string; area?: boolean }) {
@@ -22,20 +25,76 @@ export function cvPropre(d: CvData): CvData {
   return { ...d, competences: net(d.competences), langues: net(d.langues), centres: net(d.centres) };
 }
 
-export function ChoixModele({ value, onChange }: { value: Cv["template"]; onChange: (t: Cv["template"]) => void }) {
+export function ChoixModele({ value, onChange, titre = "Choisissez un modèle", nu = false }: { value: Cv["template"]; onChange: (t: Cv["template"]) => void; titre?: string; nu?: boolean }) {
   return (
-    <fieldset className="card">
-      <legend className="sr-only">Modèle</legend>
-      <p className="label">Modèle</p>
-      <div className="flex flex-wrap gap-2">
+    <fieldset className={nu ? "" : "card"}>
+      <legend className={`float-left mb-3 w-full ${nu ? "text-lg font-bold" : "label"}`}>{titre}</legend>
+      <div className="clear-both grid grid-cols-3 gap-3">
         {MODELES.map((m) => (
           <button key={m.code} type="button" onClick={() => onChange(m.code)} aria-pressed={value === m.code}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold ${value === m.code ? "border-brand bg-brand text-on-brand" : "border-line bg-surface"}`}>
-            {m.label}
+            className={`group rounded-xl border-2 p-1.5 text-left transition ${value === m.code ? "border-brand" : "border-line hover:border-muted"}`}>
+            <span aria-hidden="true" className="block h-[120px] overflow-hidden rounded-lg bg-tile">
+              <span className="pointer-events-none block w-[794px] origin-top-left scale-[0.15] select-none">
+                <CvPreview template={m.code} data={CV_EXEMPLE} />
+              </span>
+            </span>
+            <span className="mt-1.5 flex items-center justify-between px-1 text-sm font-semibold">
+              {m.label}
+              {value === m.code && <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-brand"><path d="M20 6 9 17l-5-5" /></svg>}
+            </span>
           </button>
         ))}
       </div>
     </fieldset>
+  );
+}
+
+/** Réduit la photo à 360 × 440 px dans le navigateur avant de l'enregistrer. */
+async function reduirePhoto(fichier: File): Promise<string> {
+  const url = URL.createObjectURL(fichier);
+  try {
+    const img = await new Promise<HTMLImageElement>((ok, ko) => {
+      const i = new Image();
+      i.onload = () => ok(i);
+      i.onerror = ko;
+      i.src = url;
+    });
+    const L = 360, H = 440;
+    const ratio = Math.max(L / img.width, H / img.height);
+    const w = img.width * ratio, h = img.height * ratio;
+    const canvas = document.createElement("canvas");
+    canvas.width = L;
+    canvas.height = H;
+    canvas.getContext("2d")!.drawImage(img, (L - w) / 2, (H - h) / 3, w, h);
+    return canvas.toDataURL("image/jpeg", 0.82);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+function ChampPhoto({ photo, onChange }: { photo?: string; onChange: (p?: string) => void }) {
+  const [erreur, setErreur] = useState("");
+  return (
+    <div className="flex items-center gap-4">
+      <span className="grid h-20 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-tile text-xs text-muted">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {photo ? <img src={photo} alt="Votre photo" className="h-full w-full object-cover" /> : "Photo"}
+      </span>
+      <div className="min-w-0">
+        <label className="btn-secondary !min-h-10 !px-4 !py-2 !text-sm cursor-pointer">
+          {photo ? "Changer la photo" : "Ajouter une photo"}
+          <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (!f) return;
+            setErreur("");
+            try { onChange(await reduirePhoto(f)); } catch { setErreur("Cette image n'a pas pu être lue. Essayez une photo JPG ou PNG."); }
+          }} />
+        </label>
+        {photo && <button type="button" onClick={() => onChange(undefined)} className="ml-3 text-sm font-semibold text-danger-ink">Retirer</button>}
+        <p className="mt-1.5 text-xs text-muted">{erreur || "Facultatif. Sans photo, vos initiales s'affichent."}</p>
+      </div>
+    </div>
   );
 }
 
@@ -53,6 +112,7 @@ export default function CvForm({ data, onChange }: { data: CvData; onChange: (d:
     <div className="space-y-5">
       <section className="card space-y-3">
         <h2 className="text-lg font-bold">Identité</h2>
+        <ChampPhoto photo={d.photo} onChange={(p) => maj({ photo: p })} />
         <Champ label="Nom et prénoms" value={d.nom} onChange={(v) => maj({ nom: v })} />
         <Champ label="Titre du CV (poste visé)" value={d.titre} onChange={(v) => maj({ titre: v })} />
         <div className="grid gap-3 sm:grid-cols-2">
@@ -98,7 +158,7 @@ export default function CvForm({ data, onChange }: { data: CvData; onChange: (d:
 
       <section className="card space-y-3">
         <h2 className="text-lg font-bold">Compétences, langues, centres d&apos;intérêt</h2>
-        <p className="text-sm text-muted">Un élément par ligne.</p>
+        <p className="text-sm text-muted">Un élément par ligne. Pour les langues, ajoutez le niveau entre parenthèses, par exemple « Anglais (intermédiaire) » : il s’affiche sous forme de jauge.</p>
         <Champ label="Compétences" area value={(d.competences ?? []).join("\n")} onChange={(v) => maj({ competences: v.split("\n") })} />
         <Champ label="Langues" area value={(d.langues ?? []).join("\n")} onChange={(v) => maj({ langues: v.split("\n") })} />
         <Champ label="Centres d'intérêt" area value={(d.centres ?? []).join("\n")} onChange={(v) => maj({ centres: v.split("\n") })} />
