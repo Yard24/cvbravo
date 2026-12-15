@@ -4,7 +4,9 @@ import { useId, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CvData } from "@/lib/types";
 
-export type DocumentAnalyse = { id: string; mots: number; nom: string; cv?: CvData };
+import type { CvSourceWarning } from "@/lib/cv-source";
+
+export type DocumentAnalyse = { id: string; mots: number; nom: string; cv?: CvData; sourceText?: string; warnings?: CvSourceWarning[] };
 
 const MAX = 20 * 1024 * 1024;
 const IMAGE = /\.(jpe?g|png|webp)$/i;
