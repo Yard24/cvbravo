@@ -1,0 +1,3 @@
+# Registre d'avancement
+2026-12-15 — V0 archivée et develop/v1 créée selon confirmations GitHub. Base : 1c006180b05c5a4a18254551ea149386a7c19875. Documentation initiale préparée. Audit partiel du code : package.json, arborescence, cvparse.ts, CvAtelier.tsx, pages CV/offres/candidatures. Aucun test d'exécution V1 ni déploiement validé. 0/100 étapes entièrement validées.
+Prochaine action : étape 001, inventaire exhaustif des routes et composants ; puis audit extraction, RPC, RLS et cron. Pour chaque étape noter statut, commit, preuves, tests exécutés, limites et prochaine action. Ne pas modifier main ou archive/v0.
