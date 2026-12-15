@@ -152,3 +152,6 @@ Moteur pur de préférences facultatives, exclusion des offres expirées ou exig
 
 ## 076–080 — dossier et autorisation
 Moteur pur de lettre factuelle, réutilisation des documents approuvés du propriétaire, liste des pièces manquantes, dossier ciblé, contrôle d'autorisation lié à la révision et à l'échéance, état incertain sans reçu (f27be12d). Trois tests ajoutés (5c512700), non exécutés. Aucun connecteur de soumission, stockage durable, extraction automatique des pièces ou contrôle transactionnel serveur ; lettre textuelle provisoire. 80 étapes abordées, 20 cochées. Aucun envoi ni déploiement.
+
+## 081–085 — administration et confidentialité
+Matrice de permissions applicatives, contrôle des chemins privés, construction minimale d'événements audit et condition de suppression avec blocages (81b011bc). Trois tests ajoutés (eae8faa8), non exécutés. Plan de recette isolation/rétention (a0e16fc3). Middleware existant relu ; aucune modification des politiques DB, aucun journal durable ni suppression effective. 85 étapes abordées, 20 cochées. Aucun déploiement.
