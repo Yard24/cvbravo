@@ -1,6 +1,7 @@
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/config";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient as createPlainClient } from "@supabase/supabase-js";
+import { deduplicateJobs } from "@/lib/job-normalize";
 import { XMLParser } from "fast-xml-parser";
 import { createClient } from "@/lib/supabase/server";
 
@@ -121,7 +122,7 @@ async function collecter() {
         await reader.cancel().catch(() => {});
         reader.releaseLock();
       }
-      offres = standardiser(xml);
+      offres = deduplicateJobs(standardiser(xml));
       if (offres.length === 0) statut = "ok (flux vide)";
     } catch (e) {
       statut = `erreur : ${e instanceof Error ? e.message.slice(0, 120) : "inconnue"}`;
