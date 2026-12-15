@@ -13,3 +13,6 @@ Commits a8f47e5a22367fa16786cc5dc45eb8787b277708 (API : limite blob 20 Mo, refus
 
 ## Traçabilité initiale
 Étape 026 anticipée, non validée : module de correspondances littérales champ/ligne (2cd2d19baf26147dfabe797ca4d2683d5b0890a1), test écrit (be52c4bfdc341d361b84992ba4a49b45fb34c15a), affichage dans revue import (69d4da497ca74603ab3decbe5adbe2b74ca40bad). Correspondances uniques, ambiguës ou absentes ; aucune validation factuelle, correspondances multilignes non gérées. Tests/build non exécutés. Étape 006 : quatre noms relevés dans .env.example sans valeurs ; inventaire complet des usages restant. Étape 003 toujours à auditer. 2/100 étapes documentaires validées.
+
+## Correspondances multilignes
+Étape 026 : correspondances littérales sur plusieurs lignes et détection de répétitions sur une même ligne codées (3dd51a43bd20f50b444d3ad4b3c977be6cdeea9a), deux tests ajoutés (16e5f02574440efae62d06a1ab09ff6735af8e68). Tentative de clone develop/v1 dans environnement local échouée : DNS github.com indisponible. Tests non exécutés ; aucune validation fonctionnelle. Prochaine action : environnement CI ou transfert des sources de test, audit Supabase. Compteur 2/100 documentaire inchangé.
