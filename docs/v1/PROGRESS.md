@@ -106,3 +106,7 @@ CI 49597672316 réussie sur 1f12cdb9 (catalogue et documents). Tests navigateur 
 
 ## 020 et 022–025 — reprise
 CI 49599085872 : tests/typecheck/build réussis, navigateur bloqué par Ubuntu 26.04 incompatible Playwright 1.56.1. Correctif runner 24.04 et installation isolée (232060b2), nouvelle exécution non confirmée. Deux vulnérabilités signalées lors de l'installation précédente, audit à approfondir. Signatures binaires préliminaires, séparation pages PDF et normalisation source (bbef31c7, 48b03cd4), tests ajoutés (48794fa5, 9b740ebb). OCR image court accepté et verrou client ; PDF scanné non OCR automatique, médias Word non extraits, parseur toujours borné et heuristique. 022/025 en cours de recette, 023/024 partiels, aucun jalon supplémentaire déclaré validé. Aucun déploiement.
+
+
+## Reprise OCR PDF
+Run 49601735339 : 17 tests réussis, typecheck échoué sur PDFDocumentProxy.destroy absent. Correctif 9e349297 ; fallback OCR PDF vide côté navigateur (bf2d8efa), rendu séquentiel, limite provisoire 10 pages et 2000 px, texte client non vérifié, réservé CV. PDF mixtes et médias Word restent ouverts. CI et recette OCR non confirmées. 20 jalons cochés, aucun nouveau jalon clôturé.
