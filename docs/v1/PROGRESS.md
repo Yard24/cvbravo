@@ -140,3 +140,6 @@ Moteur consentement par portée, révocation et expiration ; sessions locales, q
 
 ## 056–060 — fondation WhatsApp
 Webhook GET challenge et POST HMAC SHA256 sur corps brut, plafond 256 Kio, filtrage numéro professionnel, extraction texte et références média, règles STOP et fenêtre de notification (e14c0ac0, deb0c9f7). Trois tests synthétiques ajoutés (1436b3d0), non exécutés. POST renvoie volontairement 503 pour messages tant que boîte durable non raccordée ; aucun téléchargement média, envoi, liaison compte ou désinscription persistante. Configuration Meta et tests réels absents. 60 étapes abordées, 20 cochées. Aucun déploiement.
+
+## 061–065 — Bravo Jobs
+Inventaire de neuf sources candidates non vérifiées, politique d'autorisation, normalisation URL/texte/date et déduplication exacte par URL au sein du lot, raccordées au cron RSS existant (97e35fe6, e875b57e, aa595fed). Tests ajoutés non exécutés. Pas de nouveau connecteur API actif, registre d'autorisation non raccordé au cron, pas de déduplication intersources durable ni de preuve de couverture. 65 étapes abordées, 20 cochées. Aucun déploiement.
