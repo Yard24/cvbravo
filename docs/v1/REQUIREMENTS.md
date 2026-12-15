@@ -1,0 +1,8 @@
+# Cahier des charges
+## Parcours
+Import PDF/DOCX/image ou création vierge ; extraction avec provenance et incertitudes ; confirmation candidat ; questions interactives ; choix modèle ou référence graphique ; aperçu ; édition ; contrôle de fidélité ; export PDF/DOCX/PNG ; versions et documents privés.
+Trois modes : reproduction fidèle, optimisation approuvée, ciblage offre. Aucun diplôme, expérience, date ou compétence inventé. Préserver photo si fournie et consentie ; signaler champs non reconnus et ne pas tronquer silencieusement. Modèles originaux ou références autorisées ; pagination sans chevauchement, PDF sélectionnable, variantes ATS.
+## Emploi
+Préférences pays, métier, mobilité, langue, contrat ; ingestion autorisée, déduplication, expiration, source traçable ; score expliqué et critères bloquants ; adaptation factuelle, lettre, pièces requises, dossier ; modes manuel, validation préalable, automatisation avec mandat explicite. Ne jamais assimiler ouverture de lien à envoi. États : brouillon, prêt, autorisé, soumis, confirmé, échec, entretien, clôturé. Portails nécessitant intervention humaine : transfert au candidat.
+## Exploitation
+Authentification, droits par utilisateur, stockage privé, consentements, suppression/export données, journal, administration, notifications, paiement Mobile Money/cartes à étudier, supervision et reprise des tâches. Aucun secret côté client. Tests de fidélité, accessibilité, sécurité, mobile, charge et coût. WhatsApp Business officiel sous réserve de configuration, consentement et règles du fournisseur.
