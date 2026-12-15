@@ -1,3 +1,6 @@
 # Registre d'avancement
 2026-12-15 — V0 archivée et develop/v1 créée selon confirmations GitHub. Base : 1c006180b05c5a4a18254551ea149386a7c19875. Documentation initiale préparée. Audit partiel du code : package.json, arborescence, cvparse.ts, CvAtelier.tsx, pages CV/offres/candidatures. Aucun test d'exécution V1 ni déploiement validé. 0/100 étapes entièrement validées.
 Prochaine action : étape 001, inventaire exhaustif des routes et composants ; puis audit extraction, RPC, RLS et cron. Pour chaque étape noter statut, commit, preuves, tests exécutés, limites et prochaine action. Ne pas modifier main ou archive/v0.
+
+## Point de reprise 2026-12-15
+Étape 001 : inventaire complet de l'arbre V0 et composants enregistré dans AUDIT_INITIAL.md. Étapes 002 et 004 : audit partiel des routes analyse et collecte. Étapes 003 et 005 : accès schéma/RPC/RLS à obtenir. Correctif anticipé candidatures : commit 6280c986dc65c88442660120d8a77484cc56a946, tests non exécutés. 1/100 étape documentaire validée (001) ; aucune fonctionnalité V1 validée en exécution. Prochaine action : audit parser et contrat de données, puis tests de référence.
