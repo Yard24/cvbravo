@@ -32,3 +32,5 @@
 - 031–035 : poursuivre sans attendre recette humaine, distinguer code intégré, tests automatiques et recette. Moteur déclaratif opt-in, trois styles provisoires, photo locale uniquement, pagination CSS non garantie. Aucun remplacement du rendu existant avant validation.
 
 - Références utilisateur : neuf CV, un visuel publicitaire exclu du comptage. 20 variantes par famille, sans reproduction exacte ni données personnelles des références. Aucun indicateur graphique de niveau ; texte explicite uniquement. Version linéaire ATS proposée sans garantie universelle. Les modèles historiques restent à harmoniser.
+
+- Exigence propriétaire : finition premium comparable aux références, neuf compositions maîtres distinctes puis vingt variantes chacune. Les configurations ne valent pas modèles validés. Suggestions sectorielles non contraignantes ; mode linéaire et sans photo par défaut, pas de règles pays inventées. Recette humaine différée.
