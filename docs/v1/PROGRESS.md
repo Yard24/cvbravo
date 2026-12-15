@@ -25,3 +25,6 @@ Node 22.16.0, ts-node transpile-only CommonJS : reproduction manuelle des deux m
 
 ## Questions de clarification
 Étapes 027/028 anticipées : moteur déterministe de questions pour champs manquants et correspondances incertaines (dba2ffeee57b5b37ba86ec907986f8edfddba369), trois tests ajoutés (a88543fc66d22a6c00ae9eada6ad1bfad67db658), lanceur actualisé (87a018bb886973da984ab48248d660e5e09ec81c). Contact facultatif, aucune exigence de photo ou expérience, aucune modification automatique des données. Pas encore intégré à l'interface ou WhatsApp ; tests nouveaux non exécutés. Compteur 2/100. Prochaine action : exécution reproductible, interface de réponses et audit base.
+
+## Orientation propriétaire : autonomie maximale
+AGENTS, REQUIREMENTS et DECISIONS actualisés (6ebd7da3c3422771307068863763ced8aeaef7ee, ef6e5888e4fd9babba5d339a70a3860a1004906e, 57c0507d7ac3b1585eb105d11216b32f69552ca3). Question systématique sur poste cible supprimée, répétitions littérales non interrogées (692ad0139bd94caeffd032889125b24f5a5f3a88), tests adaptés (c90f2bb985c5254fe02bceaac44c4211546f4086). Matching multi-métiers, regroupement et déduplication persistante des questions restent à implémenter. Tests non exécutés. 2/100 inchangé.
