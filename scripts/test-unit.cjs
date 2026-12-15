@@ -6,7 +6,7 @@ const ts = require("typescript");
 const root = path.resolve(__dirname, "..");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "cvbravo-tests-"));
 try {
-  const files = ["lib/cv-source.ts", "lib/cv-evidence.ts", ...fs.readdirSync(path.join(root, "tests")).filter(f => f.endsWith(".test.ts")).map(f => "tests/" + f)];
+  const files = ["lib/cv-source.ts", "lib/cv-evidence.ts", "lib/cv-questions.ts", ...fs.readdirSync(path.join(root, "tests")).filter(f => f.endsWith(".test.ts")).map(f => "tests/" + f)];
   for (const file of files) {
     const source = fs.readFileSync(path.join(root, file), "utf8");
     const result = ts.transpileModule(source, { fileName: file, compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, esModuleInterop: true }, reportDiagnostics: true });
