@@ -3,8 +3,8 @@
 Chaque étape exige preuve vérifiable (commit, test ou recette), statut dans PROGRESS.md et blocages documentés. Aucun statut terminé sans preuve. Les objectifs de volume sont progressifs, non des capacités acquises.
 
 ## Audit et architecture
-- [ ] 001 — Inventorier routes et composants. Critère : livrable correspondant vérifié, erreurs et limites documentées.
-- [ ] 002 — Auditer extraction documentaire. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 001 — Inventorier routes et composants. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 002 — Auditer extraction documentaire. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 003 — Auditer schéma et RPC Supabase. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 004 — Auditer collecte et cron. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 005 — Auditer authentification et RLS. Critère : livrable correspondant vérifié, erreurs et limites documentées.
