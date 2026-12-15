@@ -46,3 +46,5 @@
 - Collecte : sources candidates non autorisées par défaut dans le nouveau registre ; vérifier droits et quotas avant activation. Déduplication prudente par URL sans paramètres publicitaires, pas de fusion sur seul titre. Registre et provenance durable restent à raccorder ; cron historique conservé.
 
 - Offres : ne pas déduire expiration de la seule ancienneté ; erreur temporaire = état inconnu. Index local limité aux résultats chargés ; couverture inconnue si pays absent. Reprise exponentielle provisoire, non raccordée au cron ; pas de fréquence supplémentaire activée.
+
+- Matching : préférences facultatives et départage secondaire, score lexical provisoire non probabiliste, exigences inconnues à vérifier avant soumission. Adaptation initiale limitée à l'ordre des compétences, sans modifier les faits ni la chronologie. Aucun changement du moteur serveur historique.
