@@ -74,6 +74,7 @@ async function autorise(request: NextRequest): Promise<boolean> {
 
 async function collecter() {
   const secret = process.env.BD_SERVER_SECRET;
+  if (!secret) return NextResponse.json({ erreur: "Configuration serveur manquante." }, { status: 503 });
   const supabase = createPlainClient(SUPABASE_URL, SUPABASE_KEY, {
     auth: { persistSession: false },
   });
@@ -96,11 +97,13 @@ async function collecter() {
     } catch (e) {
       statut = `erreur : ${e instanceof Error ? e.message.slice(0, 120) : "inconnue"}`;
     }
-    const { data: n } = await supabase.rpc("bd_ingest_offers", { p_secret: secret, p_source: s.id, p_offers: offres, p_status: statut });
-    bilan.push({ source: s.name, statut, nouvelles: n ?? 0 });
+    const { data: n, error: ingestionError } = await supabase.rpc("bd_ingest_offers", { p_secret: secret, p_source: s.id, p_offers: offres, p_status: statut });
+    if (ingestionError) statut = "erreur : enregistrement impossible";
+    bilan.push({ source: s.name, statut, nouvelles: ingestionError ? 0 : n ?? 0 });
   }
-  const { data: correspondances } = await supabase.rpc("bd_run_matching", { p_secret: secret });
-  return NextResponse.json({ sources: bilan, correspondances: correspondances ?? 0 });
+  const { data: correspondances, error: matchingError } = await supabase.rpc("bd_run_matching", { p_secret: secret });
+  const incomplet = !!matchingError || bilan.some((s) => s.statut.startsWith("erreur"));
+  return NextResponse.json({ sources: bilan, correspondances: matchingError ? null : correspondances ?? 0, incomplet, ...(matchingError ? { erreur: "Matching impossible." } : {}) }, { status: incomplet ? 502 : 200 });
 }
 
 export async function GET(request: NextRequest) {
