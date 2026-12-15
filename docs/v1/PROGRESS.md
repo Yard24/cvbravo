@@ -86,3 +86,7 @@ API_JOBS.md créé et relu sur develop/v1 (0cecbf53b83b4f4ae63eb1760b0492aabeeee
 
 ## Étapes 010/011
 Plan MIGRATION_PLAN.md (d5f11fa2ee576b0d8817282afdd34819171c5ca6) : architecture de travail et portes de recette, sans migration réelle. Code graphique intégré dans globals.css (483392d6c66757b02b92f856ac68c248e425612b) et layout.tsx (9b10f7dd284c47012086f524096e8d67837b4dd3), documentation 2208a67666165fb36dafe4007fe8345f895a0a8b. Build du run 49590890197 annulé après tests/typecheck réussis ; nouvelle CI à vérifier, rendu visuel non testé. 11/100 jalons de feuille de route, pas 11% fonctionnel ; étape 011 code intégré, recette en attente. Prochaine étape 012.
+
+
+## Étapes 012/013 — composants et navigation
+Primitives accessibles intégrées (e869249cfd8a2351283282aaa05dddffc92854b8), navigation publique orientée CV/emploi/modèles et fermeture Escape (e8fa8ab012a208a0336d8cb425d769c159a82dd4), espace connecté avec liens actifs, accès direct contenu et états accessibles (8ac12ac57e61f1c1f32d05e097c4346d44baf2e1). Code relu sur branche ; CI et recette clavier/mobile restent à vérifier. 13/100 jalons de feuille de route, non taux fonctionnel. Prochaine étape 014 accueil.
