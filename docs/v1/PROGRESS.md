@@ -4,3 +4,6 @@ Prochaine action : étape 001, inventaire exhaustif des routes et composants ; p
 
 ## Point de reprise 2026-12-15
 Étape 001 : inventaire complet de l'arbre V0 et composants enregistré dans AUDIT_INITIAL.md. Étapes 002 et 004 : audit partiel des routes analyse et collecte. Étapes 003 et 005 : accès schéma/RPC/RLS à obtenir. Correctif anticipé candidatures : commit 6280c986dc65c88442660120d8a77484cc56a946, tests non exécutés. 1/100 étape documentaire validée (001) ; aucune fonctionnalité V1 validée en exécution. Prochaine action : audit parser et contrat de données, puis tests de référence.
+
+## Audit moteur CV
+Étape 002 : audit statique du parseur et contrat documentés dans CV_SOURCE_CONTRACT.md. Module lib/cv-source.ts créé (48ca0e0e6b78b8822204d3d70dfdad289d6ee130), tests tests/cv-source.test.ts écrits mais non exécutés. Module non raccordé à l'API. Étape 002 audit documentaire terminé ; 2/100 étapes documentaires validées, aucune validation fonctionnelle en exécution. Prochaine action : exécuter tests, intégrer comparaison source/préremplissage sans exposer les données privées ; auditer schéma/RPC/RLS avant persistance.
