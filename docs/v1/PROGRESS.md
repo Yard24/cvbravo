@@ -149,3 +149,6 @@ Utilitaires état selon échéance explicite et HTTP, index inversé en mémoire
 
 ## 071–075 — matching explicable
 Moteur pur de préférences facultatives, exclusion des offres expirées ou exigences explicitement non satisfaites, signalement des exigences inconnues, score lexical avec preuves issues du CV, classement et adaptation par réorganisation des compétences sans suppression (63c074f2). Trois tests ajoutés (76854af8), non exécutés. Pas de raccordement RPC, extraction des exigences ni persistance des préférences ; score non calibré. 75 étapes abordées, 20 cochées. Aucun déploiement.
+
+## 076–080 — dossier et autorisation
+Moteur pur de lettre factuelle, réutilisation des documents approuvés du propriétaire, liste des pièces manquantes, dossier ciblé, contrôle d'autorisation lié à la révision et à l'échéance, état incertain sans reçu (f27be12d). Trois tests ajoutés (5c512700), non exécutés. Aucun connecteur de soumission, stockage durable, extraction automatique des pièces ou contrôle transactionnel serveur ; lettre textuelle provisoire. 80 étapes abordées, 20 cochées. Aucun envoi ni déploiement.
