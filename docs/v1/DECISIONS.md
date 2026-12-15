@@ -6,3 +6,5 @@
 - Dépôt public : ne jamais y stocker données candidats, secrets ou documents personnels.
 - Sauvegarde Git du code ne constitue pas une sauvegarde de la base ou du stockage ; prévoir stratégie distincte autorisée.
 - Décision propriétaire : automatisation maximale et sollicitation minimale ; ne pas demander systématiquement le poste visé, proposer les offres compatibles avec le profil. Préférences facultatives et questions ciblées uniquement.
+
+- Proposition technique 008 : modèle canonique séparant faits, preuves, hypothèses métier, versions et consentements ; références privées cohérentes par propriétaire. Migration additive en preview, choix SQL et fournisseurs à confirmer aux étapes suivantes.
