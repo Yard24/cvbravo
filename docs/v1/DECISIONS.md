@@ -40,3 +40,5 @@
 - Exports : première version linéaire textuelle, impression native navigateur et DOCX minimal ; pas de prétention de fidélité graphique premium. Historique limité à la session pour éviter stockage local persistant de données privées. PNG et persistance durable à compléter.
 
 - Assistant : consentements séparés par finalité, refus par défaut, questions différables, session locale expérimentale. Aucun fournisseur externe choisi ni appel payant. Consentement local non suffisant pour candidature réelle ; persistance et contrôle serveur requis.
+
+- WhatsApp : Cloud API officielle envisagée, secrets serveur WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_PHONE_ID. Aucun compte activé. Refus de confirmer réception avant persistance durable ; plafond webhook provisoire 256 Kio. Règles de notification à vérifier auprès du fournisseur avant activation ; STOP doit être persisté avant tout envoi.
