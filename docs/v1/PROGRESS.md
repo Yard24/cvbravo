@@ -78,3 +78,7 @@ Workflow V1 checks créé au commit 7402bc97870c7d9da6a87ecc82c662deb9f8b25b. Ex
 
 ## Étape 008 — modèle cible
 DATA_MODEL.md, commit 62cd1e1b9b577caf9dff4e8932a728959837fed4, relu depuis develop/v1 : entités, relations, invariants, mapping V0, migration additive et tests attendus. Modèle logique uniquement, aucune migration SQL ni validation fonctionnelle. 8/100 étapes validées (sept documentaires, une tests de référence). Prochaine étape 009.
+
+
+## Étape 009 — contrats API et jobs
+API_JOBS.md créé et relu sur develop/v1 (0cecbf53b83b4f4ae63eb1760b0492aabeeee90c) : routes, erreurs, autorisation, idempotence, graphe de tâches, leases, retries, réconciliation et tests attendus. Contrats documentaires uniquement ; aucune route ni worker nouveau déployé. 9/100 étapes validées (8 documentaires, 1 tests de référence). Prochaine étape 010.
