@@ -1,0 +1,4 @@
+import {test} from "node:test";import assert from "node:assert/strict";import {canonicalJobUrl,deduplicateJobs,sourceEnabled} from "../lib/job-normalize";
+test("tracking removed but job identifiers retained",()=>{assert.equal(canonicalJobUrl("https://example.org/job?id=42&utm_source=x#top"),"https://example.org/job?id=42");assert.equal(canonicalJobUrl("javascript:alert(1)"),null);});
+test("duplicate URL keeps richer description",()=>{const j={title:" Ingénieur ",url:"https://example.org/job/1",description:"a",company:"",location:"",published_at:"invalid"};const out=deduplicateJobs([j,{...j,url:j.url+"?utm_medium=x",description:"abc"}]);assert.equal(out.length,1);assert.equal(out[0].description,"abc");assert.equal(out[0].published_at,"");});
+test("unapproved sources disabled",()=>{assert.equal(sourceEnabled({id:"a",kind:"api",permission:"pending",countries:[]}),false);assert.equal(sourceEnabled({id:"a",kind:"api",permission:"approved",countries:[]}),false);});
