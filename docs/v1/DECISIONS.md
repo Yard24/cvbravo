@@ -1,0 +1,7 @@
+# Décisions
+- Validé par propriétaire : préserver V0, construire V1 ambitieuse, avancer sans demander validation à chaque micro-étape, documenter 100 étapes.
+- Organisation retenue : archive/v0, develop/v1, main inchangée ; GitHub référentiel permanent, Vercel preview avant production.
+- Propositions à confirmer : identité bleu nuit/émeraude, noms modules, architecture workers et fournisseurs, objectifs de catalogue et couverture, maintien secondaire des autres services.
+- Défaut constaté : candidature marquée envoyée lors de l'ouverture du lien ; à corriger.
+- Dépôt public : ne jamais y stocker données candidats, secrets ou documents personnels.
+- Sauvegarde Git du code ne constitue pas une sauvegarde de la base ou du stockage ; prévoir stratégie distincte autorisée.
