@@ -48,3 +48,5 @@
 - Offres : ne pas déduire expiration de la seule ancienneté ; erreur temporaire = état inconnu. Index local limité aux résultats chargés ; couverture inconnue si pays absent. Reprise exponentielle provisoire, non raccordée au cron ; pas de fréquence supplémentaire activée.
 
 - Matching : préférences facultatives et départage secondaire, score lexical provisoire non probabiliste, exigences inconnues à vérifier avant soumission. Adaptation initiale limitée à l'ordre des compétences, sans modifier les faits ni la chronologie. Aucun changement du moteur serveur historique.
+
+- Dossier : génération déterministe sans faits nouveaux, documents approuvés et appartenant au candidat uniquement. Autorisation spécifique à l'offre et à la révision, contrôle serveur transactionnel à implémenter. Aucune relance automatique après tentative incertaine ; reçu nécessaire pour confirmer. Revue préalable provisoire, mandat automatique futur à définir.
