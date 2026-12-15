@@ -8,3 +8,5 @@
 - Décision propriétaire : automatisation maximale et sollicitation minimale ; ne pas demander systématiquement le poste visé, proposer les offres compatibles avec le profil. Préférences facultatives et questions ciblées uniquement.
 
 - Proposition technique 008 : modèle canonique séparant faits, preuves, hypothèses métier, versions et consentements ; références privées cohérentes par propriétaire. Migration additive en preview, choix SQL et fournisseurs à confirmer aux étapes suivantes.
+
+- Proposition 009 : API versionnée, outbox transactionnelle, jobs à lease et retries bornés ; réconciliation obligatoire avant nouvelle tentative de soumission incertaine. Paramètres de retry provisoires, fournisseur non choisi.
