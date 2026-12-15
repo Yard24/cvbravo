@@ -98,12 +98,12 @@ export default function FileDrop({
           e.preventDefault();
           if (!occupe) traiter(e.dataTransfer.files?.[0]);
         }}
-        className={`block cursor-pointer rounded-3xl border-2 border-dashed px-5 py-9 text-center transition ${
+        className={`block cursor-pointer rounded-3xl focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand border-2 border-dashed px-5 py-9 text-center transition ${
           occupe ? "border-line bg-tile" : "border-brand/40 bg-brand-soft/50 hover:border-brand"
         }`}
       >
         <span className="display block text-lg font-bold">{titre}</span>
-        <span className="mt-1 block text-sm text-muted">
+        <span role="status" className="mt-1 block text-sm text-muted">
           {etat === "lecture" ? `Lecture du texte de la photo… ${progression} %` : etat === "envoi" ? "Envoi du fichier…" : etat === "analyse" ? "Lecture du document…" : aide}
         </span>
         <input
