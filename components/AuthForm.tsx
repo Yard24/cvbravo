@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ActionButton, Feedback } from "@/components/ui/Primitives";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -18,7 +19,7 @@ export default function AuthForm({ mode }: { mode: "connexion" | "inscription" }
   const router = useRouter();
   const params = useSearchParams();
   const suite = params.get("suite");
-  const destination = suite && suite.startsWith("/") && !suite.startsWith("//") ? suite : "/espace";
+  const destination = suite && suite.startsWith("/") && !suite.startsWith("//") && !suite.includes("\\") ? suite : "/espace";
   const [erreur, setErreur] = useState("");
   const [info, setInfo] = useState(params.get("erreur") ? "Le lien de confirmation est invalide ou expiré." : "");
   const [envoi, setEnvoi] = useState(false);
@@ -56,6 +57,8 @@ export default function AuthForm({ mode }: { mode: "connexion" | "inscription" }
           setInfo("Compte créé. Ouvrez le lien de confirmation que nous venons d'envoyer à votre adresse e-mail, puis connectez-vous.");
         }
       }
+    } catch {
+      setErreur("Connexion indisponible. Réessayez dans quelques instants.");
     } finally {
       setEnvoi(false);
     }
@@ -65,16 +68,16 @@ export default function AuthForm({ mode }: { mode: "connexion" | "inscription" }
 
   return (
     <form onSubmit={soumettre} className="card space-y-4" noValidate={false}>
-      {erreur && <p role="alert" className="alert-error">{erreur}</p>}
-      {info && <p role="status" className="alert-ok">{info}</p>}
+      {erreur && <Feedback kind="error">{erreur}</Feedback>}
+      {info && <Feedback kind="success">{info}</Feedback>}
       {mode === "inscription" && (
         <>
           <div>
-            <label htmlFor="nom" className="label">Nom et prénoms</label>
-            <input id="nom" name="nom" required autoComplete="name" className="input" />
+            <label htmlFor="nom" className="label">Nom et prénoms (facultatif)</label>
+            <input id="nom" name="nom" autoComplete="name" className="input" />
           </div>
           <div>
-            <label htmlFor="telephone" className="label">Téléphone (WhatsApp de préférence)</label>
+            <label htmlFor="telephone" className="label">Téléphone (facultatif)</label>
             <input id="telephone" name="telephone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+229 01 00 00 00 00" className="input" />
           </div>
         </>
@@ -96,9 +99,9 @@ export default function AuthForm({ mode }: { mode: "connexion" | "inscription" }
         />
         {mode === "inscription" && <p className="mt-1 text-xs text-muted">8 caractères au minimum.</p>}
       </div>
-      <button type="submit" disabled={envoi} className="btn-primary w-full">
+      <ActionButton type="submit" busy={envoi} className="w-full">
         {envoi ? "Un instant…" : mode === "connexion" ? "Se connecter" : "Créer mon compte"}
-      </button>
+      </ActionButton>
       <p className="text-center text-sm text-muted">
         {mode === "connexion" ? (
           <>Pas encore de compte ? <Link href={`/inscription${lienSuite}`} className="font-semibold text-brand">Créer un compte</Link></>
