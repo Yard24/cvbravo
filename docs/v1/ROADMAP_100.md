@@ -9,7 +9,7 @@ Chaque étape exige preuve vérifiable (commit, test ou recette), statut dans PR
 - [x] 004 — Auditer collecte et cron. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [x] 005 — Auditer authentification et RLS. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [x] 006 — Inventorier variables sans secrets. Critère : livrable correspondant vérifié, erreurs et limites documentées.
-- [ ] 007 — Établir tests de référence. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 007 — Établir tests de référence. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 008 — Définir modèle de données cible. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 009 — Définir contrats API et files de tâches. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 010 — Valider architecture et plan de migration. Critère : livrable correspondant vérifié, erreurs et limites documentées.
