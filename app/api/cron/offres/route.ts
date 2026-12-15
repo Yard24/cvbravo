@@ -82,17 +82,40 @@ async function collecter() {
   if (error) return NextResponse.json({ erreur: "Lecture des sources impossible." }, { status: 500 });
 
   const bilan: { source: string; statut: string; nouvelles: number }[] = [];
+  const deadline = Date.now() + 40_000;
   for (const s of sources ?? []) {
+    const remaining = deadline - Date.now();
+    if (remaining < 1000) {
+      bilan.push({ source: s.name, statut: "erreur : budget de collecte épuisé", nouvelles: 0 });
+      continue;
+    }
     let statut = "ok";
     let offres: OffreBrute[] = [];
     try {
       const res = await fetch(s.url, {
         headers: { "user-agent": "BravodocsBot/1.0 (lecture de flux RSS)", accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(Math.min(15000, remaining)),
         cache: "no-store",
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      offres = standardiser(await res.text());
+      const reader = res.body?.getReader();
+      if (!reader) throw new Error("Flux absent");
+      const decoder = new TextDecoder();
+      let xml = "", bytes = 0;
+      try {
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          bytes += value.byteLength;
+          if (bytes > 2_000_000) throw new Error("Flux trop volumineux");
+          xml += decoder.decode(value, { stream: true });
+        }
+        xml += decoder.decode();
+      } finally {
+        await reader.cancel().catch(() => {});
+        reader.releaseLock();
+      }
+      offres = standardiser(xml);
       if (offres.length === 0) statut = "ok (flux vide)";
     } catch (e) {
       statut = `erreur : ${e instanceof Error ? e.message.slice(0, 120) : "inconnue"}`;
