@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import CvBlockPreview from "./CvBlockPreview";
 import type { Cv, CvData } from "@/lib/types";
 
 export { MODELES } from "@/lib/modeles";
@@ -533,7 +534,7 @@ function Lagune({ d }: { d: CvData }) {
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-export default function CvPreview({ data, template }: { data: CvData; template: Cv["template"] }) {
+export default function CvPreview({ data, template, declarative = false }: { data: CvData; template: Cv["template"]; declarative?: boolean }) {
   const cadre = useRef<HTMLDivElement>(null);
   const feuille = useRef<HTMLDivElement>(null);
   const [echelle, setEchelle] = useState<number | null>(null);
@@ -563,7 +564,7 @@ export default function CvPreview({ data, template }: { data: CvData; template: 
         className="cv-sheet overflow-hidden rounded-lg bg-white text-neutral-900 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.45)] ring-1 ring-black/5"
         style={{ width: LARGEUR, minHeight: HAUTEUR, transform: `scale(${s})`, transformOrigin: "top left" }}
       >
-        {vide ? (
+        {declarative ? <CvBlockPreview data={d} template={template} /> : vide ? (
           <div style={{ minHeight: HAUTEUR, display: "grid", placeItems: "center", padding: 60, textAlign: "center", color: "#6b7280", fontSize: 22, lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans Variable', sans-serif" }}>
             <div>
               <p style={{ margin: 0, fontWeight: 700, color: "#111827" }}>Votre CV prend forme ici.</p>
