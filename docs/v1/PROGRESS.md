@@ -38,3 +38,11 @@ AGENTS, REQUIREMENTS et DECISIONS actualisés (6ebd7da3c3422771307068863763ced8a
 
 ## Audit RPC métier
 Étape 003 partielle : huit définitions inspectées en lecture seule. Les RPC serveur contrôlent un secret via une fonction interne ; matching individuel et préparation vérifient l'identité, préparation filtre le CV par propriétaire. Matching actuel : intersection de mots-clés, poids titre 3, seuil configurable (défaut 6), fenêtres de 3/45 jours selon mode, un match par utilisateur/offre, notification groupée. Pas de filtre explicite d'expiration ou d'éligibilité dans la fonction ; conflits ignorés, donc pas de recalcul des scores existants. Préparation : copie du CV, commande, tâche IA et dossier ; ne prouve ni adaptation ni soumission. Vérifier politiques, contraintes, concurrence et worker avant validation. Aucun test dynamique ni modification de base. Compteur 2/100 inchangé.
+
+
+## Lot 003–006
+003 : association ENTREPRYZ confirmée par .env.example et lib/config.ts ; inventaire et huit RPC déjà inspectés. Colonnes, contraintes et autres RPC à compléter.
+004 : vercel.json programme la collecte à 05:17 UTC chaque jour ; route RSS/Atom séquentielle, limite 60 items/source et 15 s/requête, durée totale 60 s. Correctif 9bcaad781a742e8de370e8ed94bb433dfd1e2f8d : secret manquant signalé, erreurs ingestion/matching visibles, réponse 502 si collecte partielle, matching inconnu null. Audit statique réalisé ; SSRF, pagination, budget global et tests restent à traiter.
+005 : politiques des 16 tables inspectées via pg_policies ; propriété et rôles présents, contrôle fin des privilèges de colonnes, fonctions de rôles, stockage et tests intercomptes encore requis. Middleware vérifie session, pas le rôle admin à lui seul. Aucun test d'accès dynamique.
+006 : quatre variables déclarées dans .env.example, usages confirmés dans config, cron et analyse documentaire. Deux publiques, deux serveur ; valeurs non reproduites. Recherche exhaustive du dépôt et configuration effective du déploiement à vérifier.
+Aucune modification de production. Compteur officiel 2/100 inchangé ; lot partiellement exécuté, build et tests non exécutés.
