@@ -5,3 +5,4 @@
 - Défaut constaté : candidature marquée envoyée lors de l'ouverture du lien ; à corriger.
 - Dépôt public : ne jamais y stocker données candidats, secrets ou documents personnels.
 - Sauvegarde Git du code ne constitue pas une sauvegarde de la base ou du stockage ; prévoir stratégie distincte autorisée.
+- Décision propriétaire : automatisation maximale et sollicitation minimale ; ne pas demander systématiquement le poste visé, proposer les offres compatibles avec le profil. Préférences facultatives et questions ciblées uniquement.
