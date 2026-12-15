@@ -131,3 +131,6 @@ Sélection indicative par secteur et tests catalogue ajoutés ; pays non utilis�
 
 ## 041–045 — Studio expérimental
 Route privée /espace/cv/studio-v1 : édition des champs et listes, ordre des expériences/formations, sélection des 180 configurations, couleurs, mode linéaire, aperçu 794×1123 px et mesure DOM de débordement. Tests unitaires ajoutés. État en mémoire seulement, pas de chargement de CV existant ni sauvegarde ; ordre global des rubriques et pagination réelle restent ouverts. Contraste personnalisé non contrôlé, CI et recette non confirmées. 45 étapes abordées, 20 cochées. Aucun déploiement.
+
+## 046–050 — exports partiels
+Versions temporaires restaurables en mémoire, impression navigateur PDF ATS linéaire, export texte et DOCX OOXML sans dépendance (5f0d9e9e, eaddc56c, 878fba66, 763bd7df). Pas de sauvegarde durable, PDF premium ni PNG ; Word linéaire sans photo ni styles premium. Tests d'ouverture Word, extraction PDF, fidélité, CI et impression non exécutés. Étapes 046–050 ouvertes ; 50 abordées, 20 cochées. Aucun déploiement.
