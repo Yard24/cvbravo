@@ -83,7 +83,10 @@ async function collecter() {
 
   const bilan: { source: string; statut: string; nouvelles: number }[] = [];
   const deadline = Date.now() + 40_000;
-  for (const s of sources ?? []) {
+  const ordered = [...(sources ?? [])].sort((a, b) =>
+    String(a.last_fetched_at ?? "").localeCompare(String(b.last_fetched_at ?? "")) || String(a.id).localeCompare(String(b.id))
+  );
+  for (const s of ordered) {
     const remaining = deadline - Date.now();
     if (remaining < 1000) {
       bilan.push({ source: s.name, statut: "erreur : budget de collecte épuisé", nouvelles: 0 });
@@ -92,10 +95,13 @@ async function collecter() {
     let statut = "ok";
     let offres: OffreBrute[] = [];
     try {
-      const res = await fetch(s.url, {
+      const url = new URL(s.url);
+      if (url.protocol !== "https:" || url.username || url.password) throw new Error("URL de source non autorisée");
+      const res = await fetch(url, {
         headers: { "user-agent": "BravodocsBot/1.0 (lecture de flux RSS)", accept: "application/rss+xml, application/atom+xml, application/xml, text/xml" },
         signal: AbortSignal.timeout(Math.min(15000, remaining)),
         cache: "no-store",
+        redirect: "error",
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const reader = res.body?.getReader();
