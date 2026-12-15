@@ -11,11 +11,18 @@ export const maxDuration = 60;
 
 const KINDS = ["cv", "memoire", "autre"];
 
-async function extraireTexte(buffer: Buffer, nom: string, ocr?: unknown, cv = false): Promise<string> {
+async function extraireTexte(buffer: Buffer, nom: string, ocr?: unknown, cv = false, notes: string[] = []): Promise<string> {
   const ext = nom.toLowerCase().split(".").pop();
   if (ext === "docx") {
     const mammoth = await import("mammoth");
     const { value } = await mammoth.extractRawText({ buffer });
+    if (cv) {
+      let count = 0;
+      try {
+        await mammoth.convertToHtml({ buffer }, { convertImage: mammoth.images.imgElement(async () => { count++; return { src: "" }; }) });
+        if (count) notes.push(`${count} image(s) Word détectée(s) : conservées dans le fichier original, texte non reconnu.`);
+      } catch { notes.push("Les médias Word n’ont pas pu être inspectés."); }
+    }
     return value;
   }
   if (ext === "pdf") {
@@ -66,13 +73,14 @@ export async function POST(request: NextRequest) {
   // (pour un mémoire, le nombre de mots fixe le prix : il est toujours compté ici, côté serveur).
   const estImage = /\.(jpe?g|png|webp)$/i.test(name);
   let texte = "";
+  const extractionNotes: string[] = [];
   try {
     if (estImage) {
       if (kind !== "cv" || typeof body?.text !== "string") throw new Error("FORMAT");
       if (body.text.length > 60000) return NextResponse.json({ erreur: "Texte OCR trop long. Importez le document en plusieurs parties." }, { status: 422 });
       texte = body.text;
     } else {
-      texte = await extraireTexte(bytes, name, body?.ocrPages, kind === "cv");
+      texte = await extraireTexte(bytes, name, body?.ocrPages, kind === "cv", extractionNotes);
     }
   } catch (e) {
     if (e instanceof Error && e.message.startsWith("OCR_REQUIRED:")) return NextResponse.json({ code: "OCR_REQUIRED", pages: e.message.slice(13).split(",").map(Number), erreur: "Reconnaissance des pages scannées nécessaire." }, { status: 422 });
@@ -107,5 +115,5 @@ export async function POST(request: NextRequest) {
     p_text: texte,
   });
   if (error) return NextResponse.json({ erreur: "Enregistrement impossible. Réessayez." }, { status: 500 });
-  return NextResponse.json({ id, mots, nom: name, cv: kind === "cv" ? analyserCv(texte) : undefined, sourceText: kind === "cv" ? texte : undefined, warnings: kind === "cv" ? inspectCvSource(texte) : undefined });
+  return NextResponse.json({ id, mots, nom: name, extractionNotes, cv: kind === "cv" ? analyserCv(texte) : undefined, sourceText: kind === "cv" ? texte : undefined, warnings: kind === "cv" ? inspectCvSource(texte) : undefined });
 }
