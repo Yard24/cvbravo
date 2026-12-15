@@ -90,3 +90,7 @@ Plan MIGRATION_PLAN.md (d5f11fa2ee576b0d8817282afdd34819171c5ca6) : architecture
 
 ## Étapes 012/013 — composants et navigation
 Primitives accessibles intégrées (e869249cfd8a2351283282aaa05dddffc92854b8), navigation publique orientée CV/emploi/modèles et fermeture Escape (e8fa8ab012a208a0336d8cb425d769c159a82dd4), espace connecté avec liens actifs, accès direct contenu et états accessibles (8ac12ac57e61f1c1f32d05e097c4346d44baf2e1). Code relu sur branche ; CI et recette clavier/mobile restent à vérifier. 13/100 jalons de feuille de route, non taux fonctionnel. Prochaine étape 014 accueil.
+
+
+## Étapes 014–017
+Accueil orienté carrière et import (3b638682), inscription simplifiée avec nom/téléphone facultatifs et gestion erreurs (2dbf706f, fe00ffcf), tableau de bord priorisant offres/candidatures et distinguant erreurs des zéros (22402cde), import avant choix modèle et état occupé (8bd472e0). Code intégré, CI et recette navigateur non confirmées. Import conserve comparaison source/JSON provisoire et RPC historiques ; idempotence serveur et questions intégrées restent à faire. 17/100 jalons de feuille de route, pas taux fonctionnel. Prochaine étape 018 catalogue.
