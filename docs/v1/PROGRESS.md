@@ -137,3 +137,6 @@ Versions temporaires restaurables en mémoire, impression navigateur PDF ATS lin
 
 ## 051–055 — assistant local
 Moteur consentement par portée, révocation et expiration ; sessions locales, questions limitées à trois, réponses et refus exclus des répétitions ; interface /espace/assistant-v1 ; contrat fournisseur IA avec contrôle consentement (2ae6d535, 4d490722). Tests ajoutés non exécutés. Pas de fournisseur réel, ni historique durable, ni chargement CV existant, ni fusion des réponses au CV. 55 étapes abordées, 20 cochées. Aucun déploiement.
+
+## 056–060 — fondation WhatsApp
+Webhook GET challenge et POST HMAC SHA256 sur corps brut, plafond 256 Kio, filtrage numéro professionnel, extraction texte et références média, règles STOP et fenêtre de notification (e14c0ac0, deb0c9f7). Trois tests synthétiques ajoutés (1436b3d0), non exécutés. POST renvoie volontairement 503 pour messages tant que boîte durable non raccordée ; aucun téléchargement média, envoi, liaison compte ou désinscription persistante. Configuration Meta et tests réels absents. 60 étapes abordées, 20 cochées. Aucun déploiement.
