@@ -82,3 +82,7 @@ DATA_MODEL.md, commit 62cd1e1b9b577caf9dff4e8932a728959837fed4, relu depuis deve
 
 ## Étape 009 — contrats API et jobs
 API_JOBS.md créé et relu sur develop/v1 (0cecbf53b83b4f4ae63eb1760b0492aabeeee90c) : routes, erreurs, autorisation, idempotence, graphe de tâches, leases, retries, réconciliation et tests attendus. Contrats documentaires uniquement ; aucune route ni worker nouveau déployé. 9/100 étapes validées (8 documentaires, 1 tests de référence). Prochaine étape 010.
+
+
+## Étapes 010/011
+Plan MIGRATION_PLAN.md (d5f11fa2ee576b0d8817282afdd34819171c5ca6) : architecture de travail et portes de recette, sans migration réelle. Code graphique intégré dans globals.css (483392d6c66757b02b92f856ac68c248e425612b) et layout.tsx (9b10f7dd284c47012086f524096e8d67837b4dd3), documentation 2208a67666165fb36dafe4007fe8345f895a0a8b. Build du run 49590890197 annulé après tests/typecheck réussis ; nouvelle CI à vérifier, rendu visuel non testé. 11/100 jalons de feuille de route, pas 11% fonctionnel ; étape 011 code intégré, recette en attente. Prochaine étape 012.
