@@ -16,8 +16,8 @@ Chaque étape exige preuve vérifiable (commit, test ou recette), statut dans PR
 
 ## Front-end
 - [x] 011 — Définir tokens graphiques. Critère : livrable correspondant vérifié, erreurs et limites documentées.
-- [ ] 012 — Définir composants accessibles. Critère : livrable correspondant vérifié, erreurs et limites documentées.
-- [ ] 013 — Refondre navigation. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 012 — Définir composants accessibles. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 013 — Refondre navigation. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 014 — Refondre accueil. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 015 — Refondre inscription. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 016 — Refondre tableau de bord. Critère : livrable correspondant vérifié, erreurs et limites documentées.
