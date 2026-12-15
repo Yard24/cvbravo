@@ -54,3 +54,7 @@ Commit e72f7fb781da7a2245b82883c616f290a6c2addb : budget de lancement des lectur
 
 ## Protection des routes administratives
 Étape 005 : commit 10bbf50a57d2b34b26eb8fd42d8edaed5a4aef59. Middleware contrôle désormais le rôle staff pour /admin et admin pour sources, tarifs, équipe et journal, conformément à la navigation existante. Refus par défaut si RPC échoue, redirection vers espace candidat et conservation des cookies rafraîchis. Ne remplace pas RLS ni les contrôles API. Tests de rôles, build et audit des privilèges de colonnes restent à réaliser. Aucun déploiement. 2/100 validées.
+
+
+## Clôture audit documentaire 003
+Inventaire réel via catalogues PostgreSQL : 16 tables, toutes avec clé primaire et RLS ; nombres de colonnes et contraintes PK/FK/UNIQUE/CHECK relevés. 25 RPC (correction du décompte initial 24), signatures et définitions examinées, toutes avec search_path fixé. Contrôles propriétaire des créations CV/commande/candidature, secret des opérations serveur, rôle admin des opérations équipe, paiement test conditionné au mode test. Les colonnes de rôle du profil ne sont pas modifiables par authenticated. Limites : matching lexical sans expiration ni recalcul, tâches IA non vérifiées en exécution, concurrence et références intercomptes à tester, configuration de paiement et privilèges restants à vérifier en 005/082/090. Aucun appel métier ni écriture SQL. Étape 003 audit documentaire terminé ; 3/100 étapes documentaires validées, aucune validation fonctionnelle complète. Prochaine étape 004.
