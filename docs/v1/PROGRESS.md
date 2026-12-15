@@ -74,3 +74,7 @@ Contrat .env.example et usages connus vérifiés sur develop/v1 : NEXT_PUBLIC_SU
 
 ## Validation des tests de référence 007
 Workflow V1 checks créé au commit 7402bc97870c7d9da6a87ecc82c662deb9f8b25b. Exécution GitHub Actions 49590890197 : npm ci, npm test et npm run typecheck terminés avec succès selon les statuts des étapes du job 152707667563. Build encore en cours lors du relevé. Tests synthétiques, aucune recette E2E ni validation production. Étape 007 tests de référence validée ; 7/100 étapes validées (six documentaires et une de tests automatisés). Build à vérifier séparément. Prochaine étape 008 modèle de données cible.
+
+
+## Étape 008 — modèle cible
+DATA_MODEL.md, commit 62cd1e1b9b577caf9dff4e8932a728959837fed4, relu depuis develop/v1 : entités, relations, invariants, mapping V0, migration additive et tests attendus. Modèle logique uniquement, aucune migration SQL ni validation fonctionnelle. 8/100 étapes validées (sept documentaires, une tests de référence). Prochaine étape 009.
