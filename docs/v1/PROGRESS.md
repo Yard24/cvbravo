@@ -134,3 +134,6 @@ Route privée /espace/cv/studio-v1 : édition des champs et listes, ordre des ex
 
 ## 046–050 — exports partiels
 Versions temporaires restaurables en mémoire, impression navigateur PDF ATS linéaire, export texte et DOCX OOXML sans dépendance (5f0d9e9e, eaddc56c, 878fba66, 763bd7df). Pas de sauvegarde durable, PDF premium ni PNG ; Word linéaire sans photo ni styles premium. Tests d'ouverture Word, extraction PDF, fidélité, CI et impression non exécutés. Étapes 046–050 ouvertes ; 50 abordées, 20 cochées. Aucun déploiement.
+
+## 051–055 — assistant local
+Moteur consentement par portée, révocation et expiration ; sessions locales, questions limitées à trois, réponses et refus exclus des répétitions ; interface /espace/assistant-v1 ; contrat fournisseur IA avec contrôle consentement (2ae6d535, 4d490722). Tests ajoutés non exécutés. Pas de fournisseur réel, ni historique durable, ni chargement CV existant, ni fusion des réponses au CV. 55 étapes abordées, 20 cochées. Aucun déploiement.
