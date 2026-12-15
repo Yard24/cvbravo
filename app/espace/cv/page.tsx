@@ -10,6 +10,7 @@ import { MODELES } from "@/lib/modeles";
 import { ChoixModele } from "@/components/CvForm";
 import { CLE_BROUILLON } from "@/components/CvAtelier";
 import { cvPropre } from "@/components/CvForm";
+import { locateCvEvidence } from "@/lib/cv-evidence";
 import { cvExploitable } from "@/lib/cvparse";
 import { dateFr, type Cv } from "@/lib/types";
 
@@ -117,6 +118,7 @@ export default function MesCv() {
               <div><h4 className="font-semibold">Texte source extrait</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{document.sourceText ?? "Texte indisponible"}</pre></div>
               <div><h4 className="font-semibold">Préremplissage proposé</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{JSON.stringify(document.cv ?? {}, null, 2)}</pre></div>
             </div>
+            {document.sourceText && document.cv && <details className="rounded-xl border border-line p-3"><summary className="cursor-pointer font-semibold">Correspondances dans le texte source</summary><ul className="mt-2 space-y-2 text-sm">{locateCvEvidence(document.sourceText, document.cv).map(e => <li key={e.path}><strong>{e.path}</strong> : {e.value} — {e.status === "not_found" ? "Correspondance littérale non trouvée" : `${e.status === "ambiguous" ? "Plusieurs correspondances" : "Correspondance"} : ligne(s) ${e.lines.join(", ")}`}</li>)}</ul><p className="mt-2 text-muted text-xs">Une correspondance textuelle ne prouve pas l’exactitude du champ.</p></details>}
             <p className="text-sm text-muted">Ce brouillon peut omettre des informations. Vous pourrez le corriger dans l’éditeur.</p>
             <button disabled={envoi} onClick={() => creerDepuis(document)} className="btn-primary">{envoi ? "Création…" : "Créer le brouillon à partir de cette analyse"}</button>
             <button disabled={envoi} onClick={() => setDocument(null)} className="btn-ghost">Fermer la comparaison</button>
