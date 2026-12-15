@@ -11,7 +11,7 @@ export const maxDuration = 60;
 
 const KINDS = ["cv", "memoire", "autre"];
 
-async function extraireTexte(buffer: Buffer, nom: string): Promise<string> {
+async function extraireTexte(buffer: Buffer, nom: string, ocr?: unknown, cv = false): Promise<string> {
   const ext = nom.toLowerCase().split(".").pop();
   if (ext === "docx") {
     const mammoth = await import("mammoth");
@@ -22,6 +22,14 @@ async function extraireTexte(buffer: Buffer, nom: string): Promise<string> {
     const { extractText, getDocumentProxy } = await import("unpdf");
     const pdf = await getDocumentProxy(new Uint8Array(buffer));
     const { text } = await extractText(pdf, { mergePages: false });
+    const missing = text.flatMap((page, i) => page.trim() ? [] : [i + 1]);
+    if (cv && missing.length) {
+      if (missing.length > 10) throw new Error("OCR_LIMIT");
+      if (!ocr || typeof ocr !== "object" || Array.isArray(ocr)) throw new Error("OCR_REQUIRED:" + missing.join(","));
+      const supplied = ocr as Record<string, unknown>;
+      if (missing.some(n => typeof supplied[n] !== "string" || !(supplied[n] as string).trim()) || JSON.stringify(supplied).length > 60000) throw new Error("OCR_INCOMPLETE");
+      return joinPdfPages(text.map((page,i)=>page.trim() ? page : supplied[i+1] as string));
+    }
     return joinPdfPages(text);
   }
   if (ext === "txt" || ext === "md") return buffer.toString("utf8");
@@ -64,9 +72,11 @@ export async function POST(request: NextRequest) {
       if (body.text.length > 60000) return NextResponse.json({ erreur: "Texte OCR trop long. Importez le document en plusieurs parties." }, { status: 422 });
       texte = body.text;
     } else {
-      texte = await extraireTexte(bytes, name);
+      texte = await extraireTexte(bytes, name, body?.ocrPages, kind === "cv");
     }
   } catch (e) {
+    if (e instanceof Error && e.message.startsWith("OCR_REQUIRED:")) return NextResponse.json({ code: "OCR_REQUIRED", pages: e.message.slice(13).split(",").map(Number), erreur: "Reconnaissance des pages scannées nécessaire." }, { status: 422 });
+    if (e instanceof Error && ["OCR_LIMIT","OCR_INCOMPLETE"].includes(e.message)) return NextResponse.json({ erreur: "Reconnaissance incomplète ou plus de dix pages scannées. Importez en plusieurs parties." }, { status: 422 });
     const format = e instanceof Error && e.message === "FORMAT";
     return NextResponse.json(
       {
@@ -78,7 +88,6 @@ export async function POST(request: NextRequest) {
     );
   }
   texte = normalizeSource(texte);
-  if (kind === "cv" && ext === "pdf" && !texte && typeof body?.text === "string" && body.text.length <= 60000) texte = normalizeSource(body.text);
   const mots = compterMots(texte);
   if (mots < 1) {
     return NextResponse.json(
