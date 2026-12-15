@@ -110,3 +110,7 @@ CI 49599085872 : tests/typecheck/build réussis, navigateur bloqué par Ubuntu 2
 
 ## Reprise OCR PDF
 Run 49601735339 : 17 tests réussis, typecheck échoué sur PDFDocumentProxy.destroy absent. Correctif 9e349297 ; fallback OCR PDF vide côté navigateur (bf2d8efa), rendu séquentiel, limite provisoire 10 pages et 2000 px, texte client non vérifié, réservé CV. PDF mixtes et médias Word restent ouverts. CI et recette OCR non confirmées. 20 jalons cochés, aucun nouveau jalon clôturé.
+
+
+## PDF mixtes et médias Word
+PDF : OCR demandé uniquement pour pages sans texte, fusion serveur dans ordre original et conservation texte natif (ed8715e9, 79ff6f47). Word : détection images intégrées via Mammoth et avertissement visible (46c8969e, 46488d18), original conservé ; pas encore extraction des pixels ni OCR des médias. Pages contenant texte et image non couvertes, pages réellement blanches peuvent bloquer. CI nouvelle non confirmée ; 20 jalons cochés, aucun nouveau clôturé.
