@@ -38,3 +38,5 @@
 - Studio 041–045 : prototype privé sans persistance, réorganisation intra-section, aperçu A4 à 96 dpi approximatif, avertissement sans troncature. Pas de garantie impression ; sauvegarde et versions à intégrer ensuite.
 
 - Exports : première version linéaire textuelle, impression native navigateur et DOCX minimal ; pas de prétention de fidélité graphique premium. Historique limité à la session pour éviter stockage local persistant de données privées. PNG et persistance durable à compléter.
+
+- Assistant : consentements séparés par finalité, refus par défaut, questions différables, session locale expérimentale. Aucun fournisseur externe choisi ni appel payant. Consentement local non suffisant pour candidature réelle ; persistance et contrôle serveur requis.
