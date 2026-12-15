@@ -43,9 +43,11 @@ export default function AdminOffres() {
     try {
       const res = await fetch("/api/cron/offres", { method: "POST" });
       const json = await res.json();
-      if (!res.ok) throw new Error();
+      if (!res.ok && !Array.isArray(json.sources)) throw new Error();
       const nouvelles = (json.sources ?? []).reduce((s: number, x: { nouvelles: number }) => s + x.nouvelles, 0);
-      setMessage(`Collecte terminée : ${nouvelles} nouvelle(s) offre(s), ${json.correspondances} correspondance(s) avec des CV.`);
+      const erreurs = (json.sources ?? []).filter((x: { statut: string }) => x.statut.startsWith("erreur")).length;
+      const matching = json.correspondances == null ? "matching non disponible" : `${json.correspondances} correspondance(s) avec des CV`;
+      setMessage(`${json.incomplet || !res.ok ? "Collecte partielle" : "Collecte terminée"} : ${nouvelles} nouvelle(s) offre(s), ${matching}, ${erreurs} source(s) en erreur.`);
     } catch {
       setMessage("La collecte a échoué.");
     }
