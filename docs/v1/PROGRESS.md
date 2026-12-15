@@ -146,3 +146,6 @@ Inventaire de neuf sources candidates non vérifiées, politique d'autorisation,
 
 ## 066–070 — cycle de vie offres
 Utilitaires état selon échéance explicite et HTTP, index inversé en mémoire, calcul de reprise et sélection sources dues, couverture par pays explicite (8b436b9c). Filtre des 100 correspondances chargées et erreurs de lecture visibles (53889f66). Quatre tests ajoutés dont 10 000 annonces synthétiques, non exécutés. Aucun contrôle réseau de liens, index serveur, planificateur durable ni mesure réelle de couverture. 70 étapes abordées, 20 cochées. Aucun déploiement.
+
+## 071–075 — matching explicable
+Moteur pur de préférences facultatives, exclusion des offres expirées ou exigences explicitement non satisfaites, signalement des exigences inconnues, score lexical avec preuves issues du CV, classement et adaptation par réorganisation des compétences sans suppression (63c074f2). Trois tests ajoutés (76854af8), non exécutés. Pas de raccordement RPC, extraction des exigences ni persistance des préférences ; score non calibré. 75 étapes abordées, 20 cochées. Aucun déploiement.
