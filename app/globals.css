@@ -1,68 +1,96 @@
 @import "tailwindcss";
-@import "@fontsource-variable/inter";
 @import "@fontsource-variable/plus-jakarta-sans";
 @import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/sora";
 
-/* ========== Jetons de la charte « Dark Canvas » (clair si le téléphone est en mode clair) ========== */
+/* ========== Charte « Le bureau » : papier, encre bleu nuit, vert Bravo, surligneur ==========
+   Le thème est choisi par l'attribut data-theme sur <html> (bouton clair/sombre).
+   Sans JavaScript, on suit le réglage du téléphone. */
 :root {
-  color-scheme: dark;
-  --bd-bg: #0b1220;
-  --bd-surface: #111c2e;
-  --bd-elevated: #1b2940;
-  --bd-border: rgba(255, 255, 255, 0.08);
-  --bd-text: #fafafa;
-  --bd-muted: #a1a1aa;
-  --bd-accent: #6ee7b7;
-  --bd-accent-hover: #34d399;
-  --bd-success-ink: #a7f3d0;
-  --bd-focus: #6ee7b7;
-  --bd-on-accent: #0a0a0a;
-  --bd-accent-soft: rgba(110, 231, 183, 0.14);
-  --bd-glass: rgba(255, 255, 255, 0.06);
-  --bd-glass-border: rgba(255, 255, 255, 0.12);
-  --bd-nav: rgba(11, 18, 32, 0.92);
-  --bd-warn-soft: rgba(251, 191, 36, 0.14);
-  --bd-warn-ink: #fcd34d;
-  --bd-info-soft: rgba(56, 189, 248, 0.14);
-  --bd-info-ink: #7dd3fc;
-  --bd-danger-soft: rgba(248, 113, 113, 0.12);
-  --bd-danger-ink: #fca5a5;
-  --bd-danger-line: rgba(248, 113, 113, 0.35);
-  --bd-neutral-soft: rgba(255, 255, 255, 0.08);
-  --bd-neutral-ink: #d4d4d8;
-  --bd-glow: rgba(110, 231, 183, 0.08);
+  color-scheme: light;
+  --bd-bg: #eef1ee;
+  --bd-surface: #ffffff;
+  --bd-elevated: #e3e8e4;
+  --bd-border: rgba(16, 33, 58, 0.12);
+  --bd-text: #10213a;
+  --bd-muted: #4d5a6a;
+  --bd-accent: #0b6e4f;
+  --bd-accent-hover: #08573e;
+  --bd-success-ink: #075a40;
+  --bd-focus: #0b6e4f;
+  --bd-on-accent: #ffffff;
+  --bd-accent-soft: #d6eee3;
+  --bd-glass: rgba(16, 33, 58, 0.05);
+  --bd-glass-border: rgba(16, 33, 58, 0.1);
+  --bd-nav: rgba(238, 241, 238, 0.9);
+  --bd-warn-soft: #fff3c4;
+  --bd-warn-ink: #7a5300;
+  --bd-info-soft: #e1ecfb;
+  --bd-info-ink: #1d4a86;
+  --bd-danger-soft: #fdeceb;
+  --bd-danger-ink: #a12a22;
+  --bd-danger-line: #f3c2be;
+  --bd-neutral-soft: #e6ebe8;
+  --bd-neutral-ink: #4d5a6a;
+  --bd-glow: rgba(11, 110, 79, 0.08);
+  --bd-paper: #ffffff;
+  --bd-shadow: 0 1px 2px rgba(16, 33, 58, 0.06), 0 18px 40px -22px rgba(16, 33, 58, 0.35);
+  --bd-ink-band: #10213a;
+  --bd-on-ink-band: #f4f6f2;
 }
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bd-bg: #f8fafc;
-    --bd-surface: #ffffff;
-    --bd-elevated: #f1f5f9;
-    --bd-border: rgba(0, 0, 0, 0.08);
-    --bd-text: #0f172a;
-    --bd-muted: #475569;
-    /* vert un ton plus soutenu que #059669 pour garder un contraste lisible sur fond clair */
-    --bd-accent: #047857;
-    --bd-accent-hover: #065f46;
-    --bd-success-ink: #065f46;
-    --bd-focus: #047857;
-    --bd-on-accent: #ffffff;
-    --bd-accent-soft: #d1fae5;
-    --bd-glass: rgba(255, 255, 255, 0.7);
-    --bd-glass-border: rgba(0, 0, 0, 0.08);
-    --bd-nav: rgba(248, 250, 252, 0.94);
-    --bd-warn-soft: #fef3c7;
-    --bd-warn-ink: #92400e;
-    --bd-info-soft: #e0f2fe;
-    --bd-info-ink: #075985;
-    --bd-danger-soft: #fef2f2;
-    --bd-danger-ink: #991b1b;
-    --bd-danger-line: #fecaca;
-    --bd-neutral-soft: #f1f5f9;
-    --bd-neutral-ink: #475569;
-    --bd-glow: rgba(4, 120, 87, 0.07);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bd-bg: #0d1726;
+  --bd-surface: #142236;
+  --bd-elevated: #1b2c44;
+  --bd-border: rgba(226, 234, 244, 0.1);
+  --bd-text: #eef2f6;
+  --bd-muted: #a3b0c0;
+  --bd-accent: #5fd3b4;
+  --bd-accent-hover: #86e2c9;
+  --bd-success-ink: #a9ecd9;
+  --bd-focus: #5fd3b4;
+  --bd-on-accent: #07261c;
+  --bd-accent-soft: rgba(95, 211, 180, 0.14);
+  --bd-glass: rgba(255, 255, 255, 0.05);
+  --bd-glass-border: rgba(255, 255, 255, 0.1);
+  --bd-nav: rgba(13, 23, 38, 0.9);
+  --bd-warn-soft: rgba(255, 216, 77, 0.14);
+  --bd-warn-ink: #ffe17a;
+  --bd-info-soft: rgba(125, 176, 245, 0.14);
+  --bd-info-ink: #a9c8f5;
+  --bd-danger-soft: rgba(240, 120, 110, 0.13);
+  --bd-danger-ink: #f6aaa3;
+  --bd-danger-line: rgba(240, 120, 110, 0.35);
+  --bd-neutral-soft: rgba(255, 255, 255, 0.07);
+  --bd-neutral-ink: #c9d3df;
+  --bd-glow: rgba(95, 211, 180, 0.08);
+  --bd-paper: #fdfdfb;
+  --bd-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+  --bd-ink-band: #0b6e4f;
+  --bd-on-ink-band: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bd-bg: #0d1726;
+    --bd-surface: #142236;
+    --bd-elevated: #1b2c44;
+    --bd-border: rgba(226, 234, 244, 0.1);
+    --bd-text: #eef2f6;
+    --bd-muted: #a3b0c0;
+    --bd-accent: #5fd3b4;
+    --bd-accent-hover: #86e2c9;
+    --bd-success-ink: #a9ecd9;
+    --bd-focus: #5fd3b4;
+    --bd-on-accent: #07261c;
+    --bd-accent-soft: rgba(95, 211, 180, 0.14);
+    --bd-glass: rgba(255, 255, 255, 0.05);
+    --bd-glass-border: rgba(255, 255, 255, 0.1);
+    --bd-nav: rgba(13, 23, 38, 0.9);
+    --bd-paper: #fdfdfb;
+    --bd-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 24px 50px -24px rgba(0, 0, 0, 0.7);
+    --bd-ink-band: #0b6e4f;
+    --bd-on-ink-band: #ffffff;
   }
 }
 
@@ -80,7 +108,10 @@
   --color-on-brand: var(--bd-on-accent);
   --color-glass: var(--bd-glass);
   --color-glass-line: var(--bd-glass-border);
-  --color-sun: #f0a31a;
+  --color-sheet: var(--bd-paper);
+  --color-band: var(--bd-ink-band);
+  --color-on-band: var(--bd-on-ink-band);
+  --color-sun: #ffd84d;
   --color-sun-soft: var(--bd-warn-soft);
   --color-warn-ink: var(--bd-warn-ink);
   --color-info-soft: var(--bd-info-soft);
@@ -90,8 +121,8 @@
   --color-danger-line: var(--bd-danger-line);
   --color-neutral-soft: var(--bd-neutral-soft);
   --color-neutral-ink: var(--bd-neutral-ink);
-  --font-display: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 html {
@@ -105,19 +136,31 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
+h3 {
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+/* Titres en serif. Règle hors couche : elle l'emporte sur font-extrabold, trop lourd pour une serif. */
 h1,
-h2,
-h3,
+h2:not(.font-sans),
 .display {
   font-family: var(--font-display);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-weight: 560;
+  font-variation-settings: "opsz" 96, "SOFT" 40;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
   text-wrap: balance;
 }
 :focus-visible {
   outline: 3px solid var(--bd-focus);
   outline-offset: 2px;
+}
+::selection {
+  background: #ffd84d;
+  color: #10213a;
 }
 
 @layer components {
@@ -130,23 +173,23 @@ h3,
   .btn-sun,
   .btn-ghost,
   .btn-danger {
-    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg px-7 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-7 py-3 text-base font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply bg-brand text-on-brand hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_8px_24px_rgba(110,231,183,0.25)];
+    @apply bg-brand text-on-brand hover:-translate-y-0.5 hover:bg-brand-dark hover:shadow-[0_10px_24px_-10px_var(--bd-accent)];
   }
   .btn-secondary,
   .btn-ghost {
     @apply border border-line bg-transparent text-ink hover:border-muted hover:bg-glass;
   }
   .btn-sun {
-    @apply bg-sun text-[#0a0a0a] hover:brightness-95;
+    @apply bg-sun text-[#10213a] hover:brightness-95;
   }
   .btn-danger {
     @apply border border-danger-line bg-transparent text-danger-ink hover:bg-danger-soft;
   }
   .card {
-    @apply rounded-2xl border border-line bg-surface p-5 sm:p-6;
+    @apply rounded-2xl border border-line bg-surface p-5 shadow-[var(--bd-shadow)] sm:p-6;
   }
   .tile {
     @apply rounded-3xl border border-line bg-surface p-6 sm:p-8;
@@ -184,13 +227,13 @@ h3,
     @apply bg-danger-soft text-danger-ink;
   }
   .section {
-    @apply py-16;
+    @apply py-20 sm:py-24;
   }
   .section-head {
-    @apply mx-auto mb-10 max-w-2xl text-center;
+    @apply mb-12 max-w-2xl;
   }
   .section-head h2 {
-    @apply mb-4 text-[clamp(2rem,4vw,3rem)] font-extrabold;
+    @apply mb-4 text-[clamp(2.1rem,4.4vw,3.4rem)];
   }
   .section-head p {
     @apply text-lg text-muted;
@@ -202,7 +245,7 @@ h3,
     @apply text-sm font-semibold text-brand;
   }
   .price-tag {
-    @apply text-2xl font-extrabold text-brand;
+    @apply text-2xl font-bold text-ink;
   }
   .price-tag small {
     @apply text-sm font-normal text-muted;
@@ -224,17 +267,59 @@ h3,
   }
 }
 
-/* ========== Barre de navigation flottante, en verre ========== */
+/* ========== En-tête : transparent en haut de page, papier dépoli au défilement ========== */
 .navbar {
-  background: color-mix(in srgb, var(--bd-surface) 72%, transparent);
-  border-color: var(--bd-glass-border);
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 .navbar.scrolled {
   background: var(--bd-nav);
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.25);
+  border-bottom-color: var(--bd-border);
+  backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+}
+
+/* ========== Feuilles de papier (illustrations de documents) ========== */
+.sheet {
+  background: var(--bd-paper);
+  color: #10213a;
+  border-radius: 6px;
+  box-shadow: var(--bd-shadow);
+}
+.sheet-line {
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: #dfe5e1;
+}
+.surligne {
+  background: linear-gradient(104deg, transparent 0.6%, #ffd84d 2%, #ffd84d 97%, transparent 99%);
+  border-radius: 3px;
+}
+/* Points de conduite d'une carte des prix */
+.leader {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted var(--bd-border);
+  transform: translateY(-0.35em);
+}
+
+/* ========== Un seul moment animé : les documents se posent sur le bureau ========== */
+@keyframes poser {
+  from {
+    opacity: 0;
+    transform: translate(var(--dx, 0), 40px) rotate(var(--r0, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) rotate(var(--r, 0deg));
+  }
+}
+.pose {
+  transform: rotate(var(--r, 0deg));
+  animation: poser 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--delai, 0s);
 }
 
 /* ========== Halo de l'ouverture ========== */

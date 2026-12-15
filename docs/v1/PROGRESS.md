@@ -162,3 +162,6 @@ CI 49618543856 sur 79b76e29 : installation, tests, typecheck, build et smoke nav
 ## 2026-12-15 — Lot d'intégration publié
 - Vérifié localement : npm test (50 réussis, 0 échec), npm run typecheck, next build ; captures sombre et clair, ordinateur et téléphone, sans débordement horizontal ; export Word ouvert dans LibreOffice.
 - Non vérifié : parcours connectés de bout en bout (pas de compte de test), lecture OCR sur un vrai scan.
+
+## 2026-12-15 : refonte visuelle
+Fait : jetons de couleur clair/sombre, bouton de thème (site public, espace, connexion), en-tête pleine largeur transparent puis dépoli, logo, accueil réécrit, FAQ et galerie de modèles restylées. Vérifié : typecheck, build, captures clair/sombre sur ordinateur et téléphone de /, /cv, /memoires, /business-plan, /connexion, /cv/creer sans débordement horizontal ni erreur de page. Non vérifié : pages connectées (pas de session de test).

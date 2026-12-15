@@ -8,8 +8,8 @@ export default function ModelesVitrine() {
   return (
     <div className="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
       {MODELES.map((m) => (
-        <figure key={m.code} className="lift w-[290px] shrink-0 snap-center md:w-auto">
-          <Link href={`/cv/creer?modele=${m.code}`} className="group block rounded-3xl border border-line bg-surface p-3 transition-colors hover:border-brand">
+        <figure key={m.code} className="w-[290px] shrink-0 snap-center md:w-auto">
+          <Link href={`/cv/creer?modele=${m.code}`} className="group block rounded-3xl border border-line bg-paper p-3 transition-colors hover:border-brand">
             <div aria-hidden="true" className="relative h-[360px] overflow-hidden rounded-2xl bg-tile">
               <div className="pointer-events-none absolute left-1/2 top-4 w-[794px] origin-top -translate-x-1/2 scale-[0.33] select-none lg:scale-[0.4]">
                 <CvPreview template={m.code} data={CV_EXEMPLE} />

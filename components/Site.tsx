@@ -4,11 +4,18 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { NavLink, SkipLink } from "@/components/ui/Primitives";
 import { usePathname } from "next/navigation";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export function Logo({ href = "/" }: { href?: string }) {
   return (
-    <Link href={href} className="display text-2xl font-extrabold tracking-[-0.03em] text-ink" aria-label="CV Bravo, accueil">
-      CV<span className="text-brand">Bravo</span>.
+    <Link href={href} className="group inline-flex items-center gap-2.5 text-ink" aria-label="CV Bravo, accueil">
+      {/* Une feuille au coin plié, cochée */}
+      <svg aria-hidden="true" width="30" height="34" viewBox="0 0 30 34" className="shrink-0 transition-transform group-hover:-rotate-6">
+        <path d="M3 1h17l9 9v20a3 3 0 0 1-3 3H3a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z" className="fill-brand" />
+        <path d="M20 1v6a3 3 0 0 0 3 3h6z" fill="#ffd84d" />
+        <path d="M8 19l4.5 4.5L22 14" fill="none" stroke="var(--bd-on-accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="display text-[1.55rem] leading-none tracking-[-0.03em]">CV Bravo</span>
     </Link>
   );
 }
@@ -43,8 +50,8 @@ export function SiteHeader() {
   const actif = (href: string) => href.startsWith("/#") ? false : (pathname === href || pathname.startsWith(href + "/"));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-      <div className={`navbar mx-auto max-w-[1200px] rounded-2xl border px-4 py-2.5 sm:px-5 ${defile || ouvert ? "scrolled" : ""}`}>
+    <header className={`navbar fixed inset-x-0 top-0 z-50 ${defile || ouvert ? "scrolled" : ""}`}>
+      <div className="wrap py-3">
         <div className="flex items-center justify-between gap-4">
           <Logo />
           <nav aria-label="Navigation principale" className="hidden md:block">
@@ -55,9 +62,12 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="hidden items-center gap-2 md:flex">
-            <Link href="/connexion" className="rounded-lg px-4 py-2 text-[0.9375rem] font-semibold text-ink hover:bg-glass">Se connecter</Link>
+            <ThemeToggle />
+            <Link href="/connexion" className="rounded-full px-4 py-2 text-[0.9375rem] font-semibold text-ink hover:bg-glass">Se connecter</Link>
             <Link href="/cv/creer" className="btn-primary !min-h-10 !px-5 !py-2 !text-[0.9375rem]">Créer mon CV</Link>
           </div>
+          <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle />
           <button
             type="button"
             ref={menuButton}
@@ -65,21 +75,22 @@ export function SiteHeader() {
             aria-expanded={ouvert}
             aria-controls="menu-mobile"
             aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"}
-            className="-mr-1 flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-lg hover:bg-glass md:hidden"
+            className="-mr-1 flex h-11 w-11 flex-col items-center justify-center gap-[5px] rounded-full hover:bg-glass"
           >
             <span className={`block h-0.5 w-5 rounded bg-ink transition ${ouvert ? "translate-y-[7px] rotate-45" : ""}`}></span>
             <span className={`block h-0.5 w-5 rounded bg-ink transition ${ouvert ? "opacity-0" : ""}`}></span>
             <span className={`block h-0.5 w-5 rounded bg-ink transition ${ouvert ? "-translate-y-[7px] -rotate-45" : ""}`}></span>
           </button>
+          </div>
         </div>
         {
-          <nav id="menu-mobile" aria-label="Navigation mobile" hidden={!ouvert} className="pb-2 pt-3 md:hidden">
-            <ul className="flex flex-col border-t border-line pt-2">
+          <nav id="menu-mobile" aria-label="Navigation mobile" hidden={!ouvert} className="pb-4 pt-3 md:hidden">
+            <ul className="flex flex-col border-t border-line">
               {LIENS.map((l) => (
-                <li key={l.href}><Link href={l.href} onClick={() => setOuvert(false)} className="block rounded-lg px-2 py-3 text-base font-medium text-muted hover:bg-glass hover:text-ink">{l.label}</Link></li>
+                <li key={l.href}><Link href={l.href} onClick={() => setOuvert(false)} className="display block border-b border-line py-3.5 text-2xl text-ink">{l.label}</Link></li>
               ))}
             </ul>
-            <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="mt-5 grid grid-cols-2 gap-3">
               <Link href="/connexion" className="btn-secondary">Se connecter</Link>
               <Link href="/cv/creer" className="btn-primary">Créer mon CV</Link>
             </div>
@@ -96,7 +107,7 @@ export function SiteFooter() {
     ["Votre compte", [["/inscription", "Créer un compte"], ["/connexion", "Se connecter"], ["/espace/commandes", "Suivre mes commandes"], ["/espace/offres", "Mes offres d'emploi"]]],
   ];
   return (
-    <footer className="mt-24 border-t border-line">
+    <footer className="mt-24 border-t border-line bg-surface">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Logo />
@@ -106,7 +117,7 @@ export function SiteFooter() {
         </div>
         {colonnes.map(([titre, liens]) => (
           <div key={titre}>
-            <h2 className="text-sm font-semibold text-ink">{titre}</h2>
+            <h2 className="font-sans text-sm font-bold tracking-normal text-ink">{titre}</h2>
             <ul className="mt-4 space-y-2.5">
               {liens.map(([href, label]) => (
                 <li key={href}><Link href={href} className="text-[0.9375rem] text-muted transition-colors hover:text-ink">{label}</Link></li>
@@ -127,7 +138,7 @@ export function PublicPage({ children }: { children: React.ReactNode }) {
     <>
       <SkipLink target="public-content" />
       <SiteHeader />
-      <main id="public-content" tabIndex={-1} className="pt-24">{children}</main>
+      <main id="public-content" tabIndex={-1} className="pt-20">{children}</main>
       <SiteFooter />
     </>
   );

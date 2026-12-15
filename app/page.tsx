@@ -1,160 +1,200 @@
 import Link from "next/link";
 import { PublicPage } from "@/components/Site";
-import Effets from "@/components/Effets";
 import HeroVisuel from "@/components/HeroVisuel";
 import ModelesVitrine from "@/components/ModelesVitrine";
 import Faq from "@/components/Faq";
-import { lireReglages } from "@/lib/settings";
-import { NIVEAUX_REDACTION, fcfa } from "@/lib/pricing";
 import CvPreview from "@/components/CvPreview";
+import { FeuilleCarteBp, FeuilleMemoire, PostIt } from "@/components/Documents";
+import { lireReglages } from "@/lib/settings";
+import { NIVEAUX_REDACTION, ORDRE_URGENCES, fcfa, prixRelecture } from "@/lib/pricing";
 import { CV_EXEMPLE } from "@/lib/exemple";
 
 export const revalidate = 300;
 
-function Icone({ nom }: { nom: "cv" | "memoire" | "plan" | "cloche" }) {
-  const chemins = {
-    cv: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path><circle cx="10" cy="12" r="2"></circle><path d="M7 18a3 3 0 0 1 6 0"></path><path d="M15 12h2M15 16h2"></path></>,
-    memoire: <><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></>,
-    plan: <><path d="M3 3v18h18"></path><path d="M7 15l4-4 3 3 5-6"></path></>,
-    cloche: <><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></>,
-  };
-  return (
-    <span className="inline-grid h-11 w-11 place-items-center rounded-xl bg-brand-soft text-brand">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{chemins[nom]}</svg>
-    </span>
-  );
-}
-
-const ETAPES = [
-  ["01", "Vous déposez", "Votre CV, votre mémoire ou la description de votre projet, depuis votre téléphone."],
-  ["02", "Le prix s'affiche", "Il est calculé tout de suite, avant toute commande. Pas de surprise ensuite."],
-  ["03", "Vous validez", "Votre commande part en production et vous suivez son avancement dans votre espace."],
-];
+const nombre = (n: number) => new Intl.NumberFormat("fr-FR").format(n);
 
 function Coche({ children }: { children: React.ReactNode }) {
   return (
-    <li className="flex items-center gap-2 py-2 text-[0.9375rem] text-muted">
-      <span aria-hidden="true" className="font-bold text-brand">✓</span>
-      {children}
+    <li className="flex gap-3">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="mt-0.5 shrink-0 text-brand"><path d="M20 6 9 17l-5-5" /></svg>
+      <span>{children}</span>
     </li>
   );
 }
 
+/** Une ligne de la carte des prix, avec points de conduite. */
+function LignePrix({ libelle, detail, prix }: { libelle: string; detail?: string; prix: string }) {
+  return (
+    <li className="py-3.5">
+      <div className="flex items-end gap-3">
+        <span className="font-semibold text-ink">{libelle}</span>
+        <span aria-hidden="true" className="leader" />
+        <span className="whitespace-nowrap font-bold tabular-nums text-ink">{prix}</span>
+      </div>
+      {detail && <p className="mt-0.5 text-sm text-muted">{detail}</p>}
+    </li>
+  );
+}
+
+const ETAPES: [string, string][] = [
+  ["Vous déposez", "Votre CV, votre mémoire ou quelques lignes sur votre projet, depuis votre téléphone."],
+  ["Le prix s'affiche", "Il est calculé tout de suite, avant toute commande. Pas de surprise ensuite."],
+  ["Vous suivez", "La commande part en production. Vous suivez son avancement et recevez le document dans votre espace."],
+];
+
 export default async function Accueil() {
   const reglages = await lireReglages();
   const ref = reglages.relecture;
+  const exempleMots = 18400;
+  const exemplePrix = prixRelecture(exempleMots, "3j", ref);
 
   return (
     <PublicPage>
-      <Effets />
-
       {/* ========== OUVERTURE ========== */}
-      <section className="hero-glow relative flex min-h-[calc(100vh-5rem)] items-center overflow-hidden max-sm:min-h-0 max-sm:pb-16 max-sm:pt-6">
-        <div className="wrap grid items-center gap-16 lg:grid-cols-2">
-          <div className="reveal max-lg:text-center">
-            <h1 className="mb-6 text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
-              Vos documents importants.<br /><span className="text-brand">Bien faits.</span>
+      <section className="overflow-hidden">
+        <div className="wrap grid items-center gap-10 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-24">
+          <div>
+            <h1 className="text-[clamp(2.7rem,6.4vw,5.4rem)] leading-[1.02]">
+              Vos documents importants, bien faits.
             </h1>
-            <p className="mb-10 max-w-[500px] text-lg text-muted max-lg:mx-auto">
-              Un CV repris automatiquement, un mémoire corrigé à temps, un business plan sur mesure. Déposez, on s&apos;occupe du reste.
+            <p className="mt-7 max-w-[34rem] text-lg leading-relaxed text-muted sm:text-xl">
+              Un CV refait à partir de l&apos;ancien, les offres d&apos;emploi qui vous correspondent, un mémoire corrigé à
+              temps, un business plan sur mesure. Vous déposez, nous nous occupons du reste.
             </p>
-            <div className="flex flex-wrap gap-4 max-lg:justify-center">
+            <div className="mt-9 flex flex-wrap gap-3">
               <Link href="/cv/creer" className="btn-primary">Créer mon CV gratuitement</Link>
-              <Link href="#services" className="btn-secondary">Découvrir les services</Link>
+              <Link href="/memoires" className="btn-secondary">Faire corriger un mémoire</Link>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted max-lg:justify-center">
-              {["Sans inscription pour commencer", "Prix affichés avant de commander", "Documents privés"].map((x) => (
-                <li key={x} className="flex items-center gap-2">
-                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="text-brand"><path d="M20 6 9 17l-5-5" /></svg>
-                  {x}
-                </li>
-              ))}
+            <ul className="mt-8 grid gap-2 text-[0.9375rem] text-muted sm:grid-cols-2">
+              <Coche>Sans inscription pour commencer</Coche>
+              <Coche>Prix affiché avant de commander</Coche>
+              <Coche>Paiement en francs CFA</Coche>
+              <Coche>Documents visibles par vous seul</Coche>
             </ul>
           </div>
-
-          <div className="reveal">
-            <HeroVisuel />
-          </div>
+          <HeroVisuel />
         </div>
       </section>
 
       {/* ========== SERVICES ========== */}
-      <section id="services" className="section scroll-mt-20">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <h2>Tout ce dont vous avez besoin.</h2>
-            <p>Des services pensés pour aller vite, sans mauvaise surprise.</p>
+      <section id="services" className="scroll-mt-20 border-t border-line">
+        <div className="wrap section">
+          <div className="section-head">
+            <h2>Trois services, le même soin.</h2>
+            <p>Chacun commence sur votre téléphone et se termine par un document prêt à envoyer.</p>
           </div>
 
-          <div className="grid auto-rows-[minmax(180px,auto)] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <Link href="/cv" className="bento-item reveal flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 sm:col-span-2 sm:row-span-2">
+          <div className="divide-y divide-line border-y border-line">
+            {/* CV et emploi */}
+            <article className="grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16">
               <div>
-                <div className="mb-4 flex items-center justify-between"><Icone nom="cv" /><span className="badge-green">Sans inscription</span></div>
-                <h3 className="mb-2 text-xl font-bold leading-snug">CV repris automatiquement</h3>
-                <p className="mb-4 text-[0.9375rem] text-muted">Déposez votre CV (Word, PDF ou photo). Il est refait sur un modèle soigné, puis comparé chaque jour aux offres d&apos;emploi.</p>
-              </div>
-              <div aria-hidden="true" className="relative mb-5 h-[230px] overflow-hidden rounded-2xl bg-tile [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
-                <div className="pointer-events-none absolute left-1/2 top-5 w-[794px] origin-top -translate-x-1/2 scale-[0.4] select-none">
-                  <CvPreview template="moderne" data={CV_EXEMPLE} />
+                <p className="text-sm font-semibold text-brand">CV et emploi, gratuit</p>
+                <h3 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">Votre CV refait, sans rien ressaisir.</h3>
+                <p className="mt-4 max-w-xl text-lg text-muted">
+                  Déposez votre CV actuel en Word, en PDF ou en photo. Ses informations sont reprises dans un modèle
+                  soigné, puis comparées chaque jour aux offres d&apos;emploi publiées.
+                </p>
+                <ul className="mt-6 space-y-2.5 text-[0.9375rem] text-ink">
+                  <Coche>Chaque rubrique reste modifiable à la main</Coche>
+                  <Coche>Téléchargement en PDF et en Word</Coche>
+                  <Coche>Une notification quand une offre vous correspond</Coche>
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href="/cv/creer" className="btn-primary">Créer mon CV</Link>
+                  <Link href="/cv" className="btn-ghost">Comment ça marche</Link>
                 </div>
               </div>
-              <p className="price-tag">Gratuit <small>/ création et PDF</small></p>
-            </Link>
-
-            <Link href="/memoires" className="bento-item reveal flex flex-col justify-between rounded-3xl border border-line bg-surface p-6 sm:col-span-2">
-              <div>
-                <div className="mb-4"><Icone nom="memoire" /></div>
-                <h3 className="mb-2 text-xl font-bold leading-snug">Relecture &amp; correction</h3>
-                <p className="mb-4 text-[0.9375rem] text-muted">Un mémoire sans fautes, rendu à temps. Le prix dépend du nombre de mots et du délai choisi.</p>
+              <div aria-hidden="true" className="relative h-[380px] overflow-hidden rounded-[28px] bg-tile sm:h-[440px]">
+                <div className="absolute left-1/2 top-10 h-[420px] w-[300px] -translate-x-1/2 rotate-[2deg] overflow-hidden rounded-[6px] shadow-[var(--bd-shadow)] sm:w-[330px]">
+                  <div className="w-[794px] origin-top-left scale-[0.378] sm:scale-[0.416]">
+                    <CvPreview template="classique" data={CV_EXEMPLE} />
+                  </div>
+                </div>
+                <PostIt className="absolute bottom-8 right-5 rotate-[3deg] sm:right-8" titre="3 offres correspondent" texte="à votre CV cette semaine" />
               </div>
-              <p className="price-tag">Dès {fcfa(ref.prix_min)} <small>/ {fcfa(ref.prix_ref)} les {new Intl.NumberFormat("fr-FR").format(ref.mots_ref)} mots</small></p>
-            </Link>
+            </article>
 
-            <Link href="/business-plan" className="bento-item reveal flex flex-col justify-between rounded-3xl border border-line bg-surface p-6">
-              <div>
-                <div className="mb-4"><Icone nom="plan" /></div>
-                <h3 className="mb-2 text-xl font-bold leading-snug">Business plan</h3>
-                <p className="mb-4 text-[0.9375rem] text-muted">Ne payez que les parties dont vous avez besoin.</p>
+            {/* Relecture */}
+            <article className="grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16">
+              <div className="lg:order-2">
+                <p className="text-sm font-semibold text-brand">Mémoires, dès {fcfa(ref.prix_min)}</p>
+                <h3 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">Un mémoire sans fautes, rendu à temps.</h3>
+                <p className="mt-4 max-w-xl text-lg text-muted">
+                  Orthographe, grammaire, accords et style, relus par une personne. Le prix dépend du nombre de mots et du
+                  délai choisi, et il baisse au mot quand le document est long.
+                </p>
+                <ul className="mt-6 space-y-2.5 text-[0.9375rem] text-ink">
+                  <Coche>{fcfa(ref.prix_ref)} pour {nombre(ref.mots_ref)} mots</Coche>
+                  <Coche>Livraison possible en moins de 12 heures</Coche>
+                  <Coche>Assistance à la rédaction, de la licence au master</Coche>
+                </ul>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link href="/memoires" className="btn-primary">Calculer mon prix</Link>
+                  <Link href="/memoires#assistance" className="btn-ghost">Assistance à la rédaction</Link>
+                </div>
               </div>
-              <p className="price-tag">À la carte</p>
-            </Link>
+              <div aria-hidden="true" className="relative h-[380px] overflow-hidden rounded-[28px] bg-tile sm:h-[440px] lg:order-1">
+                <FeuilleMemoire className="absolute left-1/2 top-10 w-[290px] -translate-x-1/2 -rotate-[2deg] sm:w-[340px]" />
+                <div className="absolute bottom-7 left-5 right-5 flex items-center justify-between gap-3 rounded-2xl bg-surface px-4 py-3 shadow-[var(--bd-shadow)] sm:left-8 sm:right-auto sm:min-w-[300px]">
+                  <span className="text-sm text-muted">{nombre(exempleMots)} mots, en moins de 3 jours</span>
+                  <span className="whitespace-nowrap font-bold tabular-nums text-ink">{fcfa(exemplePrix)}</span>
+                </div>
+              </div>
+            </article>
 
-            <Link href="/espace/offres" className="bento-item reveal flex flex-col justify-between rounded-3xl border border-line bg-surface p-6">
+            {/* Business plan */}
+            <article className="grid items-center gap-10 py-14 lg:grid-cols-2 lg:gap-16">
               <div>
-                <div className="mb-4"><Icone nom="cloche" /></div>
-                <h3 className="mb-2 text-xl font-bold leading-snug">Offres d&apos;emploi</h3>
-                <p className="mb-4 text-[0.9375rem] text-muted">Les offres qui vous correspondent, directement dans votre espace.</p>
+                <p className="text-sm font-semibold text-brand">Business plan, à la carte</p>
+                <h3 className="display mt-3 text-[clamp(1.9rem,3.4vw,2.6rem)]">Ne payez que les parties utiles.</h3>
+                <p className="mt-4 max-w-xl text-lg text-muted">
+                  Un dossier pour la banque n&apos;a pas besoin des mêmes parties qu&apos;un dossier pour un concours. Vous
+                  cochez, le total s&apos;affiche, notre équipe rédige.
+                </p>
+                <ul className="mt-6 space-y-2.5 text-[0.9375rem] text-ink">
+                  <Coche>Étude de marché, financement, prévisionnel</Coche>
+                  <Coche>Total mis à jour à chaque case</Coche>
+                  <Coche>Livré dans votre espace</Coche>
+                </ul>
+                <div className="mt-8">
+                  <Link href="/business-plan" className="btn-primary">Composer mon plan</Link>
+                </div>
               </div>
-              <p className="price-tag">Gratuit</p>
-            </Link>
+              <div aria-hidden="true" className="relative h-[380px] overflow-hidden rounded-[28px] bg-tile sm:h-[440px]">
+                <FeuilleCarteBp className="absolute left-1/2 top-1/2 w-[290px] -translate-x-1/2 -translate-y-1/2 rotate-[1.5deg] sm:w-[330px]" />
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
       {/* ========== MODÈLES ========== */}
-      <section id="modeles" className="section scroll-mt-24">
-        <div className="wrap">
-          <div className="section-head reveal">
-            <h2>Des modèles qui donnent envie de lire.</h2>
-            <p>Choisissez un style, vos informations s&apos;y placent toutes seules. Vous pouvez changer de modèle à tout moment.</p>
+      <section id="modeles" className="scroll-mt-20 bg-surface">
+        <div className="wrap section">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="section-head !mb-0">
+              <h2>Des modèles qui donnent envie de lire.</h2>
+              <p>Choisissez un style, vos informations s&apos;y placent toutes seules. Vous changez de modèle quand vous voulez.</p>
+            </div>
+            <Link href="/cv/creer" className="btn-secondary">Essayer avec mes informations</Link>
           </div>
-          <div className="reveal"><ModelesVitrine /></div>
+          <div className="mt-12"><ModelesVitrine /></div>
         </div>
       </section>
 
       {/* ========== COMMENT ÇA MARCHE ========== */}
-      <section id="process" className="section scroll-mt-20">
-        <div className="wrap">
-          <div className="section-head reveal">
+      <section id="process" className="scroll-mt-20">
+        <div className="wrap section">
+          <div className="section-head">
             <h2>Comment ça marche.</h2>
-            <p>Trois étapes, et vous suivez tout depuis votre téléphone.</p>
+            <p>Trois étapes, et tout se suit depuis votre téléphone.</p>
           </div>
-          <ol className="grid gap-6 md:grid-cols-3">
-            {ETAPES.map(([n, titre, texte]) => (
-              <li key={n} className="reveal rounded-2xl border border-line bg-surface p-6">
-                <span aria-hidden="true" className="mb-4 block text-5xl font-extrabold leading-none text-brand/25">{n}</span>
-                <h3 className="mb-2 text-lg font-bold">{titre}</h3>
-                <p className="text-[0.9375rem] text-muted">{texte}</p>
+          <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
+            {ETAPES.map(([titre, texte], i) => (
+              <li key={titre} className="border-t-2 border-ink pt-6">
+                <span className="display block text-5xl text-brand">{i + 1}</span>
+                <h3 className="mt-4 text-xl font-bold">{titre}</h3>
+                <p className="mt-2 text-muted">{texte}</p>
               </li>
             ))}
           </ol>
@@ -162,92 +202,71 @@ export default async function Accueil() {
       </section>
 
       {/* ========== TARIFS ========== */}
-      <section id="tarifs" className="section scroll-mt-20">
-        <div className="wrap">
-          <div className="section-head reveal">
+      <section id="tarifs" className="scroll-mt-20 border-t border-line">
+        <div className="wrap section grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="section-head !mb-0 lg:sticky lg:top-28 lg:self-start">
             <h2>Le prix, avant de commander.</h2>
-            <p>Tout est affiché. Vous décidez en connaissance de cause.</p>
-          </div>
-
-          <div className="grid items-start gap-6 lg:grid-cols-3">
-            <div className="lift reveal flex flex-col items-center rounded-3xl border border-line bg-surface p-10 text-center">
-              <h3 className="mb-4 text-lg font-semibold text-muted">Relecture</h3>
-              <p className="mb-2 text-4xl font-extrabold">Dès {fcfa(ref.prix_min)}</p>
-              <p className="text-sm text-muted">{fcfa(ref.prix_ref)} les {new Intl.NumberFormat("fr-FR").format(ref.mots_ref)} mots</p>
-              <ul className="my-6 w-full text-left">
-                <Coche>Orthographe, grammaire et style</Coche>
-                <Coche>Prix dégressif selon le nombre de mots</Coche>
-                <Coche>Délai au choix, jusqu&apos;à moins de 12 h</Coche>
-              </ul>
-              <Link href="/memoires" className="btn-secondary mt-auto">Calculer mon prix</Link>
-            </div>
-
-            <div className="lift reveal flex flex-col items-center rounded-3xl border border-brand bg-[linear-gradient(180deg,var(--color-brand-soft)_0%,var(--color-surface)_60%)] p-10 text-center">
-              <span className="badge-green mb-4">Sans inscription</span>
-              <h3 className="mb-4 text-lg font-semibold text-muted">CV &amp; Emploi</h3>
-              <p className="mb-2 text-4xl font-extrabold">Gratuit</p>
-              <p className="text-sm text-muted">Création, modèles et PDF</p>
-              <ul className="my-6 w-full text-left">
-                <Coche>CV refait automatiquement</Coche>
-                <Coche>Modèles soignés</Coche>
-                <Coche>Comparaison aux offres</Coche>
-                <Coche>Téléchargement PDF</Coche>
-              </ul>
-              <Link href="/cv/creer" className="btn-primary mt-auto">Créer mon CV</Link>
-            </div>
-
-            <div className="lift reveal flex flex-col items-center rounded-3xl border border-line bg-surface p-10 text-center">
-              <h3 className="mb-4 text-lg font-semibold text-muted">Business Plan</h3>
-              <p className="mb-2 text-4xl font-extrabold">À la carte</p>
-              <p className="text-sm text-muted">Prix par élément coché</p>
-              <ul className="my-6 w-full text-left">
-                <Coche>Étude de marché</Coche>
-                <Coche>Plan de financement</Coche>
-                <Coche>Prévisionnel</Coche>
-                <Coche>Paiement à la carte</Coche>
-              </ul>
-              <Link href="/business-plan" className="btn-secondary mt-auto">Composer mon plan</Link>
+            <p>Tout est affiché en francs CFA. Vous décidez en connaissance de cause, et rien n&apos;est facturé avant votre validation.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/memoires" className="btn-primary">Calculer un prix de relecture</Link>
             </div>
           </div>
 
-          <div className="reveal mt-6 grid gap-6 rounded-3xl border border-line bg-surface p-8 lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center">
-            <div>
-              <h3 className="text-lg font-bold">Assistance à la rédaction de mémoire</h3>
-              <p className="mt-1 text-[0.9375rem] text-muted">Un accompagnement du sujet à la soutenance. Vous restez l&apos;auteur de votre mémoire.</p>
-            </div>
-            <dl className="flex flex-wrap gap-x-8 gap-y-4">
-              {NIVEAUX_REDACTION.map((n) => (
-                <div key={n.code}>
-                  <dt className="text-sm text-muted">{n.label}</dt>
-                  <dd className="whitespace-nowrap text-xl font-extrabold tabular-nums">{fcfa(reglages.redaction[n.code])}</dd>
-                </div>
+          <div className="rounded-[28px] border border-line bg-surface p-6 shadow-[var(--bd-shadow)] sm:p-10">
+            <h3 className="font-bold text-ink">CV et emploi</h3>
+            <ul className="mt-1 divide-y divide-line">
+              <LignePrix libelle="Création de CV, modèles et PDF" prix="Gratuit" />
+              <LignePrix libelle="Alertes d'offres d'emploi" prix="Gratuit" />
+            </ul>
+
+            <h3 className="mt-8 font-bold text-ink">Relecture de mémoire</h3>
+            <ul className="mt-1 divide-y divide-line">
+              <LignePrix libelle="Document court" detail="Prix minimum" prix={fcfa(ref.prix_min)} />
+              <LignePrix libelle={`${nombre(ref.mots_ref)} mots`} detail="Le prix au mot baisse quand le document s'allonge" prix={fcfa(ref.prix_ref)} />
+              {ORDRE_URGENCES.filter((u) => u !== "standard" && ref.urgences[u]).map((u) => (
+                <LignePrix key={u} libelle={ref.urgences[u].label} prix={`+ ${Math.round((ref.urgences[u].coef - 1) * 100)} %`} />
               ))}
-            </dl>
-            <Link href="/memoires#assistance" className="btn-secondary shrink-0">En savoir plus</Link>
+            </ul>
+
+            <h3 id="assistance-prix" className="mt-8 font-bold text-ink">Assistance à la rédaction</h3>
+            <ul className="mt-1 divide-y divide-line">
+              {NIVEAUX_REDACTION.map((n) => (
+                <LignePrix key={n.code} libelle={n.label} detail={n.detail} prix={fcfa(reglages.redaction[n.code])} />
+              ))}
+            </ul>
+
+            <h3 className="mt-8 font-bold text-ink">Business plan</h3>
+            <ul className="mt-1 divide-y divide-line">
+              <LignePrix libelle="À la carte" detail="Prix par partie cochée, total affiché avant de payer" prix="Selon le choix" />
+            </ul>
           </div>
         </div>
       </section>
+
       {/* ========== QUESTIONS ========== */}
-      <section id="questions" className="section scroll-mt-24">
-        <div className="wrap">
-          <div className="section-head reveal">
+      <section id="questions" className="scroll-mt-20 bg-surface">
+        <div className="wrap section grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="section-head !mb-0">
             <h2>Vos questions.</h2>
             <p>Ce qu&apos;on nous demande le plus souvent avant de commencer.</p>
           </div>
-          <div className="reveal"><Faq /></div>
+          <Faq />
         </div>
       </section>
 
       {/* ========== APPEL FINAL ========== */}
-      <section className="wrap pb-4 pt-8">
-        <div className="reveal relative overflow-hidden rounded-[2rem] bg-brand px-8 py-14 text-center text-on-brand sm:px-14">
-          <div aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10" />
-          <div aria-hidden="true" className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-black/10" />
-          <h2 className="relative mx-auto max-w-2xl text-[clamp(1.875rem,4vw,2.75rem)] font-extrabold">Votre prochain document commence ici.</h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg opacity-85">Un CV en quelques minutes, un mémoire relu dans les temps, un business plan à votre mesure.</p>
-          <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/cv/creer" className="btn bg-on-brand text-brand hover:-translate-y-0.5">Créer mon CV</Link>
-            <Link href="/memoires" className="btn border border-current/30 text-on-brand hover:bg-white/10">Calculer un prix de relecture</Link>
+      <section className="wrap pt-20">
+        <div className="relative overflow-hidden rounded-[32px] bg-band px-7 py-14 text-on-band sm:px-14 sm:py-20">
+          <div className="relative max-w-2xl">
+            <h2 className="text-[clamp(2.1rem,4.6vw,3.6rem)]">Votre prochain document commence ici.</h2>
+            <p className="mt-5 text-lg opacity-85">Un CV en quelques minutes, un mémoire relu dans les temps, un business plan à votre mesure.</p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/cv/creer" className="btn bg-sun text-[#10213a] hover:-translate-y-0.5">Créer mon CV</Link>
+              <Link href="/memoires" className="btn border border-current/30 hover:bg-white/10">Calculer un prix de relecture</Link>
+            </div>
+          </div>
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 right-10 hidden w-[300px] rotate-[8deg] lg:block">
+            <FeuilleMemoire />
           </div>
         </div>
       </section>

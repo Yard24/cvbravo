@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/Site";
-import { ActionButton, Feedback, LoadingState, NavLink, SkipLink } from "@/components/ui/Primitives";
+import ThemeToggle from "@/components/ThemeToggle";
+import { Feedback, LoadingState, NavLink, SkipLink } from "@/components/ui/Primitives";
 
 type Profil = { id: string; full_name: string | null; phone: string | null; is_admin: boolean; is_moderator: boolean };
 type Ctx = { userId: string; email: string; profil: Profil; rafraichirNotifs: () => void };
@@ -99,7 +100,7 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
     <EspaceContext.Provider value={{ ...ctx, rafraichirNotifs }}>
       <SkipLink target="workspace-content" />
       <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-xl print:hidden">
-        <div className="wrap flex h-14 items-center justify-between gap-3">
+        <div className="wrap flex h-16 items-center justify-between gap-3">
           <Logo href="/espace" />
           <div className="flex items-center gap-2 text-sm">
             {equipe && (
@@ -107,7 +108,8 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
                 {zone === "admin" ? "Espace client" : ctx.profil.is_admin ? "Administration" : "Commandes à traiter"}
               </Link>
             )}
-            <ActionButton onClick={deconnexion} className="!min-h-11 !px-3 !py-1.5 !text-sm">Déconnexion</ActionButton>
+            <ThemeToggle />
+            <button type="button" onClick={deconnexion} className="btn-ghost !min-h-11 !px-4 !py-1.5 !text-sm">Déconnexion</button>
           </div>
         </div>
         <nav aria-label={zone === "admin" ? "Administration" : "Mon espace"} className="wrap flex gap-1 overflow-x-auto pb-2">
@@ -115,7 +117,7 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
             <NavLink key={l.href} href={l.href} active={actif(l.href)} className="shrink-0">
               {l.label}
               {l.href === "/espace/notifications" && nonLues > 0 && (
-                <span className="ml-1.5 rounded-full bg-sun px-1.5 py-0.5 text-xs text-[#0a0a0a]">{nonLues}</span>
+                <span className="ml-1.5 rounded-full bg-sun px-1.5 py-0.5 text-xs text-[#10213a]">{nonLues}</span>
               )}
             </NavLink>
           ))}

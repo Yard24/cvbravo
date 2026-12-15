@@ -62,3 +62,6 @@
 - Retiré du site public : pages d'essai /cv/catalogue-v1, /cv/apercu-v1, /espace/cv/studio-v1, /espace/assistant-v1. Les bibliothèques et leurs tests restent dans le dépôt.
 - Accueil et navigation : retour à l'ouverture de la marque (trois services) ; menu CV et emploi, Mémoires, Business plan, Tarifs.
 - Vercel : déploiements automatiques désactivés pour develop/v1 (quota gratuit dépassé par les commits unitaires) ; seule la branche main déploie.
+
+## 2026-12-15 : charte « Le bureau » et bouton clair/sombre
+Le propriétaire juge le design trop générique. Nouvelle direction : fond papier clair (#eef1ee), encre bleu nuit (#10213a), vert Bravo (#0b6e4f, menthe #5fd3b4 en sombre), surligneur jaune (#ffd84d) ; titres en Fraunces, texte en Plus Jakarta Sans (Inter et Sora retirés). Le thème suit le téléphone puis le choix du bouton (attribut data-theme, mémorisé dans localStorage bd_theme, appliqué avant l'affichage). Accueil réécrit : documents posés sur un bureau (seule animation), services en rangées avec de vraies illustrations (mémoire corrigé, business plan, CV), carte des prix lue dans bd_settings, plus d'apparition au défilement.
