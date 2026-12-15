@@ -118,3 +118,7 @@ PDF : OCR demandé uniquement pour pages sans texte, fusion serveur dans ordre o
 
 ## 026–030 — intégration anticipée
 Revue de provenance et questions facultatives limitées, validation des réponses nom/poste/début et intégration avant brouillon (1d6c9390, 8de0fb5f). Corpus synthétique FR/EN et tests de validation ajoutés. Réponses non persistées séparément, provenance non durable, couverture corpus limitée ; CI à confirmer. Les étapes 020, 022–030 restent ouvertes, 20 jalons cochés. Aucun déploiement.
+
+
+## 031–035 — moteur déclaratif expérimental
+Schéma versionné, blocs sans troncature, styles, photo locale filtrée et pictogrammes décoratifs (41bc4bcc, f60eca84), aperçu opt-in (eeda05d3), page synthétique /cv/apercu-v1 (a92cacde), tests unitaires ajoutés. Pagination CSS préliminaire (break-inside, widows/orphans), pas de découpage A4 mesuré ni export validé. Ancien rendu reste défaut. CI non confirmée. Développement atteint 035, 20 jalons cochés ; validations humaines différées selon demande, lacunes techniques restent ouvertes.
