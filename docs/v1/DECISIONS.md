@@ -22,3 +22,5 @@
 - 020–021 : smoke Chromium sur trois largeurs, Playwright version épinglée installé en CI ; validation extension et taille partagée, pas de garantie MIME/signature. Garder 020 ouvert jusqu'à recette.
 
 - 022–025 : préserver source normalisée et séparateurs de pages ; signatures préliminaires ne remplacent pas validation complète. OCR scan PDF et extraction médias Word restent ouverts ; ne pas déclarer fidélité intégrale.
+
+- OCR PDF : fallback local pour PDF sans texte, limite provisoire 10 pages, 2000 px ; pas de service OCR payant ajouté. Texte OCR non attesté et à vérifier ; PDF mixtes non couverts.
