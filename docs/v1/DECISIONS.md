@@ -18,3 +18,5 @@
 - 014–017 : accueil carrière, nom/téléphone facultatifs à l'inscription, import avant choix du modèle, services secondaires conservés ; aucune promesse de bot WhatsApp actif.
 
 - 018–020 : filtres sur métadonnées réelles, bibliothèque en lecture/téléchargement uniquement, pas de suppression avant politique de conservation ; recette navigateur obligatoire avant clôture 020.
+
+- 020–021 : smoke Chromium sur trois largeurs, Playwright version épinglée installé en CI ; validation extension et taille partagée, pas de garantie MIME/signature. Garder 020 ouvert jusqu'à recette.
