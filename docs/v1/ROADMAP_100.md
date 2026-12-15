@@ -6,7 +6,7 @@ Chaque étape exige preuve vérifiable (commit, test ou recette), statut dans PR
 - [x] 001 — Inventorier routes et composants. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [x] 002 — Auditer extraction documentaire. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [x] 003 — Auditer schéma et RPC Supabase. Critère : livrable correspondant vérifié, erreurs et limites documentées.
-- [ ] 004 — Auditer collecte et cron. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 004 — Auditer collecte et cron. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 005 — Auditer authentification et RLS. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 006 — Inventorier variables sans secrets. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 007 — Établir tests de référence. Critère : livrable correspondant vérifié, erreurs et limites documentées.
