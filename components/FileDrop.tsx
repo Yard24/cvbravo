@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { CvData } from "@/lib/types";
 
@@ -38,6 +38,7 @@ export default function FileDrop({
   onDone: (doc: DocumentAnalyse) => void;
 }) {
   const id = useId();
+  const running = useRef(false);
   const accepteImages = kind === "cv";
   const [etat, setEtat] = useState<"repos" | "lecture" | "envoi" | "analyse">("repos");
   const [progression, setProgression] = useState(0);
@@ -45,7 +46,7 @@ export default function FileDrop({
   const [fait, setFait] = useState<DocumentAnalyse | null>(null);
 
   async function traiter(file: File | undefined) {
-    if (!file) return;
+    if (!file || running.current) return;
     setErreur("");
     setFait(null);
     const image = accepteImages && (IMAGE.test(file.name));
@@ -56,6 +57,7 @@ export default function FileDrop({
     const supabase = createClient();
     const propre = file.name.normalize("NFD").replace(/[^\w.\-]+/g, "_").slice(-80);
     const path = `${userId}/${kind}/${Date.now()}-${propre}`;
+    running.current = true;
     try {
       let texteImage: string | undefined;
       if (image) {
@@ -66,7 +68,7 @@ export default function FileDrop({
         } catch {
           throw new Error("La lecture de la photo a échoué. Vérifiez votre connexion, ou envoyez le CV en PDF ou Word.");
         }
-        if (texteImage.split(/\s+/).length < 15) throw new Error("Texte illisible sur cette photo. Reprenez-la bien à plat et bien éclairée, ou envoyez le CV en PDF ou Word.");
+        if (!texteImage.trim()) throw new Error("Texte illisible sur cette photo. Reprenez-la bien à plat et bien éclairée, ou envoyez le CV en PDF ou Word.");
       }
       setEtat("envoi");
       const { error } = await supabase.storage.from("bd-documents").upload(path, file, { contentType: file.type || undefined });
@@ -84,6 +86,7 @@ export default function FileDrop({
     } catch (e) {
       setErreur(e instanceof Error ? e.message : "Une erreur est survenue.");
     } finally {
+      running.current = false;
       setEtat("repos");
     }
   }
