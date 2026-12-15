@@ -6,7 +6,7 @@ import type { CvData } from "@/lib/types";
 
 import type { CvSourceWarning } from "@/lib/cv-source";
 
-export type DocumentAnalyse = { id: string; mots: number; nom: string; cv?: CvData; sourceText?: string; warnings?: CvSourceWarning[] };
+export type DocumentAnalyse = { id: string; mots: number; nom: string; cv?: CvData; sourceText?: string; warnings?: CvSourceWarning[]; extractionNotes?: string[] };
 
 import { documentFormat, MAX_DOCUMENT_BYTES } from "@/lib/document-format";
 const MAX = MAX_DOCUMENT_BYTES;
@@ -160,6 +160,7 @@ export default function FileDrop({
       </label>
       <div aria-live="polite" className="mt-3 space-y-2">
         {erreur && <p role="alert" className="alert-error">{erreur}</p>}
+        {fait?.extractionNotes?.map((note, i) => <p key={i} className="text-sm text-muted">{note}</p>)}
         {fait && (
           <p className="alert-ok">
             <strong>{fait.nom}</strong> reçu : {new Intl.NumberFormat("fr-FR").format(fait.mots)} mots lus.
