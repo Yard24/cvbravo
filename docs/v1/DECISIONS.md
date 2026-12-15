@@ -34,3 +34,5 @@
 - Références utilisateur : neuf CV, un visuel publicitaire exclu du comptage. 20 variantes par famille, sans reproduction exacte ni données personnelles des références. Aucun indicateur graphique de niveau ; texte explicite uniquement. Version linéaire ATS proposée sans garantie universelle. Les modèles historiques restent à harmoniser.
 
 - Exigence propriétaire : finition premium comparable aux références, neuf compositions maîtres distinctes puis vingt variantes chacune. Les configurations ne valent pas modèles validés. Suggestions sectorielles non contraignantes ; mode linéaire et sans photo par défaut, pas de règles pays inventées. Recette humaine différée.
+
+- Studio 041–045 : prototype privé sans persistance, réorganisation intra-section, aperçu A4 à 96 dpi approximatif, avertissement sans troncature. Pas de garantie impression ; sauvegarde et versions à intégrer ensuite.
