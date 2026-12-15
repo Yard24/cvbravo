@@ -50,3 +50,7 @@ Aucune modification de production. Compteur officiel 2/100 inchangé ; lot parti
 
 ## Collecte bornée
 Commit e72f7fb781da7a2245b82883c616f290a6c2addb : budget de lancement des lectures 40 s, timeout individuel plafonné à 15 s, lecture progressive limitée à 2 Mo par flux, sources non traitées signalées. Les appels RPC ne sont pas bornés par ce budget ; reprise équitable des sources et protection SSRF restent à implémenter. Seuils provisoires choisis pour la route de 60 s. Tests/build non exécutés. Le propriétaire prévoit une recette ultérieure ; poursuivre le code sans confondre implémentation et validation. 2/100 validées.
+
+
+## Protection des routes administratives
+Étape 005 : commit 10bbf50a57d2b34b26eb8fd42d8edaed5a4aef59. Middleware contrôle désormais le rôle staff pour /admin et admin pour sources, tarifs, équipe et journal, conformément à la navigation existante. Refus par défaut si RPC échoue, redirection vers espace candidat et conservation des cookies rafraîchis. Ne remplace pas RLS ni les contrôles API. Tests de rôles, build et audit des privilèges de colonnes restent à réaliser. Aucun déploiement. 2/100 validées.
