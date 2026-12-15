@@ -22,3 +22,6 @@ Node 22.16.0, ts-node transpile-only CommonJS : reproduction manuelle des deux m
 
 ## Tests reproductibles
 Étape 007 : scripts/test-unit.cjs créé (042a87df51700e9868602cc31709a36d667805a3), commandes npm test et npm run typecheck ajoutées (05e79df28011ea1547879a77fd0d17f547cc792d). Harnais isolé utilisant TypeScript déjà déclaré, sans nouvelle dépendance. Exécution du nouveau script et compilation complète non vérifiées. Roadmap synchronisée pour 001 et 002. Compteur 2/100. Prochaine action : exécuter les commandes sur le dépôt, puis audit base et détection des incertitudes.
+
+## Questions de clarification
+Étapes 027/028 anticipées : moteur déterministe de questions pour champs manquants et correspondances incertaines (dba2ffeee57b5b37ba86ec907986f8edfddba369), trois tests ajoutés (a88543fc66d22a6c00ae9eada6ad1bfad67db658), lanceur actualisé (87a018bb886973da984ab48248d660e5e09ec81c). Contact facultatif, aucune exigence de photo ou expérience, aucune modification automatique des données. Pas encore intégré à l'interface ou WhatsApp ; tests nouveaux non exécutés. Compteur 2/100. Prochaine action : exécution reproductible, interface de réponses et audit base.
