@@ -102,3 +102,7 @@ Catalogue recherche accent-insensible et filtre style (6e9d1f6b), bibliothèque 
 
 ## 020–021
 CI 49597672316 réussie sur 1f12cdb9 (catalogue et documents). Tests navigateur publics 360/768/1440 ajoutés (7a6303df, a7a50be1), exécution non confirmée ; accessibilité complète et espace connecté non couverts. Validation commune extension/type de document/taille 20 Mio et rejet vide intégrée client/serveur (caae0308, 1d505fbb, 5385d8c5), tests limites ajoutés (b85a5ed2), CI à confirmer. Validation de signature binaire et corpus restent à faire. 20 jalons intégrés sur 100 si 021 compté, 020 reste ouvert ; aucune production modifiée.
+
+
+## 020 et 022–025 — reprise
+CI 49599085872 : tests/typecheck/build réussis, navigateur bloqué par Ubuntu 26.04 incompatible Playwright 1.56.1. Correctif runner 24.04 et installation isolée (232060b2), nouvelle exécution non confirmée. Deux vulnérabilités signalées lors de l'installation précédente, audit à approfondir. Signatures binaires préliminaires, séparation pages PDF et normalisation source (bbef31c7, 48b03cd4), tests ajoutés (48794fa5, 9b740ebb). OCR image court accepté et verrou client ; PDF scanné non OCR automatique, médias Word non extraits, parseur toujours borné et heuristique. 022/025 en cours de recette, 023/024 partiels, aucun jalon supplémentaire déclaré validé. Aucun déploiement.
