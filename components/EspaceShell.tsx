@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/Site";
+import { ActionButton, Feedback, LoadingState, NavLink, SkipLink } from "@/components/ui/Primitives";
 
 type Profil = { id: string; full_name: string | null; phone: string | null; is_admin: boolean; is_moderator: boolean };
 type Ctx = { userId: string; email: string; profil: Profil; rafraichirNotifs: () => void };
@@ -74,8 +75,8 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
     router.refresh();
   }
 
-  if (erreur) return <main className="wrap py-16"><p role="alert" className="alert-error">{erreur}</p></main>;
-  if (!ctx) return <main className="wrap py-16 text-muted" aria-busy="true">Chargement de votre espace…</main>;
+  if (erreur) return <main className="wrap py-16"><Feedback kind="error">{erreur}</Feedback></main>;
+  if (!ctx) return <main className="wrap py-16"><LoadingState>Chargement de votre espace…</LoadingState></main>;
   const equipe = ctx.profil.is_admin || ctx.profil.is_moderator;
   const pageAdminSeul = zone === "admin" && LIENS_ADMIN.some((l) => l.adminSeul && pathname.startsWith(l.href));
   if (zone === "admin" && (!equipe || (pageAdminSeul && !ctx.profil.is_admin))) {
@@ -91,10 +92,11 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
   }
 
   const liens = zone === "admin" ? LIENS_ADMIN.filter((l) => ctx.profil.is_admin || !l.adminSeul) : LIENS;
-  const actif = (href: string) => (href === "/espace" || href === "/admin" ? pathname === href : pathname.startsWith(href));
+  const actif = (href: string) => (href === "/espace" || href === "/admin" ? pathname === href : (pathname === href || pathname.startsWith(href + "/")));
 
   return (
     <EspaceContext.Provider value={{ ...ctx, rafraichirNotifs }}>
+      <SkipLink target="workspace-content" />
       <header className="sticky top-0 z-30 border-b border-line/70 bg-paper/85 backdrop-blur-xl print:hidden">
         <div className="wrap flex h-14 items-center justify-between gap-3">
           <Logo href="/espace" />
@@ -104,28 +106,21 @@ export default function EspaceShell({ children, zone = "espace" }: { children: R
                 {zone === "admin" ? "Espace client" : ctx.profil.is_admin ? "Administration" : "Commandes à traiter"}
               </Link>
             )}
-            <button onClick={deconnexion} className="btn-ghost !min-h-9 !px-3 !py-1.5 !text-sm">Déconnexion</button>
+            <ActionButton onClick={deconnexion} className="!min-h-11 !px-3 !py-1.5 !text-sm">Déconnexion</ActionButton>
           </div>
         </div>
         <nav aria-label={zone === "admin" ? "Administration" : "Mon espace"} className="wrap flex gap-1 overflow-x-auto pb-2">
           {liens.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              aria-current={actif(l.href) ? "page" : undefined}
-              className={`shrink-0 rounded-full px-3.5 py-2 text-sm font-semibold ${
-                actif(l.href) ? "bg-brand text-on-brand" : "text-muted hover:bg-tile hover:text-ink"
-              }`}
-            >
+            <NavLink key={l.href} href={l.href} active={actif(l.href)} className="shrink-0">
               {l.label}
               {l.href === "/espace/notifications" && nonLues > 0 && (
                 <span className="ml-1.5 rounded-full bg-sun px-1.5 py-0.5 text-xs text-[#0a0a0a]">{nonLues}</span>
               )}
-            </Link>
+            </NavLink>
           ))}
         </nav>
       </header>
-      <main className="wrap py-6 sm:py-8">{children}</main>
+      <main id="workspace-content" tabIndex={-1} className="wrap py-6 sm:py-8">{children}</main>
     </EspaceContext.Provider>
   );
 }
