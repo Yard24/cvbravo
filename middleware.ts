@@ -28,6 +28,18 @@ export async function middleware(request: NextRequest) {
     url.search = `?suite=${encodeURIComponent(request.nextUrl.pathname + request.nextUrl.search)}`;
     return NextResponse.redirect(url);
   }
+  const pathname = request.nextUrl.pathname;
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    const adminOnly = ["/admin/offres", "/admin/tarifs", "/admin/equipe", "/admin/journal"].some(
+      (route) => pathname === route || pathname.startsWith(`${route}/`)
+    );
+    const { data: allowed, error } = await supabase.rpc(adminOnly ? "bd_is_admin" : "bd_is_staff");
+    if (error || allowed !== true) {
+      const denied = NextResponse.redirect(new URL("/espace", request.url));
+      response.cookies.getAll().forEach((cookie) => denied.cookies.set(cookie));
+      return denied;
+    }
+  }
   return response;
 }
 
