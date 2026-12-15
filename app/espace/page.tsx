@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useEspace } from "@/components/EspaceShell";
+import { Feedback } from "@/components/ui/Primitives";
 import { dateFr } from "@/lib/types";
 
 type NomIcone = "cv" | "stylo" | "livre" | "graphe" | "cloche" | "valise" | "panier" | "dossier";
@@ -23,6 +24,8 @@ function Icone({ nom }: { nom: NomIcone }) {
 
 const ACTIONS: { href: string; titre: string; texte: string; icone: NomIcone }[] = [
   { href: "/espace/cv", titre: "Refaire mon CV", texte: "Déposez votre CV, choisissez un modèle, recevez les offres adaptées.", icone: "cv" },
+  { href: "/espace/offres", titre: "Mes opportunités", texte: "Consultez les offres associées à votre CV.", icone: "valise" },
+  { href: "/espace/candidatures", titre: "Suivre mes candidatures", texte: "Retrouvez vos dossiers et leur état.", icone: "dossier" },
   { href: "/espace/memoires/relecture", titre: "Faire corriger un mémoire", texte: "Déposez le document : le prix s'affiche selon le nombre de mots.", icone: "stylo" },
   { href: "/espace/memoires/redaction", titre: "Être accompagné pour rédiger", texte: "Licence, master professionnel ou master de recherche.", icone: "livre" },
   { href: "/espace/business-plan", titre: "Commander un business plan", texte: "Cochez les éléments voulus, nous rédigeons.", icone: "graphe" },
@@ -32,6 +35,7 @@ export default function TableauDeBord() {
   const supabase = useMemo(() => createClient(), []);
   const { profil } = useEspace();
   const [stats, setStats] = useState<{ offres: number; cvs: number; commandes: number; candidatures: number } | null>(null);
+  const [erreur, setErreur] = useState("");
   const [notifs, setNotifs] = useState<any[]>([]);
 
   useEffect(() => {
@@ -39,7 +43,7 @@ export default function TableauDeBord() {
       const compter = (table: string, f?: (q: any) => any) => {
         let q = supabase.from(table).select("id", { count: "exact", head: true });
         if (f) q = f(q);
-        return q.then((r: any) => r.count ?? 0);
+        return q.then((r: any) => { if (r.error) throw r.error; return r.count ?? 0; });
       };
       const [offres, cvs, commandes, candidatures, n] = await Promise.all([
         compter("bd_job_matches", (q) => q.eq("status", "nouveau")),
@@ -48,9 +52,10 @@ export default function TableauDeBord() {
         compter("bd_applications"),
         supabase.from("bd_notifications").select("*").order("created_at", { ascending: false }).limit(4),
       ]);
+      if (n.error) throw n.error;
       setStats({ offres, cvs, commandes, candidatures });
       setNotifs(n.data ?? []);
-    })();
+    })().catch(() => setErreur("Impossible de charger les données de votre espace. Rechargez la page."));
   }, [supabase]);
 
   const prenom = profil.full_name?.trim().split(/\s+/)[0];
@@ -73,6 +78,7 @@ export default function TableauDeBord() {
         {premierPas && <Link href="/espace/cv" className="btn relative mt-5 bg-on-brand text-brand hover:-translate-y-0.5">Ajouter mon CV</Link>}
       </div>
 
+      {erreur && <div className="mt-4"><Feedback kind="error">{erreur}</Feedback></div>}
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tuiles.map((t) => (
           <Link key={t.href} href={t.href} className="card lift !p-4 hover:border-brand">
@@ -83,7 +89,7 @@ export default function TableauDeBord() {
         ))}
       </div>
 
-      <h2 className="mt-9 text-xl font-bold">Que voulez-vous faire ?</h2>
+      <h2 className="mt-9 text-xl font-bold">Votre parcours carrière</h2>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {ACTIONS.map((a) => (
           <Link key={a.href} href={a.href} className="card lift flex items-center gap-4 hover:border-brand">
@@ -101,7 +107,7 @@ export default function TableauDeBord() {
         <h2 className="text-xl font-bold">Dernières notifications</h2>
         <Link href="/espace/notifications" className="text-sm font-semibold text-brand">Tout voir</Link>
       </div>
-      {notifs.length === 0 ? (
+      {stats === null ? <p role="status" className="mt-3 text-muted">{erreur ? "Notifications indisponibles." : "Chargement…"}</p> : notifs.length === 0 ? (
         <p className="card mt-3 text-sm text-muted">
           Rien pour l&apos;instant. Déposez votre CV pour recevoir ici les offres qui vous correspondent.
         </p>
