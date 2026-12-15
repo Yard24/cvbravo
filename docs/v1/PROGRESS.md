@@ -98,3 +98,7 @@ Accueil orienté carrière et import (3b638682), inscription simplifiée avec no
 
 ## Étapes 018–020
 Catalogue recherche accent-insensible et filtre style (6e9d1f6b), bibliothèque privée des documents avec téléchargement et filtre propriétaire (5e3b2c0e, aebb4659), focus clavier et annonces upload (1a2e7b50). Colonnes bd_documents vérifiées par lecture catalogue SQL sans mutation. CI run 49597058837 sur 24a822bb : npm ci, tests, typecheck et build réussis. Nouvelle CI à confirmer ; recette responsive et accessibilité navigateur non exécutée, étape 020 reste ouverte. 19/100 jalons intégrés, 020 en cours. Catalogue limité aux trois modèles existants ; suppression documents non implémentée.
+
+
+## 020–021
+CI 49597672316 réussie sur 1f12cdb9 (catalogue et documents). Tests navigateur publics 360/768/1440 ajoutés (7a6303df, a7a50be1), exécution non confirmée ; accessibilité complète et espace connecté non couverts. Validation commune extension/type de document/taille 20 Mio et rejet vide intégrée client/serveur (caae0308, 1d505fbb, 5385d8c5), tests limites ajoutés (b85a5ed2), CI à confirmer. Validation de signature binaire et corpus restent à faire. 20 jalons intégrés sur 100 si 021 compté, 020 reste ouvert ; aucune production modifiée.
