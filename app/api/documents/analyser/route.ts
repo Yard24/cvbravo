@@ -21,10 +21,8 @@ async function extraireTexte(buffer: Buffer, nom: string): Promise<string> {
   if (ext === "pdf") {
     const { extractText, getDocumentProxy } = await import("unpdf");
     const pdf = await getDocumentProxy(new Uint8Array(buffer));
-    try {
-      const { text } = await extractText(pdf, { mergePages: false });
-      return joinPdfPages(text);
-    } finally { await pdf.destroy(); }
+    const { text } = await extractText(pdf, { mergePages: false });
+    return joinPdfPages(text);
   }
   if (ext === "txt" || ext === "md") return buffer.toString("utf8");
   throw new Error("FORMAT");
@@ -80,10 +78,11 @@ export async function POST(request: NextRequest) {
     );
   }
   texte = normalizeSource(texte);
+  if (kind === "cv" && ext === "pdf" && !texte && typeof body?.text === "string" && body.text.length <= 60000) texte = normalizeSource(body.text);
   const mots = compterMots(texte);
   if (mots < 1) {
     return NextResponse.json(
-      { erreur: "Aucun texte trouvé. Pour un PDF scanné, importez une photo nette de chaque page ou une version Word." },
+      { code: kind === "cv" && ext === "pdf" ? "OCR_REQUIRED" : "EMPTY_TEXT", erreur: "Aucun texte trouvé. Pour un PDF scanné, importez une photo nette de chaque page ou une version Word." },
       { status: 422 }
     );
   }
