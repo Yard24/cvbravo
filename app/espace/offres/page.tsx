@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { indexJobs } from "@/lib/job-lifecycle";
 import { dateFr, type Offer } from "@/lib/types";
 
 type Match = { id: string; cv_id: string | null; offer_id: string; score: number; matched_keywords: string[]; status: string; created_at: string; offer: Offer };
@@ -15,6 +16,10 @@ export default function Offres() {
   const [postulees, setPostulees] = useState<Set<string>>(new Set());
   const [cvs, setCvs] = useState<{ id: string; title: string; use_for_matching?: boolean }[]>([]);
   const cvPrincipal = (cvs.find((c) => c.use_for_matching !== false) ?? cvs[0])?.id ?? null;
+  const [query,setQuery]=useState("");
+  const [loadError,setLoadError]=useState(false);
+  const search=useMemo(()=>indexJobs(matches??[],m=>[m.offer.title,m.offer.company,m.offer.location,m.offer.description].filter(Boolean).join(" ")),[matches]);
+  const visible=useMemo(()=>search(query),[search,query]);
   const [message, setMessage] = useState("");
   const [occupe, setOccupe] = useState("");
 
@@ -24,6 +29,7 @@ export default function Offres() {
       supabase.from("bd_applications").select("offer_id"),
       supabase.from("bd_cvs").select("*").is("parent_cv_id", null).order("updated_at", { ascending: false }).limit(20),
     ]);
+    setLoadError(!!(m.error||a.error||c.error));
     setMatches(((m.data as Match[]) ?? []).filter((x) => x.offer));
     setPostulees(new Set((a.data ?? []).map((x) => x.offer_id)));
     setCvs(c.data ?? []);
@@ -93,7 +99,8 @@ export default function Offres() {
         </fieldset>
       )}
 
-      {matches === null ? (
+      {matches !== null && <label className="label mt-4 block">Filtrer les offres chargées<input className="input" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Métier, entreprise, lieu…"/></label>}
+      {loadError ? <p role="alert" className="card mt-6">Chargement incomplet. <button onClick={charger}>Réessayer</button></p> : matches === null ? (
         <p className="mt-6 text-muted">Chargement…</p>
       ) : !cvPrincipal ? (
         <div className="card mt-6">
@@ -108,7 +115,8 @@ export default function Offres() {
         </p>
       ) : (
         <ul className="mt-6 space-y-3">
-          {matches.map((m) => {
+          {visible.length===0 && <li role="status">Aucune offre chargée ne correspond à ce filtre.</li>}
+          {visible.map((m) => {
             const deja = postulees.has(m.offer_id);
             return (
               <li key={m.id} className="card">
