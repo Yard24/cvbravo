@@ -10,3 +10,6 @@ Prochaine action : étape 001, inventaire exhaustif des routes et composants ; p
 
 ## Intégration import et comparaison
 Commits a8f47e5a22367fa16786cc5dc45eb8787b277708 (API : limite blob 20 Mo, refus OCR >60000, texte extrait et avertissements), ed421967877b7c451bf3fa793194875ed9beba8c (contrat client), cccfef4fbd7371457de627cecc95d06db5dc59e1 (comparaison et confirmation avant création). Comparaison texte/JSON provisoire, pas de correspondance champ-ligne ni de récupération photo. Texte renvoyé uniquement dans réponse authentifiée CV ; stockage/RLS à vérifier. Tests et build non exécutés. 2/100 étapes documentaires validées. Prochaine action : tests, revue ergonomique, preuves champ-source et audit Supabase.
+
+## Traçabilité initiale
+Étape 026 anticipée, non validée : module de correspondances littérales champ/ligne (2cd2d19baf26147dfabe797ca4d2683d5b0890a1), test écrit (be52c4bfdc341d361b84992ba4a49b45fb34c15a), affichage dans revue import (69d4da497ca74603ab3decbe5adbe2b74ca40bad). Correspondances uniques, ambiguës ou absentes ; aucune validation factuelle, correspondances multilignes non gérées. Tests/build non exécutés. Étape 006 : quatre noms relevés dans .env.example sans valeurs ; inventaire complet des usages restant. Étape 003 toujours à auditer. 2/100 étapes documentaires validées.
