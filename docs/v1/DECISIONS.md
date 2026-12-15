@@ -30,3 +30,5 @@
 - 026–030 : maximum cinq questions proposées, facultatives, sans poste cible ni contact obligatoire ; réponses limitées aux champs autorisés, autres corrections dans éditeur. Pas de persistance de provenance annoncée.
 
 - 031–035 : poursuivre sans attendre recette humaine, distinguer code intégré, tests automatiques et recette. Moteur déclaratif opt-in, trois styles provisoires, photo locale uniquement, pagination CSS non garantie. Aucun remplacement du rendu existant avant validation.
+
+- Références utilisateur : neuf CV, un visuel publicitaire exclu du comptage. 20 variantes par famille, sans reproduction exacte ni données personnelles des références. Aucun indicateur graphique de niveau ; texte explicite uniquement. Version linéaire ATS proposée sans garantie universelle. Les modèles historiques restent à harmoniser.
