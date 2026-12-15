@@ -14,10 +14,10 @@ export function Logo({ href = "/" }: { href?: string }) {
 }
 
 const LIENS = [
-  { href: "/cv", label: "CV" },
-  { href: "/espace/offres", label: "Emploi" },
-  { href: "/#modeles", label: "Modèles" },
-  { href: "/#services", label: "Services" },
+  { href: "/cv", label: "CV et emploi" },
+  { href: "/memoires", label: "Mémoires" },
+  { href: "/business-plan", label: "Business plan" },
+  { href: "/#tarifs", label: "Tarifs" },
 ];
 
 export function SiteHeader() {
@@ -75,7 +75,7 @@ export function SiteHeader() {
         {
           <nav id="menu-mobile" aria-label="Navigation mobile" hidden={!ouvert} className="pb-2 pt-3 md:hidden">
             <ul className="flex flex-col border-t border-line pt-2">
-              {[...LIENS, { href: "/memoires", label: "Mémoires" }, { href: "/business-plan", label: "Business plan" }].map((l) => (
+              {LIENS.map((l) => (
                 <li key={l.href}><Link href={l.href} onClick={() => setOuvert(false)} className="block rounded-lg px-2 py-3 text-base font-medium text-muted hover:bg-glass hover:text-ink">{l.label}</Link></li>
               ))}
             </ul>

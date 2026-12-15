@@ -26,9 +26,9 @@ function Icone({ nom }: { nom: "cv" | "memoire" | "plan" | "cloche" }) {
 }
 
 const ETAPES = [
-  ["01", "Importez votre CV", "Déposez votre document ou créez un CV depuis votre téléphone."],
-  ["02", "Vérifiez votre profil", "Relisez les informations extraites et corrigez-les si nécessaire."],
-  ["03", "Découvrez vos offres", "Consultez les opportunités et suivez vos candidatures dans votre espace."],
+  ["01", "Vous déposez", "Votre CV, votre mémoire ou la description de votre projet, depuis votre téléphone."],
+  ["02", "Le prix s'affiche", "Il est calculé tout de suite, avant toute commande. Pas de surprise ensuite."],
+  ["03", "Vous validez", "Votre commande part en production et vous suivez son avancement dans votre espace."],
 ];
 
 function Coche({ children }: { children: React.ReactNode }) {
@@ -53,14 +53,14 @@ export default async function Accueil() {
         <div className="wrap grid items-center gap-16 lg:grid-cols-2">
           <div className="reveal max-lg:text-center">
             <h1 className="mb-6 text-[clamp(2.5rem,5vw,4.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em]">
-              Votre CV ouvre des portes.<br /><span className="text-brand">Trouvez les bonnes opportunités.</span>
+              Vos documents importants.<br /><span className="text-brand">Bien faits.</span>
             </h1>
             <p className="mb-10 max-w-[500px] text-lg text-muted max-lg:mx-auto">
-              Créez ou importez votre CV, puis découvrez les offres qui correspondent à votre parcours. Aucun poste cible obligatoire.
+              Un CV repris automatiquement, un mémoire corrigé à temps, un business plan sur mesure. Déposez, on s&apos;occupe du reste.
             </p>
             <div className="flex flex-wrap gap-4 max-lg:justify-center">
               <Link href="/cv/creer" className="btn-primary">Créer mon CV gratuitement</Link>
-              <Link href="/espace/cv" className="btn-secondary">Importer mon CV</Link>
+              <Link href="#services" className="btn-secondary">Découvrir les services</Link>
             </div>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted max-lg:justify-center">
               {["Sans inscription pour commencer", "Prix affichés avant de commander", "Documents privés"].map((x) => (

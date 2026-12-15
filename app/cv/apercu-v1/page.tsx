@@ -1,3 +1,0 @@
-import CvPreview from "@/components/CvPreview";
-import { PublicPage } from "@/components/Site";
-export default function Page(){return <PublicPage><section className="mx-auto max-w-4xl px-4 py-8"><h1 className="text-2xl font-bold">Aperçu expérimental V1</h1><p className="my-4 text-muted">Données fictives — moteur déclaratif en cours de validation.</p><CvPreview declarative template="moderne" data={{nom:"Alex Exemple",titre:"Technicien",experiences:[{poste:"Technicien",entreprise:"Entreprise fictive",description:"Maintenance et suivi technique."}],competences:["Maintenance","Planification"],langues:["Français"]}}/></section></PublicPage>}

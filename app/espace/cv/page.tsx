@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import CvPreview from "@/components/CvPreview";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -12,7 +13,6 @@ import { CLE_BROUILLON } from "@/components/CvAtelier";
 import { cvPropre } from "@/components/CvForm";
 import { ActionButton } from "@/components/ui/Primitives";
 import { actionableQuestions, applyCvAnswer } from "@/lib/cv-review";
-import { locateCvEvidence } from "@/lib/cv-evidence";
 import { cvExploitable } from "@/lib/cvparse";
 import { dateFr, type Cv } from "@/lib/types";
 
@@ -121,12 +121,18 @@ export default function MesCv() {
             <h3 className="text-lg font-bold">2. Vérifiez les informations extraites</h3>
             {document.warnings?.map(w => <p key={w.code} className="text-sm text-muted">{w.message}</p>)}
             {questions.length > 0 && <section className="rounded-xl border border-line p-3 space-y-3"><h4 className="font-semibold">Quelques précisions facultatives</h4><p className="text-sm text-muted">Répondez seulement si vous le souhaitez. Vous pouvez créer le brouillon directement.</p>{questions.map(q => <label key={q.id} className="label">{q.prompt}<input className="input mt-1" maxLength={160} value={answers[q.id] ?? ""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))}/></label>)}</section>}
-            <div className="grid gap-4 md:grid-cols-2">
-              <div><h4 className="font-semibold">Texte source extrait</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{document.sourceText ?? "Texte indisponible"}</pre></div>
-              <div><h4 className="font-semibold">Préremplissage proposé</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{JSON.stringify(document.cv ?? {}, null, 2)}</pre></div>
+            <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <div>
+                <h4 className="font-semibold">Aperçu de votre CV</h4>
+                <p className="mb-3 text-sm text-muted">Les informations lues dans votre fichier, placées dans le modèle choisi.</p>
+                <div className="rounded-2xl bg-tile p-3"><CvPreview template={modele} data={document.cv ?? {}} /></div>
+              </div>
+              <details className="h-fit rounded-xl border border-line p-3">
+                <summary className="cursor-pointer font-semibold">Voir le texte lu dans votre fichier</summary>
+                <pre className="mt-2 max-h-[32rem] overflow-auto whitespace-pre-wrap break-words text-sm text-muted">{document.sourceText ?? "Texte indisponible"}</pre>
+              </details>
             </div>
-            {document.sourceText && document.cv && <details className="rounded-xl border border-line p-3"><summary className="cursor-pointer font-semibold">Correspondances dans le texte source</summary><ul className="mt-2 space-y-2 text-sm">{locateCvEvidence(document.sourceText, document.cv).map(e => <li key={e.path}><strong>{e.path}</strong> : {e.value} — {e.status === "not_found" ? "Correspondance littérale non trouvée" : `${e.status === "ambiguous" ? "Plusieurs correspondances" : "Correspondance"} : ligne(s) ${e.lines.join(", ")}`}</li>)}</ul><p className="mt-2 text-muted text-xs">Une correspondance textuelle ne prouve pas l’exactitude du champ.</p></details>}
-            <p className="text-sm text-muted">Ce brouillon peut omettre des informations. Vous pourrez le corriger dans l’éditeur.</p>
+            <p className="text-sm text-muted">Vérifiez l’aperçu : une information mal lue se corrige ensuite dans l’éditeur.</p>
             <ChoixModele value={modele} onChange={setModele} titre="3. Choisissez un modèle (modifiable ensuite)" nu />
             <ActionButton busy={envoi} onClick={() => creerDepuis(document)}>Créer mon brouillon</ActionButton>
             <button disabled={envoi} onClick={() => setDocument(null)} className="btn-ghost">Fermer la comparaison</button>

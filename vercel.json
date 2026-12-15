@@ -1,3 +1,4 @@
 {
-  "crons": [{ "path": "/api/cron/offres", "schedule": "17 5 * * *" }]
+  "crons": [{ "path": "/api/cron/offres", "schedule": "17 5 * * *" }],
+  "git": { "deploymentEnabled": { "develop/v1": false } }
 }

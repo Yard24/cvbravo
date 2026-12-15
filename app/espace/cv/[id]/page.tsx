@@ -1,6 +1,7 @@
 "use client";
 
 import { use, useEffect, useMemo, useState } from "react";
+import { telechargerDocx } from "@/lib/cv-docx";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import CvPreview from "@/components/CvPreview";
@@ -63,6 +64,7 @@ export default function EditeurCv({ params }: { params: Promise<{ id: string }> 
           </span>
           <button onClick={enregistrer} className="btn-primary">Enregistrer</button>
           <button onClick={() => { setOnglet("apercu"); setTimeout(() => window.print(), 150); }} className="btn-ghost">Télécharger en PDF</button>
+          <button onClick={() => telechargerDocx(cv.data, cv.template)} className="btn-ghost">Télécharger en Word</button>
         </div>
       </div>
 

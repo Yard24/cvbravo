@@ -54,3 +54,11 @@
 - Confidentialité : permissions minimales, accès staff assigné proposé pour nouveaux dossiers, journal sans contenu personnel, durée de rétention à valider. Helpers non raccordés aux contrôles serveur existants ; aucune suppression automatique ni migration activée.
 
 - Supervision 089 : classification pure des snapshots et compteurs agrégés sans identifiants exposés ; aucune relance automatique, aucun accès à une file distante. Intégration durable et interface à compléter.
+
+## 2026-12-15 — Intégration de develop/v1 dans le site public (autorisée par le propriétaire)
+- Le propriétaire confie la suite du développement à un seul agent et autorise la mise en production du lot.
+- Conservé et déjà branché : lecture des PDF scannés (OCR navigateur, 10 pages), contrôle de format et de signature des fichiers, notes d'extraction Word, collecte RSS durcie (HTTPS seul, taille et délai bornés, dédoublonnage), page Mes documents, garde d'accès admin dans le middleware, confirmation explicite d'envoi de candidature, primitives accessibles (lien d'évitement, menu au clavier).
+- Branché dans ce lot : export Word (lib/cv-docx.ts réécrit avec titres, dates et puces aux couleurs du modèle) dans l'atelier et l'éditeur ; aperçu du CV à la place du JSON brut après import.
+- Retiré du site public : pages d'essai /cv/catalogue-v1, /cv/apercu-v1, /espace/cv/studio-v1, /espace/assistant-v1. Les bibliothèques et leurs tests restent dans le dépôt.
+- Accueil et navigation : retour à l'ouverture de la marque (trois services) ; menu CV et emploi, Mémoires, Business plan, Tarifs.
+- Vercel : déploiements automatiques désactivés pour develop/v1 (quota gratuit dépassé par les commits unitaires) ; seule la branche main déploie.

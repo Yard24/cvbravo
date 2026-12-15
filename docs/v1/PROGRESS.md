@@ -158,3 +158,7 @@ Matrice de permissions applicatives, contrôle des chemins privés, construction
 
 ## Reprise — supervision 089
 CI 49618543856 sur 79b76e29 : installation, tests, typecheck, build et smoke navigateur réussis. Supervision pure des leases, retries et compteurs ajoutée (fe4078a1), trois tests synthétiques (b1989887), runner raccordé (5e189dd7). Nouvelle CI non confirmée. Pas de supervision durable ni interface admin ; 089 reste ouverte, 20 jalons cochés. Aucun paiement, déploiement ou accès aux données réelles.
+
+## 2026-12-15 — Lot d'intégration publié
+- Vérifié localement : npm test (50 réussis, 0 échec), npm run typecheck, next build ; captures sombre et clair, ordinateur et téléphone, sans débordement horizontal ; export Word ouvert dans LibreOffice.
+- Non vérifié : parcours connectés de bout en bout (pas de compte de test), lecture OCR sur un vrai scan.

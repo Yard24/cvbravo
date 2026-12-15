@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { telechargerDocx } from "@/lib/cv-docx";
 import Link from "next/link";
 import CvPreview from "@/components/CvPreview";
 import CvForm, { ChoixModele, cvPropre } from "@/components/CvForm";
@@ -46,6 +47,7 @@ export default function CvAtelier() {
         <p className="text-sm text-muted">Votre brouillon est gardé sur cet appareil. Aucun compte n&apos;est nécessaire pour le télécharger.</p>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => { setOnglet("apercu"); setTimeout(() => window.print(), 150); }} className="btn-ghost">Télécharger en PDF</button>
+          <button onClick={() => telechargerDocx(data, template)} className="btn-ghost">Télécharger en Word</button>
           <Link href="/espace/cv?importer=1" className="btn-primary">Enregistrer et recevoir des offres</Link>
         </div>
       </div>
