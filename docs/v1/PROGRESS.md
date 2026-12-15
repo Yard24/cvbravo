@@ -16,3 +16,6 @@ Commits a8f47e5a22367fa16786cc5dc45eb8787b277708 (API : limite blob 20 Mo, refus
 
 ## Correspondances multilignes
 Étape 026 : correspondances littérales sur plusieurs lignes et détection de répétitions sur une même ligne codées (3dd51a43bd20f50b444d3ad4b3c977be6cdeea9a), deux tests ajoutés (16e5f02574440efae62d06a1ab09ff6735af8e68). Tentative de clone develop/v1 dans environnement local échouée : DNS github.com indisponible. Tests non exécutés ; aucune validation fonctionnelle. Prochaine action : environnement CI ou transfert des sources de test, audit Supabase. Compteur 2/100 documentaire inchangé.
+
+## Exécution locale isolée
+Node 22.16.0, ts-node transpile-only CommonJS : reproduction manuelle des deux modules cv-source et cv-evidence récupérés via GitHub et des six assertions de référence dans un harnais CJS local. Résultat TAP : 6 tests, 6 réussis, 0 échec. Ce n'est pas une exécution du dépôt cloné, ni un contrôle TypeScript, ni un build Next.js. Correction du précédent décompte : six tests et non sept. Étape 007 partiellement réalisée, étape 026 partiellement vérifiée. Compteur officiel 2/100 inchangé. Prochaine action : rendre les tests reproductibles dans le dépôt, vérifier compilation et audit base.
