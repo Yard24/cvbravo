@@ -128,3 +128,6 @@ Schéma versionné, blocs sans troncature, styles, photo locale filtrée et pict
 
 ## 040 — passage de tranche
 Sélection indicative par secteur et tests catalogue ajoutés ; pays non utilisé pour déduire des règles locales. 180 configurations, neuf épreuves graphiques PDF présentées hors dépôt, pas de validation humaine ni preuve de 50 modèles originaux finalisés. CI non confirmée. 20 jalons cochés, travail engagé jusqu'à 040 ; poursuivre 041 sans clôturer les validations ouvertes.
+
+## 041–045 — Studio expérimental
+Route privée /espace/cv/studio-v1 : édition des champs et listes, ordre des expériences/formations, sélection des 180 configurations, couleurs, mode linéaire, aperçu 794×1123 px et mesure DOM de débordement. Tests unitaires ajoutés. État en mémoire seulement, pas de chargement de CV existant ni sauvegarde ; ordre global des rubriques et pagination réelle restent ouverts. Contraste personnalisé non contrôlé, CI et recette non confirmées. 45 étapes abordées, 20 cochées. Aucun déploiement.
