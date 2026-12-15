@@ -28,3 +28,5 @@
 - PDF mixtes : OCR uniquement pages sans texte, texte natif prioritaire ; limite dix pages OCR, pages blanches à traiter. Word : signaler médias non extraits sans prétendre les avoir reconnus.
 
 - 026–030 : maximum cinq questions proposées, facultatives, sans poste cible ni contact obligatoire ; réponses limitées aux champs autorisés, autres corrections dans éditeur. Pas de persistance de provenance annoncée.
+
+- 031–035 : poursuivre sans attendre recette humaine, distinguer code intégré, tests automatiques et recette. Moteur déclaratif opt-in, trois styles provisoires, photo locale uniquement, pagination CSS non garantie. Aucun remplacement du rendu existant avant validation.
