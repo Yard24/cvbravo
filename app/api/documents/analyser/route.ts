@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { documentFormat, MAX_DOCUMENT_BYTES } from "@/lib/document-format";
+import { validSignature, normalizeSource, joinPdfPages } from "@/lib/document-extraction";
 import { compterMots } from "@/lib/pricing";
 import { inspectCvSource } from "@/lib/cv-source";
 import { analyserCv } from "@/lib/cvparse";
@@ -20,8 +21,10 @@ async function extraireTexte(buffer: Buffer, nom: string): Promise<string> {
   if (ext === "pdf") {
     const { extractText, getDocumentProxy } = await import("unpdf");
     const pdf = await getDocumentProxy(new Uint8Array(buffer));
-    const { text } = await extractText(pdf, { mergePages: true });
-    return text;
+    try {
+      const { text } = await extractText(pdf, { mergePages: false });
+      return joinPdfPages(text);
+    } finally { await pdf.destroy(); }
   }
   if (ext === "txt" || ext === "md") return buffer.toString("utf8");
   throw new Error("FORMAT");
@@ -47,7 +50,11 @@ export async function POST(request: NextRequest) {
 
   if (blob.size > MAX_DOCUMENT_BYTES) return NextResponse.json({ erreur: "Fichier trop lourd : 20 Mo au maximum." }, { status: 413 });
 
-  if (!documentFormat(name, kind, blob.size)) return NextResponse.json({ erreur: "Format non pris en charge ou fichier vide." }, { status: 422 });
+  const ext = documentFormat(name, kind, blob.size);
+  if (!ext) return NextResponse.json({ erreur: "Format non pris en charge ou fichier vide." }, { status: 422 });
+
+  const bytes = Buffer.from(await blob.arrayBuffer());
+  if (!validSignature(bytes, ext)) return NextResponse.json({ erreur: "Le contenu ne correspond pas au format annoncé." }, { status: 422 });
 
   // Photo de CV : le texte a été lu dans le navigateur. Accepté pour les CV seulement
   // (pour un mémoire, le nombre de mots fixe le prix : il est toujours compté ici, côté serveur).
@@ -59,7 +66,7 @@ export async function POST(request: NextRequest) {
       if (body.text.length > 60000) return NextResponse.json({ erreur: "Texte OCR trop long. Importez le document en plusieurs parties." }, { status: 422 });
       texte = body.text;
     } else {
-      texte = await extraireTexte(Buffer.from(await blob.arrayBuffer()), name);
+      texte = await extraireTexte(bytes, name);
     }
   } catch (e) {
     const format = e instanceof Error && e.message === "FORMAT";
@@ -72,11 +79,11 @@ export async function POST(request: NextRequest) {
       { status: 422 }
     );
   }
-  texte = texte.replace(/\u0000/g, "").trim();
+  texte = normalizeSource(texte);
   const mots = compterMots(texte);
   if (mots < 1) {
     return NextResponse.json(
-      { erreur: "Aucun texte trouvé dans ce fichier (PDF scanné ?). Envoyez une version Word (.docx)." },
+      { erreur: "Aucun texte trouvé. Pour un PDF scanné, importez une photo nette de chaque page ou une version Word." },
       { status: 422 }
     );
   }
