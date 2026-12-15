@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { documentFormat, MAX_DOCUMENT_BYTES } from "@/lib/document-format";
 import { compterMots } from "@/lib/pricing";
 import { inspectCvSource } from "@/lib/cv-source";
 import { analyserCv } from "@/lib/cvparse";
@@ -44,7 +45,9 @@ export async function POST(request: NextRequest) {
   const { data: blob, error: dlError } = await supabase.storage.from("bd-documents").download(path);
   if (dlError || !blob) return NextResponse.json({ erreur: "Fichier introuvable. Réessayez l'envoi." }, { status: 404 });
 
-  if (blob.size > 20 * 1024 * 1024) return NextResponse.json({ erreur: "Fichier trop lourd : 20 Mo au maximum." }, { status: 413 });
+  if (blob.size > MAX_DOCUMENT_BYTES) return NextResponse.json({ erreur: "Fichier trop lourd : 20 Mo au maximum." }, { status: 413 });
+
+  if (!documentFormat(name, kind, blob.size)) return NextResponse.json({ erreur: "Format non pris en charge ou fichier vide." }, { status: 422 });
 
   // Photo de CV : le texte a été lu dans le navigateur. Accepté pour les CV seulement
   // (pour un mémoire, le nombre de mots fixe le prix : il est toujours compté ici, côté serveur).
