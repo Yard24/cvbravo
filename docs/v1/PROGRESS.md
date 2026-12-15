@@ -31,3 +31,6 @@ AGENTS, REQUIREMENTS et DECISIONS actualisés (6ebd7da3c3422771307068863763ced8a
 
 ## Découverte autonome de métiers
 Étapes 071/073 anticipées : module career-discovery (69e381300946c1dfbd0226a4d99a534688650da4), trois tests (d74c25daae7fe8733ea60eeda967165969178074), lanceur actualisé (f11492a5dc8789346204392f91f6e4c119c98bf1). Signaux issus des postes, diplômes et compétences, sans identité/contact ; règles injectées, score ordinal 3/2/1 par type de signal, preuves par champ. Catalogue métier réel, éligibilité, matching offres et intégration restent à réaliser. Tests non exécutés. 2/100 inchangé.
+
+## Audit base — inventaire initial
+Étapes 003/005 partielles : projet accessible contenant les quatre RPC attendues identifié par interrogation des catalogues PostgreSQL. 16 tables bd_ recensées, toutes avec RLS activée ; 24 fonctions bd_ recensées. Plusieurs fonctions SECURITY DEFINER autorisent EXECUTE à anon, notamment ingestion, matching et enregistrement documentaire ; vérifier contrôles internes, signatures, search_path et politiques avant toute conclusion de vulnérabilité. Aucune donnée métier lue, aucune modification SQL. Association au déploiement à confirmer. Compteur officiel 2/100 inchangé. Prochaine action : audit des définitions RPC et politiques, sans publier de secrets ni détails sensibles.
