@@ -42,3 +42,5 @@
 - Assistant : consentements séparés par finalité, refus par défaut, questions différables, session locale expérimentale. Aucun fournisseur externe choisi ni appel payant. Consentement local non suffisant pour candidature réelle ; persistance et contrôle serveur requis.
 
 - WhatsApp : Cloud API officielle envisagée, secrets serveur WHATSAPP_VERIFY_TOKEN, WHATSAPP_APP_SECRET, WHATSAPP_PHONE_ID. Aucun compte activé. Refus de confirmer réception avant persistance durable ; plafond webhook provisoire 256 Kio. Règles de notification à vérifier auprès du fournisseur avant activation ; STOP doit être persisté avant tout envoi.
+
+- Collecte : sources candidates non autorisées par défaut dans le nouveau registre ; vérifier droits et quotas avant activation. Déduplication prudente par URL sans paramètres publicitaires, pas de fusion sur seul titre. Registre et provenance durable restent à raccorder ; cron historique conservé.
