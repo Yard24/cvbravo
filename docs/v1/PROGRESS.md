@@ -122,3 +122,6 @@ Revue de provenance et questions facultatives limitées, validation des réponse
 
 ## 031–035 — moteur déclaratif expérimental
 Schéma versionné, blocs sans troncature, styles, photo locale filtrée et pictogrammes décoratifs (41bc4bcc, f60eca84), aperçu opt-in (eeda05d3), page synthétique /cv/apercu-v1 (a92cacde), tests unitaires ajoutés. Pagination CSS préliminaire (break-inside, widows/orphans), pas de découpage A4 mesuré ni export validé. Ancien rendu reste défaut. CI non confirmée. Développement atteint 035, 20 jalons cochés ; validations humaines différées selon demande, lacunes techniques restent ouvertes.
+
+## 036–040 — collection expérimentale
+180 configurations (9 familles × 20), moteur graphique et page /cv/catalogue-v1, variante linéaire sans photo, compétences et langues textuelles (660808a4, 4e3cb013, 9773f0e8). Variations de palette, police, largeur, forme décorative. Pas encore 180 compositions vérifiées individuellement ; structure commune, familles métiers/pays non intégrées, export et ATS non testés. Étape 040 ouverte, aucun nouveau jalon validé. Aucun déploiement.
