@@ -1,0 +1,7 @@
+export type RawJob={title:string;url:string;description:string;published_at:string;company:string;location:string};
+export function canonicalJobUrl(raw:string):string|null{try{const u=new URL(raw);if(!["https:","http:"].includes(u.protocol)||u.username||u.password)return null;u.hash="";for(const k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||["fbclid","gclid"].includes(k.toLowerCase()))u.searchParams.delete(k);return u.href;}catch{return null;}}
+const clean=(s:string)=>s.normalize("NFC").replace(/\s+/g," ").trim();
+export function normalizeJob(job:RawJob):RawJob|null{const url=canonicalJobUrl(job.url),title=clean(job.title);if(!url||!title)return null;const d=new Date(job.published_at);return {...job,url,title,company:clean(job.company),location:clean(job.location),description:job.description.normalize("NFC").trim(),published_at:Number.isFinite(d.getTime())?d.toISOString():""};}
+export function deduplicateJobs(jobs:readonly RawJob[]):RawJob[]{const seen=new Map<string,RawJob>();for(const raw of jobs){const j=normalizeJob(raw);if(!j)continue;const old=seen.get(j.url);if(!old||j.description.length>old.description.length)seen.set(j.url,j);}return [...seen.values()];}
+export type SourcePolicy={id:string;kind:"rss"|"atom"|"api";permission:"pending"|"approved"|"denied";countries:string[];evidence?:string};
+export function sourceEnabled(s:SourcePolicy){return s.permission==="approved"&&!!s.evidence?.trim();}
