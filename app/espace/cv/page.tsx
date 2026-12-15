@@ -23,6 +23,7 @@ export default function MesCv() {
   const [modele, setModele] = useState<Cv["template"]>("moderne");
   const [erreur, setErreur] = useState("");
   const [envoi, setEnvoi] = useState(false);
+  const [document, setDocument] = useState<DocumentAnalyse | null>(null);
 
   const charger = useCallback(async () => {
     const { data } = await supabase.from("bd_cvs").select("*").order("updated_at", { ascending: false });
@@ -106,8 +107,21 @@ export default function MesCv() {
 
         <h2 className="mt-6 text-lg font-bold">2. Déposez votre CV</h2>
         <div className="mt-3">
-          <FileDrop kind="cv" userId={userId} titre={envoi ? "Création de votre CV…" : "Choisir mon CV"} onDone={creerDepuis} />
+          <FileDrop kind="cv" userId={userId} titre={envoi ? "Création de votre CV…" : "Choisir mon CV"} onDone={setDocument} />
         </div>
+        {document && (
+          <section className="mt-5 space-y-3" aria-label="Vérification du CV importé">
+            <h3 className="text-lg font-bold">3. Vérifiez les informations extraites</h3>
+            {document.warnings?.map(w => <p key={w.code} className="text-sm text-muted">{w.message}</p>)}
+            <div className="grid gap-4 md:grid-cols-2">
+              <div><h4 className="font-semibold">Texte source extrait</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{document.sourceText ?? "Texte indisponible"}</pre></div>
+              <div><h4 className="font-semibold">Préremplissage proposé</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{JSON.stringify(document.cv ?? {}, null, 2)}</pre></div>
+            </div>
+            <p className="text-sm text-muted">Ce brouillon peut omettre des informations. Vous pourrez le corriger dans l’éditeur.</p>
+            <button disabled={envoi} onClick={() => creerDepuis(document)} className="btn-primary">{envoi ? "Création…" : "Créer le brouillon à partir de cette analyse"}</button>
+            <button disabled={envoi} onClick={() => setDocument(null)} className="btn-ghost">Fermer la comparaison</button>
+          </section>
+        )}
         {erreur && <p role="alert" className="alert-error mt-4">{erreur}</p>}
         <button onClick={cvVide} className="mt-4 text-sm font-semibold text-brand">Je n&apos;ai pas de CV : partir d&apos;un modèle vide →</button>
       </section>
