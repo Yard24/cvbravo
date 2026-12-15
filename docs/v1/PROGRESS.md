@@ -94,3 +94,7 @@ Primitives accessibles intégrées (e869249cfd8a2351283282aaa05dddffc92854b8), n
 
 ## Étapes 014–017
 Accueil orienté carrière et import (3b638682), inscription simplifiée avec nom/téléphone facultatifs et gestion erreurs (2dbf706f, fe00ffcf), tableau de bord priorisant offres/candidatures et distinguant erreurs des zéros (22402cde), import avant choix modèle et état occupé (8bd472e0). Code intégré, CI et recette navigateur non confirmées. Import conserve comparaison source/JSON provisoire et RPC historiques ; idempotence serveur et questions intégrées restent à faire. 17/100 jalons de feuille de route, pas taux fonctionnel. Prochaine étape 018 catalogue.
+
+
+## Étapes 018–020
+Catalogue recherche accent-insensible et filtre style (6e9d1f6b), bibliothèque privée des documents avec téléchargement et filtre propriétaire (5e3b2c0e, aebb4659), focus clavier et annonces upload (1a2e7b50). Colonnes bd_documents vérifiées par lecture catalogue SQL sans mutation. CI run 49597058837 sur 24a822bb : npm ci, tests, typecheck et build réussis. Nouvelle CI à confirmer ; recette responsive et accessibilité navigateur non exécutée, étape 020 reste ouverte. 19/100 jalons intégrés, 020 en cours. Catalogue limité aux trois modèles existants ; suppression documents non implémentée.
