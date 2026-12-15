@@ -114,3 +114,7 @@ Run 49601735339 : 17 tests réussis, typecheck échoué sur PDFDocumentProxy.des
 
 ## PDF mixtes et médias Word
 PDF : OCR demandé uniquement pour pages sans texte, fusion serveur dans ordre original et conservation texte natif (ed8715e9, 79ff6f47). Word : détection images intégrées via Mammoth et avertissement visible (46c8969e, 46488d18), original conservé ; pas encore extraction des pixels ni OCR des médias. Pages contenant texte et image non couvertes, pages réellement blanches peuvent bloquer. CI nouvelle non confirmée ; 20 jalons cochés, aucun nouveau clôturé.
+
+
+## 026–030 — intégration anticipée
+Revue de provenance et questions facultatives limitées, validation des réponses nom/poste/début et intégration avant brouillon (1d6c9390, 8de0fb5f). Corpus synthétique FR/EN et tests de validation ajoutés. Réponses non persistées séparément, provenance non durable, couverture corpus limitée ; CI à confirmer. Les étapes 020, 022–030 restent ouvertes, 20 jalons cochés. Aucun déploiement.
