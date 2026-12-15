@@ -19,3 +19,6 @@ Commits a8f47e5a22367fa16786cc5dc45eb8787b277708 (API : limite blob 20 Mo, refus
 
 ## Exécution locale isolée
 Node 22.16.0, ts-node transpile-only CommonJS : reproduction manuelle des deux modules cv-source et cv-evidence récupérés via GitHub et des six assertions de référence dans un harnais CJS local. Résultat TAP : 6 tests, 6 réussis, 0 échec. Ce n'est pas une exécution du dépôt cloné, ni un contrôle TypeScript, ni un build Next.js. Correction du précédent décompte : six tests et non sept. Étape 007 partiellement réalisée, étape 026 partiellement vérifiée. Compteur officiel 2/100 inchangé. Prochaine action : rendre les tests reproductibles dans le dépôt, vérifier compilation et audit base.
+
+## Tests reproductibles
+Étape 007 : scripts/test-unit.cjs créé (042a87df51700e9868602cc31709a36d667805a3), commandes npm test et npm run typecheck ajoutées (05e79df28011ea1547879a77fd0d17f547cc792d). Harnais isolé utilisant TypeScript déjà déclaré, sans nouvelle dépendance. Exécution du nouveau script et compilation complète non vérifiées. Roadmap synchronisée pour 001 et 002. Compteur 2/100. Prochaine action : exécuter les commandes sur le dépôt, puis audit base et détection des incertitudes.
