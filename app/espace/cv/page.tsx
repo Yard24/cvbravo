@@ -11,6 +11,7 @@ import { ChoixModele } from "@/components/CvForm";
 import { CLE_BROUILLON } from "@/components/CvAtelier";
 import { cvPropre } from "@/components/CvForm";
 import { ActionButton } from "@/components/ui/Primitives";
+import { actionableQuestions, applyCvAnswer } from "@/lib/cv-review";
 import { locateCvEvidence } from "@/lib/cv-evidence";
 import { cvExploitable } from "@/lib/cvparse";
 import { dateFr, type Cv } from "@/lib/types";
@@ -27,6 +28,8 @@ export default function MesCv() {
   const [envoi, setEnvoi] = useState(false);
   const [document, setDocument] = useState<DocumentAnalyse | null>(null);
 
+  const [answers, setAnswers] = useState<Record<string,string>>({});
+  const questions = document?.cv ? actionableQuestions(document.cv, document.sourceText ?? "") : [];
   const charger = useCallback(async () => {
     const { data } = await supabase.from("bd_cvs").select("*").order("updated_at", { ascending: false });
     setCvs((data as CvLigne[]) ?? []);
@@ -65,7 +68,8 @@ export default function MesCv() {
     setEnvoi(true);
     setErreur("");
     try {
-    const data = doc.cv && cvExploitable(doc.cv) ? doc.cv : {};
+    let data = doc.cv && cvExploitable(doc.cv) ? doc.cv : {};
+    for (const q of questions) if (answers[q.id]?.trim()) { try { data = applyCvAnswer(data,q,answers[q.id]); } catch (e) { return setErreur(e instanceof Error ? e.message : "Réponse invalide."); } }
     let { data: id, error } = await supabase.rpc("bd_create_cv", { p_document_id: doc.id, p_template: modele, p_data: data });
     if (error) {
       // ancienne version de la base : création puis préremplissage en deux temps
@@ -110,12 +114,13 @@ export default function MesCv() {
         <h2 className="text-lg font-bold">1. Déposez votre CV</h2>
         <p className="mt-1 text-sm text-muted">Aucun poste cible nécessaire. Vous pourrez choisir le style après l’analyse.</p>
         <div className="mt-3">
-          <fieldset disabled={envoi}><FileDrop kind="cv" userId={userId} titre={envoi ? "Création de votre CV…" : "Choisir mon CV"} onDone={setDocument} /></fieldset>
+          <fieldset disabled={envoi}><FileDrop kind="cv" userId={userId} titre={envoi ? "Création de votre CV…" : "Choisir mon CV"} onDone={doc => { setAnswers({}); setDocument(doc); }} /></fieldset>
         </div>
         {document && (
           <section className="mt-5 space-y-3" aria-label="Vérification du CV importé">
             <h3 className="text-lg font-bold">2. Vérifiez les informations extraites</h3>
             {document.warnings?.map(w => <p key={w.code} className="text-sm text-muted">{w.message}</p>)}
+            {questions.length > 0 && <section className="rounded-xl border border-line p-3 space-y-3"><h4 className="font-semibold">Quelques précisions facultatives</h4><p className="text-sm text-muted">Répondez seulement si vous le souhaitez. Vous pouvez créer le brouillon directement.</p>{questions.map(q => <label key={q.id} className="label">{q.prompt}<input className="input mt-1" maxLength={160} value={answers[q.id] ?? ""} onChange={e=>setAnswers(prev=>({...prev,[q.id]:e.target.value}))}/></label>)}</section>}
             <div className="grid gap-4 md:grid-cols-2">
               <div><h4 className="font-semibold">Texte source extrait</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{document.sourceText ?? "Texte indisponible"}</pre></div>
               <div><h4 className="font-semibold">Préremplissage proposé</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{JSON.stringify(document.cv ?? {}, null, 2)}</pre></div>
