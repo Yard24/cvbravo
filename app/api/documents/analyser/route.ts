@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { compterMots } from "@/lib/pricing";
+import { inspectCvSource } from "@/lib/cv-source";
 import { analyserCv } from "@/lib/cvparse";
 
 export const runtime = "nodejs";
@@ -43,6 +44,8 @@ export async function POST(request: NextRequest) {
   const { data: blob, error: dlError } = await supabase.storage.from("bd-documents").download(path);
   if (dlError || !blob) return NextResponse.json({ erreur: "Fichier introuvable. Réessayez l'envoi." }, { status: 404 });
 
+  if (blob.size > 20 * 1024 * 1024) return NextResponse.json({ erreur: "Fichier trop lourd : 20 Mo au maximum." }, { status: 413 });
+
   // Photo de CV : le texte a été lu dans le navigateur. Accepté pour les CV seulement
   // (pour un mémoire, le nombre de mots fixe le prix : il est toujours compté ici, côté serveur).
   const estImage = /\.(jpe?g|png|webp)$/i.test(name);
@@ -50,7 +53,8 @@ export async function POST(request: NextRequest) {
   try {
     if (estImage) {
       if (kind !== "cv" || typeof body?.text !== "string") throw new Error("FORMAT");
-      texte = body.text.slice(0, 60000);
+      if (body.text.length > 60000) return NextResponse.json({ erreur: "Texte OCR trop long. Importez le document en plusieurs parties." }, { status: 422 });
+      texte = body.text;
     } else {
       texte = await extraireTexte(Buffer.from(await blob.arrayBuffer()), name);
     }
@@ -85,5 +89,5 @@ export async function POST(request: NextRequest) {
     p_text: texte,
   });
   if (error) return NextResponse.json({ erreur: "Enregistrement impossible. Réessayez." }, { status: 500 });
-  return NextResponse.json({ id, mots, nom: name, cv: kind === "cv" ? analyserCv(texte) : undefined });
+  return NextResponse.json({ id, mots, nom: name, cv: kind === "cv" ? analyserCv(texte) : undefined, sourceText: kind === "cv" ? texte : undefined, warnings: kind === "cv" ? inspectCvSource(texte) : undefined });
 }
