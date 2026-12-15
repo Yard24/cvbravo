@@ -46,3 +46,7 @@ AGENTS, REQUIREMENTS et DECISIONS actualisés (6ebd7da3c3422771307068863763ced8a
 005 : politiques des 16 tables inspectées via pg_policies ; propriété et rôles présents, contrôle fin des privilèges de colonnes, fonctions de rôles, stockage et tests intercomptes encore requis. Middleware vérifie session, pas le rôle admin à lui seul. Aucun test d'accès dynamique.
 006 : quatre variables déclarées dans .env.example, usages confirmés dans config, cron et analyse documentaire. Deux publiques, deux serveur ; valeurs non reproduites. Recherche exhaustive du dépôt et configuration effective du déploiement à vérifier.
 Aucune modification de production. Compteur officiel 2/100 inchangé ; lot partiellement exécuté, build et tests non exécutés.
+
+
+## Collecte bornée
+Commit e72f7fb781da7a2245b82883c616f290a6c2addb : budget de lancement des lectures 40 s, timeout individuel plafonné à 15 s, lecture progressive limitée à 2 Mo par flux, sources non traitées signalées. Les appels RPC ne sont pas bornés par ce budget ; reprise équitable des sources et protection SSRF restent à implémenter. Seuils provisoires choisis pour la route de 60 s. Tests/build non exécutés. Le propriétaire prévoit une recette ultérieure ; poursuivre le code sans confondre implémentation et validation. 2/100 validées.
