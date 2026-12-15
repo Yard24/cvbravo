@@ -26,15 +26,15 @@ async function lireImage(file: File, suivi: (p: number) => void): Promise<string
   }
 }
 
-async function lirePdfScanne(file: File, suivi: (p: number) => void): Promise<string> {
+async function lirePdfScanne(file: File, requested: number[], suivi: (p: number) => void): Promise<Record<number, string>> {
   const { getDocumentProxy } = await import("unpdf");
   const pdf = await getDocumentProxy(new Uint8Array(await file.arrayBuffer()));
-  if (pdf.numPages > 10) throw new Error("PDF scanné : maximum 10 pages par import.");
+  if (!requested.length || requested.length > 10 || requested.some(n => !Number.isInteger(n) || n < 1 || n > pdf.numPages)) throw new Error("PDF scanné : maximum 10 pages par import.");
   const { createWorker } = await import("tesseract.js");
   const worker = await createWorker(["fra", "eng"], 1);
-  const pages: string[] = [];
+  const pages: Record<number, string> = {};
   try {
-    for (let n = 1; n <= pdf.numPages; n++) {
+    for (const [index, n] of requested.entries()) {
       const page = await pdf.getPage(n);
       const base = page.getViewport({ scale: 1 });
       const viewport = page.getViewport({ scale: Math.min(2, 2000 / Math.max(base.width, base.height)) });
@@ -45,11 +45,11 @@ async function lirePdfScanne(file: File, suivi: (p: number) => void): Promise<st
       try {
         await page.render({ canvasContext: ctx, viewport } as Parameters<typeof page.render>[0]).promise;
         const { data } = await worker.recognize(canvas);
-        pages.push(data.text ?? "");
+        pages[n] = data.text ?? "";
       } finally { canvas.width = 0; canvas.height = 0; page.cleanup(); }
-      suivi(Math.round(n / pdf.numPages * 100));
+      suivi(Math.round((index + 1) / requested.length * 100));
     }
-    return pages.join("\n\n");
+    return pages;
   } finally { await worker.terminate(); }
 }
 
@@ -101,19 +101,19 @@ export default function FileDrop({
       const { error } = await supabase.storage.from("bd-documents").upload(path, file, { contentType: file.type || undefined });
       if (error) throw new Error("L'envoi a échoué. Vérifiez votre connexion et réessayez.");
       setEtat("analyse");
-      const analyser = (text?: string) => fetch("/api/documents/analyser", {
+      const analyser = (text?: string, ocrPages?: Record<number, string>) => fetch("/api/documents/analyser", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ path, name: file.name, mime: file.type, kind, text }),
+        body: JSON.stringify({ path, name: file.name, mime: file.type, kind, text, ocrPages }),
       });
       let res = await analyser(texteImage);
       let json = await res.json().catch(() => ({}));
       if (!res.ok && json.code === "OCR_REQUIRED" && kind === "cv") {
         setEtat("lecture"); setProgression(0);
-        const text = await lirePdfScanne(file, setProgression);
-        if (!text.trim()) throw new Error("Le scan ne contient aucun texte lisible.");
+        const pages = await lirePdfScanne(file, Array.isArray(json.pages) ? json.pages : [], setProgression);
+        if (Object.values(pages).some(text => !text.trim())) throw new Error("Le scan ne contient aucun texte lisible.");
         setEtat("analyse");
-        res = await analyser(text);
+        res = await analyser(undefined, pages);
         json = await res.json().catch(() => ({}));
       }
       if (!res.ok) throw new Error(json.erreur || "Analyse impossible. Réessayez.");
