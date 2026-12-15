@@ -14,3 +14,5 @@
 - Étapes 010/011 : migration additive avec portes de recette et palette nuit/émeraude provisoire intégrée au CSS existant ; thème système conservé. Aucun déploiement ni validation visuelle finale.
 
 - 012/013 : composants React natifs réutilisables, navigation CV/emploi prioritaire, services secondaires conservés ; recette mobile/clavier différée à 020.
+
+- 014–017 : accueil carrière, nom/téléphone facultatifs à l'inscription, import avant choix du modèle, services secondaires conservés ; aucune promesse de bot WhatsApp actif.
