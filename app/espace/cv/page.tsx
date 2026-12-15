@@ -10,6 +10,7 @@ import { MODELES } from "@/lib/modeles";
 import { ChoixModele } from "@/components/CvForm";
 import { CLE_BROUILLON } from "@/components/CvAtelier";
 import { cvPropre } from "@/components/CvForm";
+import { ActionButton } from "@/components/ui/Primitives";
 import { locateCvEvidence } from "@/lib/cv-evidence";
 import { cvExploitable } from "@/lib/cvparse";
 import { dateFr, type Cv } from "@/lib/types";
@@ -60,8 +61,10 @@ export default function MesCv() {
 
   /** Dès que le fichier est lu, le CV est créé sur le modèle choisi avec ses rubriques préremplies. */
   async function creerDepuis(doc: DocumentAnalyse) {
+    if (envoi) return;
     setEnvoi(true);
     setErreur("");
+    try {
     const data = doc.cv && cvExploitable(doc.cv) ? doc.cv : {};
     let { data: id, error } = await supabase.rpc("bd_create_cv", { p_document_id: doc.id, p_template: modele, p_data: data });
     if (error) {
@@ -71,9 +74,9 @@ export default function MesCv() {
       error = ancien.error;
       if (id && Object.keys(data).length) await supabase.from("bd_cvs").update({ data, status: "pret" }).eq("id", id);
     }
-    setEnvoi(false);
     if (error || !id) return setErreur("La création du CV a échoué. Réessayez.");
     router.push(`/espace/cv/${id}`);
+    } catch { setErreur("Création interrompue. Vérifiez votre liste de CV avant de réessayer."); } finally { setEnvoi(false); }
   }
 
   async function cvVide() {
@@ -104,15 +107,14 @@ export default function MesCv() {
       <p className="mt-1 text-muted">Déposez votre CV : ses informations sont reprises automatiquement sur le modèle choisi. Vous n&apos;avez plus qu&apos;à relire.</p>
 
       <section className="card mt-6">
-        <ChoixModele value={modele} onChange={setModele} titre="1. Choisissez un modèle" nu />
-
-        <h2 className="mt-6 text-lg font-bold">2. Déposez votre CV</h2>
+        <h2 className="text-lg font-bold">1. Déposez votre CV</h2>
+        <p className="mt-1 text-sm text-muted">Aucun poste cible nécessaire. Vous pourrez choisir le style après l’analyse.</p>
         <div className="mt-3">
-          <FileDrop kind="cv" userId={userId} titre={envoi ? "Création de votre CV…" : "Choisir mon CV"} onDone={setDocument} />
+          <fieldset disabled={envoi}><FileDrop kind="cv" userId={userId} titre={envoi ? "Création de votre CV…" : "Choisir mon CV"} onDone={setDocument} /></fieldset>
         </div>
         {document && (
           <section className="mt-5 space-y-3" aria-label="Vérification du CV importé">
-            <h3 className="text-lg font-bold">3. Vérifiez les informations extraites</h3>
+            <h3 className="text-lg font-bold">2. Vérifiez les informations extraites</h3>
             {document.warnings?.map(w => <p key={w.code} className="text-sm text-muted">{w.message}</p>)}
             <div className="grid gap-4 md:grid-cols-2">
               <div><h4 className="font-semibold">Texte source extrait</h4><pre className="mt-2 max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-xl border border-line p-3 text-sm">{document.sourceText ?? "Texte indisponible"}</pre></div>
@@ -120,12 +122,13 @@ export default function MesCv() {
             </div>
             {document.sourceText && document.cv && <details className="rounded-xl border border-line p-3"><summary className="cursor-pointer font-semibold">Correspondances dans le texte source</summary><ul className="mt-2 space-y-2 text-sm">{locateCvEvidence(document.sourceText, document.cv).map(e => <li key={e.path}><strong>{e.path}</strong> : {e.value} — {e.status === "not_found" ? "Correspondance littérale non trouvée" : `${e.status === "ambiguous" ? "Plusieurs correspondances" : "Correspondance"} : ligne(s) ${e.lines.join(", ")}`}</li>)}</ul><p className="mt-2 text-muted text-xs">Une correspondance textuelle ne prouve pas l’exactitude du champ.</p></details>}
             <p className="text-sm text-muted">Ce brouillon peut omettre des informations. Vous pourrez le corriger dans l’éditeur.</p>
-            <button disabled={envoi} onClick={() => creerDepuis(document)} className="btn-primary">{envoi ? "Création…" : "Créer le brouillon à partir de cette analyse"}</button>
+            <ChoixModele value={modele} onChange={setModele} titre="3. Choisissez un modèle (modifiable ensuite)" nu />
+            <ActionButton busy={envoi} onClick={() => creerDepuis(document)}>Créer mon brouillon</ActionButton>
             <button disabled={envoi} onClick={() => setDocument(null)} className="btn-ghost">Fermer la comparaison</button>
           </section>
         )}
         {erreur && <p role="alert" className="alert-error mt-4">{erreur}</p>}
-        <button onClick={cvVide} className="mt-4 text-sm font-semibold text-brand">Je n&apos;ai pas de CV : partir d&apos;un modèle vide →</button>
+        <button disabled={envoi} onClick={cvVide} className="mt-4 text-sm font-semibold text-brand">Je n&apos;ai pas de CV : partir d&apos;un modèle vide →</button>
       </section>
 
       <h2 className="mt-9 text-xl font-bold">CV enregistrés</h2>
