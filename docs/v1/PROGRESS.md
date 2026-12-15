@@ -125,3 +125,6 @@ Schéma versionné, blocs sans troncature, styles, photo locale filtrée et pict
 
 ## 036–040 — collection expérimentale
 180 configurations (9 familles × 20), moteur graphique et page /cv/catalogue-v1, variante linéaire sans photo, compétences et langues textuelles (660808a4, 4e3cb013, 9773f0e8). Variations de palette, police, largeur, forme décorative. Pas encore 180 compositions vérifiées individuellement ; structure commune, familles métiers/pays non intégrées, export et ATS non testés. Étape 040 ouverte, aucun nouveau jalon validé. Aucun déploiement.
+
+## 040 — passage de tranche
+Sélection indicative par secteur et tests catalogue ajoutés ; pays non utilisé pour déduire des règles locales. 180 configurations, neuf épreuves graphiques PDF présentées hors dépôt, pas de validation humaine ni preuve de 50 modèles originaux finalisés. CI non confirmée. 20 jalons cochés, travail engagé jusqu'à 040 ; poursuivre 041 sans clôturer les validations ouvertes.
