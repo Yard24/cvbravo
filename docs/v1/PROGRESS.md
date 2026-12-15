@@ -143,3 +143,6 @@ Webhook GET challenge et POST HMAC SHA256 sur corps brut, plafond 256 Kio, filtr
 
 ## 061–065 — Bravo Jobs
 Inventaire de neuf sources candidates non vérifiées, politique d'autorisation, normalisation URL/texte/date et déduplication exacte par URL au sein du lot, raccordées au cron RSS existant (97e35fe6, e875b57e, aa595fed). Tests ajoutés non exécutés. Pas de nouveau connecteur API actif, registre d'autorisation non raccordé au cron, pas de déduplication intersources durable ni de preuve de couverture. 65 étapes abordées, 20 cochées. Aucun déploiement.
+
+## 066–070 — cycle de vie offres
+Utilitaires état selon échéance explicite et HTTP, index inversé en mémoire, calcul de reprise et sélection sources dues, couverture par pays explicite (8b436b9c). Filtre des 100 correspondances chargées et erreurs de lecture visibles (53889f66). Quatre tests ajoutés dont 10 000 annonces synthétiques, non exécutés. Aucun contrôle réseau de liens, index serveur, planificateur durable ni mesure réelle de couverture. 70 étapes abordées, 20 cochées. Aucun déploiement.
