@@ -28,3 +28,6 @@ Node 22.16.0, ts-node transpile-only CommonJS : reproduction manuelle des deux m
 
 ## Orientation propriétaire : autonomie maximale
 AGENTS, REQUIREMENTS et DECISIONS actualisés (6ebd7da3c3422771307068863763ced8aeaef7ee, ef6e5888e4fd9babba5d339a70a3860a1004906e, 57c0507d7ac3b1585eb105d11216b32f69552ca3). Question systématique sur poste cible supprimée, répétitions littérales non interrogées (692ad0139bd94caeffd032889125b24f5a5f3a88), tests adaptés (c90f2bb985c5254fe02bceaac44c4211546f4086). Matching multi-métiers, regroupement et déduplication persistante des questions restent à implémenter. Tests non exécutés. 2/100 inchangé.
+
+## Découverte autonome de métiers
+Étapes 071/073 anticipées : module career-discovery (69e381300946c1dfbd0226a4d99a534688650da4), trois tests (d74c25daae7fe8733ea60eeda967165969178074), lanceur actualisé (f11492a5dc8789346204392f91f6e4c119c98bf1). Signaux issus des postes, diplômes et compétences, sans identité/contact ; règles injectées, score ordinal 3/2/1 par type de signal, preuves par champ. Catalogue métier réel, éligibilité, matching offres et intégration restent à réaliser. Tests non exécutés. 2/100 inchangé.
