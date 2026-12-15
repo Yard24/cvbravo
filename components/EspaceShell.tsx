@@ -21,6 +21,7 @@ export function useEspace(): Ctx {
 const LIENS = [
   { href: "/espace", label: "Accueil" },
   { href: "/espace/cv", label: "Mes CV" },
+  { href: "/espace/documents", label: "Documents" },
   { href: "/espace/offres", label: "Offres" },
   { href: "/espace/candidatures", label: "Candidatures" },
   { href: "/espace/commandes", label: "Commandes" },
