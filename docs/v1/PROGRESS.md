@@ -7,3 +7,6 @@ Prochaine action : étape 001, inventaire exhaustif des routes et composants ; p
 
 ## Audit moteur CV
 Étape 002 : audit statique du parseur et contrat documentés dans CV_SOURCE_CONTRACT.md. Module lib/cv-source.ts créé (48ca0e0e6b78b8822204d3d70dfdad289d6ee130), tests tests/cv-source.test.ts écrits mais non exécutés. Module non raccordé à l'API. Étape 002 audit documentaire terminé ; 2/100 étapes documentaires validées, aucune validation fonctionnelle en exécution. Prochaine action : exécuter tests, intégrer comparaison source/préremplissage sans exposer les données privées ; auditer schéma/RPC/RLS avant persistance.
+
+## Intégration import et comparaison
+Commits a8f47e5a22367fa16786cc5dc45eb8787b277708 (API : limite blob 20 Mo, refus OCR >60000, texte extrait et avertissements), ed421967877b7c451bf3fa793194875ed9beba8c (contrat client), cccfef4fbd7371457de627cecc95d06db5dc59e1 (comparaison et confirmation avant création). Comparaison texte/JSON provisoire, pas de correspondance champ-ligne ni de récupération photo. Texte renvoyé uniquement dans réponse authentifiée CV ; stockage/RLS à vérifier. Tests et build non exécutés. 2/100 étapes documentaires validées. Prochaine action : tests, revue ergonomique, preuves champ-source et audit Supabase.
