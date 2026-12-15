@@ -36,3 +36,5 @@
 - Exigence propriétaire : finition premium comparable aux références, neuf compositions maîtres distinctes puis vingt variantes chacune. Les configurations ne valent pas modèles validés. Suggestions sectorielles non contraignantes ; mode linéaire et sans photo par défaut, pas de règles pays inventées. Recette humaine différée.
 
 - Studio 041–045 : prototype privé sans persistance, réorganisation intra-section, aperçu A4 à 96 dpi approximatif, avertissement sans troncature. Pas de garantie impression ; sauvegarde et versions à intégrer ensuite.
+
+- Exports : première version linéaire textuelle, impression native navigateur et DOCX minimal ; pas de prétention de fidélité graphique premium. Historique limité à la session pour éviter stockage local persistant de données privées. PNG et persistance durable à compléter.
