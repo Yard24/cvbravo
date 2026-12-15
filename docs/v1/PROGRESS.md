@@ -70,3 +70,7 @@ Contrôles réels en lecture seule : privilèges EXECUTE des 25 RPC, SELECT des 
 
 ## Clôture inventaire documentaire 006
 Contrat .env.example et usages connus vérifiés sur develop/v1 : NEXT_PUBLIC_SUPABASE_URL (adresse publique), NEXT_PUBLIC_SUPABASE_ANON_KEY (clé publique soumise à RLS), BD_SERVER_SECRET (serveur uniquement, RPC ingestion/analyse), CRON_SECRET (serveur uniquement, autorisation cron). Aucun contenu de clé reproduit. Commit d150d8c5f60aa2259a863f782e858334155e168b : exclusion des variantes .env.* sauf exemple. Limites : recherche GitHub indexée sur branche par défaut uniquement, exhaustivité des usages develop/v1 et historique des secrets non certifiés ; présence effective des variables sur hébergement non vérifiée ; valeurs publiques de secours existantes à revoir avant migration. Aucun changement de configuration distante. Inventaire du contrat déclaré terminé, 6/100 étapes documentaires validées, tests fonctionnels non exécutés. Prochaine étape 007.
+
+
+## Validation des tests de référence 007
+Workflow V1 checks créé au commit 7402bc97870c7d9da6a87ecc82c662deb9f8b25b. Exécution GitHub Actions 49590890197 : npm ci, npm test et npm run typecheck terminés avec succès selon les statuts des étapes du job 152707667563. Build encore en cours lors du relevé. Tests synthétiques, aucune recette E2E ni validation production. Étape 007 tests de référence validée ; 7/100 étapes validées (six documentaires et une de tests automatisés). Build à vérifier séparément. Prochaine étape 008 modèle de données cible.
