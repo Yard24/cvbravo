@@ -16,3 +16,5 @@
 - 012/013 : composants React natifs réutilisables, navigation CV/emploi prioritaire, services secondaires conservés ; recette mobile/clavier différée à 020.
 
 - 014–017 : accueil carrière, nom/téléphone facultatifs à l'inscription, import avant choix du modèle, services secondaires conservés ; aucune promesse de bot WhatsApp actif.
+
+- 018–020 : filtres sur métadonnées réelles, bibliothèque en lecture/téléchargement uniquement, pas de suppression avant politique de conservation ; recette navigateur obligatoire avant clôture 020.
