@@ -10,3 +10,5 @@
 - Proposition technique 008 : modèle canonique séparant faits, preuves, hypothèses métier, versions et consentements ; références privées cohérentes par propriétaire. Migration additive en preview, choix SQL et fournisseurs à confirmer aux étapes suivantes.
 
 - Proposition 009 : API versionnée, outbox transactionnelle, jobs à lease et retries bornés ; réconciliation obligatoire avant nouvelle tentative de soumission incertaine. Paramètres de retry provisoires, fournisseur non choisi.
+
+- Étapes 010/011 : migration additive avec portes de recette et palette nuit/émeraude provisoire intégrée au CSS existant ; thème système conservé. Aucun déploiement ni validation visuelle finale.
