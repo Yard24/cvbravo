@@ -26,3 +26,5 @@
 - OCR PDF : fallback local pour PDF sans texte, limite provisoire 10 pages, 2000 px ; pas de service OCR payant ajouté. Texte OCR non attesté et à vérifier ; PDF mixtes non couverts.
 
 - PDF mixtes : OCR uniquement pages sans texte, texte natif prioritaire ; limite dix pages OCR, pages blanches à traiter. Word : signaler médias non extraits sans prétendre les avoir reconnus.
+
+- 026–030 : maximum cinq questions proposées, facultatives, sans poste cible ni contact obligatoire ; réponses limitées aux champs autorisés, autres corrections dans éditeur. Pas de persistance de provenance annoncée.
