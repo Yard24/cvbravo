@@ -155,3 +155,6 @@ Moteur pur de lettre factuelle, réutilisation des documents approuvés du propr
 
 ## 081–085 — administration et confidentialité
 Matrice de permissions applicatives, contrôle des chemins privés, construction minimale d'événements audit et condition de suppression avec blocages (81b011bc). Trois tests ajoutés (eae8faa8), non exécutés. Plan de recette isolation/rétention (a0e16fc3). Middleware existant relu ; aucune modification des politiques DB, aucun journal durable ni suppression effective. 85 étapes abordées, 20 cochées. Aucun déploiement.
+
+## Reprise — supervision 089
+CI 49618543856 sur 79b76e29 : installation, tests, typecheck, build et smoke navigateur réussis. Supervision pure des leases, retries et compteurs ajoutée (fe4078a1), trois tests synthétiques (b1989887), runner raccordé (5e189dd7). Nouvelle CI non confirmée. Pas de supervision durable ni interface admin ; 089 reste ouverte, 20 jalons cochés. Aucun paiement, déploiement ou accès aux données réelles.
