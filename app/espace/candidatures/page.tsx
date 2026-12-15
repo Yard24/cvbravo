@@ -10,7 +10,7 @@ type Candidature = { id: string; offer_id: string; adapted_cv_id: string | null;
 const STATUTS = {
   cv_en_adaptation: { label: "CV en cours d'adaptation", ton: "badge-amber" },
   pret: { label: "CV adapté prêt", ton: "badge-blue" },
-  postule: { label: "Postulé", ton: "badge-green" },
+  postule: { label: "Envoi déclaré", ton: "badge-green" },
 };
 
 export default function Candidatures() {
@@ -26,8 +26,9 @@ export default function Candidatures() {
   }, [charger]);
 
   async function postuler(c: Candidature) {
-    window.open(c.offer.url, "_blank", "noopener,noreferrer");
-    await supabase.from("bd_applications").update({ status: "postule", applied_at: new Date().toISOString() }).eq("id", c.id);
+    if (!window.confirm("Confirmez-vous avoir effectivement envoyé cette candidature au recruteur ?")) return;
+    const { error } = await supabase.from("bd_applications").update({ status: "postule", applied_at: new Date().toISOString() }).eq("id", c.id).neq("status", "postule").select("id").single();
+    if (error) { window.alert("Confirmation non enregistrée. Réessayez."); return; }
     charger();
   }
 
@@ -52,18 +53,18 @@ export default function Candidatures() {
                 <span className={STATUTS[c.status].ton}>{STATUTS[c.status].label}</span>
               </div>
               <p className="mt-0.5 text-sm text-muted">
-                {c.status === "postule" ? `Candidature envoyée le ${dateFr(c.applied_at)}` : `Préparée le ${dateFr(c.created_at)}`}
+                {c.status === "postule" ? `Envoi déclaré le ${dateFr(c.applied_at)}` : `Préparée le ${dateFr(c.created_at)}`}
               </p>
               {c.status === "cv_en_adaptation" && (
                 <p className="mt-2 text-sm text-muted">
-                  Une copie de votre CV a été créée pour cette offre. Son ajustement automatique est en file d&apos;attente ;
+                  Une copie de votre CV a été créée pour cette offre. Son adaptation reste à vérifier ;
                   vous pouvez déjà la retoucher vous-même et postuler sans attendre.
                 </p>
               )}
               <div className="mt-4 flex flex-wrap gap-2">
                 {c.adapted_cv_id && <Link href={`/espace/cv/${c.adapted_cv_id}`} className="btn-ghost">Ouvrir le CV adapté</Link>}
                 <a href={c.offer.url} target="_blank" rel="noopener noreferrer" className="btn-ghost">Revoir l&apos;offre</a>
-                {c.status !== "postule" && <button onClick={() => postuler(c)} className="btn-primary">Postuler et marquer comme envoyé</button>}
+                {c.status !== "postule" && <button onClick={() => postuler(c)} className="btn-primary">Confirmer que j’ai envoyé ma candidature</button>}
               </div>
             </li>
           ))}
