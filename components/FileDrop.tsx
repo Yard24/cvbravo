@@ -8,7 +8,8 @@ import type { CvSourceWarning } from "@/lib/cv-source";
 
 export type DocumentAnalyse = { id: string; mots: number; nom: string; cv?: CvData; sourceText?: string; warnings?: CvSourceWarning[] };
 
-const MAX = 20 * 1024 * 1024;
+import { documentFormat, MAX_DOCUMENT_BYTES } from "@/lib/document-format";
+const MAX = MAX_DOCUMENT_BYTES;
 const IMAGE = /\.(jpe?g|png|webp)$/i;
 
 /** Lecture du texte d'une photo de CV, dans le navigateur (aucune image n'est envoyée à un service tiers). */
@@ -47,8 +48,8 @@ export default function FileDrop({
     if (!file) return;
     setErreur("");
     setFait(null);
-    const image = accepteImages && (IMAGE.test(file.name) || file.type.startsWith("image/"));
-    if (!image && !/\.(pdf|docx|txt)$/i.test(file.name)) {
+    const image = accepteImages && (IMAGE.test(file.name));
+    if (file.size <= MAX && !documentFormat(file.name, kind, file.size)) {
       return setErreur(accepteImages ? "Envoyez un fichier Word (.docx), PDF, texte ou une photo (JPG, PNG)." : "Envoyez un fichier Word (.docx), PDF ou texte (.txt).");
     }
     if (file.size > MAX) return setErreur("Fichier trop lourd : 20 Mo au maximum.");
