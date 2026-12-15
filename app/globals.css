@@ -7,19 +7,21 @@
 /* ========== Jetons de la charte « Dark Canvas » (clair si le téléphone est en mode clair) ========== */
 :root {
   color-scheme: dark;
-  --bd-bg: #0a0a0a;
-  --bd-surface: #141414;
-  --bd-elevated: #1c1c1c;
+  --bd-bg: #0b1220;
+  --bd-surface: #111c2e;
+  --bd-elevated: #1b2940;
   --bd-border: rgba(255, 255, 255, 0.08);
   --bd-text: #fafafa;
   --bd-muted: #a1a1aa;
   --bd-accent: #6ee7b7;
   --bd-accent-hover: #34d399;
+  --bd-success-ink: #a7f3d0;
+  --bd-focus: #6ee7b7;
   --bd-on-accent: #0a0a0a;
   --bd-accent-soft: rgba(110, 231, 183, 0.14);
   --bd-glass: rgba(255, 255, 255, 0.06);
   --bd-glass-border: rgba(255, 255, 255, 0.12);
-  --bd-nav: rgba(10, 10, 10, 0.92);
+  --bd-nav: rgba(11, 18, 32, 0.92);
   --bd-warn-soft: rgba(251, 191, 36, 0.14);
   --bd-warn-ink: #fcd34d;
   --bd-info-soft: rgba(56, 189, 248, 0.14);
@@ -40,10 +42,12 @@
     --bd-elevated: #f1f5f9;
     --bd-border: rgba(0, 0, 0, 0.08);
     --bd-text: #0f172a;
-    --bd-muted: #64748b;
+    --bd-muted: #475569;
     /* vert un ton plus soutenu que #059669 pour garder un contraste lisible sur fond clair */
     --bd-accent: #047857;
     --bd-accent-hover: #065f46;
+    --bd-success-ink: #065f46;
+    --bd-focus: #047857;
     --bd-on-accent: #ffffff;
     --bd-accent-soft: #d1fae5;
     --bd-glass: rgba(255, 255, 255, 0.7);
@@ -72,6 +76,7 @@
   --color-brand: var(--bd-accent);
   --color-brand-dark: var(--bd-accent-hover);
   --color-brand-soft: var(--bd-accent-soft);
+  --color-success-ink: var(--bd-success-ink);
   --color-on-brand: var(--bd-on-accent);
   --color-glass: var(--bd-glass);
   --color-glass-line: var(--bd-glass-border);
@@ -111,7 +116,7 @@ h3,
   text-wrap: balance;
 }
 :focus-visible {
-  outline: 3px solid var(--color-brand);
+  outline: 3px solid var(--bd-focus);
   outline-offset: 2px;
 }
 
@@ -164,7 +169,7 @@ h3,
     @apply inline-flex w-fit items-center rounded-full px-3 py-1 text-xs font-semibold;
   }
   .badge-green {
-    @apply bg-brand-soft text-brand-dark;
+    @apply bg-brand-soft text-success-ink;
   }
   .badge-amber {
     @apply bg-sun-soft text-warn-ink;
@@ -215,7 +220,7 @@ h3,
     @apply border-sun/40 bg-sun-soft text-warn-ink;
   }
   .alert-ok {
-    @apply border-brand/30 bg-brand-soft text-brand-dark;
+    @apply border-brand/30 bg-brand-soft text-success-ink;
   }
 }
 
