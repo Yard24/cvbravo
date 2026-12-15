@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { NavLink, SkipLink } from "@/components/ui/Primitives";
 import { usePathname } from "next/navigation";
 
 export function Logo({ href = "/" }: { href?: string }) {
@@ -13,15 +14,23 @@ export function Logo({ href = "/" }: { href?: string }) {
 }
 
 const LIENS = [
+  { href: "/cv", label: "CV" },
+  { href: "/espace/offres", label: "Emploi" },
+  { href: "/#modeles", label: "Modèles" },
   { href: "/#services", label: "Services" },
-  { href: "/#process", label: "Comment ça marche" },
-  { href: "/#tarifs", label: "Tarifs" },
 ];
 
 export function SiteHeader() {
   const [defile, setDefile] = useState(false);
   const [ouvert, setOuvert] = useState(false);
   const pathname = usePathname();
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!ouvert) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") { setOuvert(false); menuButton.current?.focus(); } };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [ouvert]);
 
   useEffect(() => {
     const surDefilement = () => setDefile(window.scrollY > 50);
@@ -31,7 +40,7 @@ export function SiteHeader() {
   }, []);
   useEffect(() => setOuvert(false), [pathname]);
 
-  const actif = (href: string) => href.startsWith("/#") ? false : pathname.startsWith(href);
+  const actif = (href: string) => href.startsWith("/#") ? false : (pathname === href || pathname.startsWith(href + "/"));
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
@@ -41,7 +50,7 @@ export function SiteHeader() {
           <nav aria-label="Navigation principale" className="hidden md:block">
             <ul className="flex gap-1">
               {LIENS.map((l) => (
-                <li key={l.href}><Link href={l.href} aria-current={actif(l.href) ? "page" : undefined} className="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-muted transition-colors hover:bg-glass hover:text-ink aria-[current=page]:text-ink">{l.label}</Link></li>
+                <li key={l.href}><NavLink href={l.href} active={actif(l.href)}>{l.label}</NavLink></li>
               ))}
             </ul>
           </nav>
@@ -51,6 +60,7 @@ export function SiteHeader() {
           </div>
           <button
             type="button"
+            ref={menuButton}
             onClick={() => setOuvert(!ouvert)}
             aria-expanded={ouvert}
             aria-controls="menu-mobile"
@@ -62,10 +72,10 @@ export function SiteHeader() {
             <span className={`block h-0.5 w-5 rounded bg-ink transition ${ouvert ? "-translate-y-[7px] -rotate-45" : ""}`}></span>
           </button>
         </div>
-        {ouvert && (
-          <div id="menu-mobile" className="pb-2 pt-3 md:hidden">
+        {
+          <nav id="menu-mobile" aria-label="Navigation mobile" hidden={!ouvert} className="pb-2 pt-3 md:hidden">
             <ul className="flex flex-col border-t border-line pt-2">
-              {[...LIENS, { href: "/cv", label: "CV et emploi" }, { href: "/memoires", label: "Mémoires" }, { href: "/business-plan", label: "Business plan" }].map((l) => (
+              {[...LIENS, { href: "/memoires", label: "Mémoires" }, { href: "/business-plan", label: "Business plan" }].map((l) => (
                 <li key={l.href}><Link href={l.href} onClick={() => setOuvert(false)} className="block rounded-lg px-2 py-3 text-base font-medium text-muted hover:bg-glass hover:text-ink">{l.label}</Link></li>
               ))}
             </ul>
@@ -73,8 +83,8 @@ export function SiteHeader() {
               <Link href="/connexion" className="btn-secondary">Se connecter</Link>
               <Link href="/cv/creer" className="btn-primary">Créer mon CV</Link>
             </div>
-          </div>
-        )}
+          </nav>
+        }
       </div>
     </header>
   );
@@ -115,8 +125,9 @@ export function SiteFooter() {
 export function PublicPage({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <SkipLink target="public-content" />
       <SiteHeader />
-      <main className="pt-24">{children}</main>
+      <main id="public-content" tabIndex={-1} className="pt-24">{children}</main>
       <SiteFooter />
     </>
   );
