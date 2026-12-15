@@ -52,3 +52,5 @@
 - Dossier : génération déterministe sans faits nouveaux, documents approuvés et appartenant au candidat uniquement. Autorisation spécifique à l'offre et à la révision, contrôle serveur transactionnel à implémenter. Aucune relance automatique après tentative incertaine ; reçu nécessaire pour confirmer. Revue préalable provisoire, mandat automatique futur à définir.
 
 - Confidentialité : permissions minimales, accès staff assigné proposé pour nouveaux dossiers, journal sans contenu personnel, durée de rétention à valider. Helpers non raccordés aux contrôles serveur existants ; aucune suppression automatique ni migration activée.
+
+- Supervision 089 : classification pure des snapshots et compteurs agrégés sans identifiants exposés ; aucune relance automatique, aucun accès à une file distante. Intégration durable et interface à compléter.
