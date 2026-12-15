@@ -27,7 +27,7 @@ Chaque étape exige preuve vérifiable (commit, test ou recette), statut dans PR
 - [ ] 020 — Tester responsive et accessibilité. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 
 ## Intelligence documentaire
-- [ ] 021 — Valider formats et limites. Critère : livrable correspondant vérifié, erreurs et limites documentées.
+- [x] 021 — Valider formats et limites. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 022 — Extraire texte PDF. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 023 — Extraire Word et médias. Critère : livrable correspondant vérifié, erreurs et limites documentées.
 - [ ] 024 — OCR images et scans. Critère : livrable correspondant vérifié, erreurs et limites documentées.
